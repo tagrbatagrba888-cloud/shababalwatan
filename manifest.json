@@ -1,0 +1,131 @@
+{
+  "name": "كيان شباب الوطن",
+  "short_name": "كيان شباب الوطن",
+  "description": "منصة وطنية تهدف إلى تمكين الشباب، وتعزيز الانتماء الوطني، وبناء قدرات الأجيال القادمة",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#c4161c",
+  "theme_color": "#c4161c",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "72x72",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "96x96",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "128x128",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "144x144",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "152x152",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "384x384",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "الصفحة الرئيسية لكيان شباب الوطن"
+    },
+    {
+      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "الصفحة الرئيسية للجوال"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "آخر الأخبار",
+      "short_name": "الأخبار",
+      "description": "عرض آخر أخبار الكيان",
+      "url": "/akhbar.html",
+      "icons": [
+        {
+          "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "الفعاليات والأنشطة",
+      "short_name": "الفعاليات",
+      "description": "عرض فعاليات وأنشطة الكيان",
+      "url": "/anshita.html",
+      "icons": [
+        {
+          "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "تواصل معنا",
+      "short_name": "تواصل",
+      "description": "طرق التواصل مع الكيان",
+      "url": "/tawasl.html",
+      "icons": [
+        {
+          "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ],
+  "categories": ["social", "education", "community"],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "iarc_rating_id": "",
+  "launch_handler": {
+    "client_mode": "auto"
+  },
+  "edge_side_panel": {
+    "preferred_width": 360
+  }
+}

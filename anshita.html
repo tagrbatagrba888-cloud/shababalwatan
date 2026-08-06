@@ -1,0 +1,4070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title id="pageTitle">الفعاليات والأنشطة - كيان شباب الوطن</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#c4161c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="كيان شباب الوطن">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="كيان شباب الوطن">
+    <meta name="msapplication-TileColor" content="#c4161c">
+    <meta name="msapplication-TileImage" content="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    
+    <!-- Favicon -->
+    <link id="favicon" rel="icon" type="image/x-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js للإحصائيات -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Animate.css للحركات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* ========== المتغيرات الأساسية ========== */
+        :root {
+            --primary-color: #c4161c;
+            --primary-dark: #9a1015;
+            --primary-light: #e63946;
+            --secondary-color: #2a6e78;
+            --secondary-dark: #1d4d54;
+            --secondary-light: #3a8d9a;
+            --accent-color: #d4a017;
+            --accent-dark: #b08612;
+            --accent-light: #e6b730;
+            --success-color: #28a745;
+            --success-dark: #1e7e34;
+            --danger-color: #dc3545;
+            --danger-dark: #a71d2a;
+            --warning-color: #ffc107;
+            --warning-dark: #d39e00;
+            --info-color: #17a2b8;
+            --info-dark: #117a8b;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+            --text-light: #ffffff;
+            
+            --border-color: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+            
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+            --footer-bg: #1a1a1a;
+            --footer-text: #f8f9fa;
+            
+            --gradient-primary: linear-gradient(135deg, #c4161c 0%, #9a1015 100%);
+            --gradient-secondary: linear-gradient(135deg, #2a6e78 0%, #1d4d54 100%);
+            --gradient-accent: linear-gradient(135deg, #d4a017 0%, #b08612 100%);
+            --gradient-success: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            --gradient-danger: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);
+            --gradient-warning: linear-gradient(135deg, #ffc107 0%, #d39e00 100%);
+            --gradient-info: linear-gradient(135deg, #17a2b8 0%, #117a8b 100%);
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 12px;
+            --radius-lg: 16px;
+        }
+
+        /* ========== النمط الليلي ========== */
+        body.dark-mode {
+            --primary-color: #e63946;
+            --primary-dark: #c4161c;
+            --primary-light: #ff6b6b;
+            --secondary-color: #3a8d9a;
+            --secondary-dark: #2a6e78;
+            --secondary-light: #4db5c4;
+            --accent-color: #e6b730;
+            --accent-dark: #d4a017;
+            --accent-light: #f3d264;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f1c40f;
+            --info-color: #3498db;
+            
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-tertiary: #2d2d2d;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --text-light: #ffffff;
+            
+            --border-color: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+            
+            --card-bg: #1e1e1e;
+            --header-bg: #1a1a1a;
+            --footer-bg: #0d0d0d;
+            --footer-text: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========== شاشة التحميل ========== */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        .loading-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            animation: pulse 2s infinite;
+        }
+
+        .loading-text {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ========== الهيدر ========== */
+        .main-header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* ========== القائمة العلوية ========== */
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .desktop-nav {
+                display: none;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* ========== القائمة المنسدلة ========== */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle::after {
+            content: '▼';
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card-bg);
+            min-width: 220px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            padding: 10px 0;
+            display: none;
+            border: 1px solid var(--border-color);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+            margin-left: 10px;
+            font-size: 16px;
+        }
+
+        .dropdown-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* ========== زر الثيم ========== */
+        .theme-toggle {
+            background: var(--gradient-primary);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ========== زر الملف الشخصي / انضم إلينا ========== */
+        .cta-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ========== القائمة المتنقلة ========== */
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 992px) {
+            .mobile-nav-toggle {
+                display: flex;
+            }
+        }
+
+        .mobile-nav-toggle:hover {
+            background: var(--bg-secondary);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 100%;
+            height: calc(100vh - 80px);
+            background: var(--bg-primary);
+            transition: var(--transition);
+            z-index: 999;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 992px) {
+            .mobile-nav {
+                display: block;
+            }
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 10px;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--radius);
+            background: var(--bg-secondary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .mobile-nav-link i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-nav-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .mobile-dropdown {
+            margin-bottom: 10px;
+        }
+
+        .mobile-dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--radius);
+            background: var(--bg-secondary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mobile-dropdown-toggle:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .mobile-dropdown-menu {
+            padding-right: 20px;
+            margin-top: 10px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .mobile-dropdown-menu.active {
+            display: block;
+        }
+
+        /* ========== قسم البطل ========== */
+        .page-hero {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .page-hero-badge {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 20px;
+            animation: slideInDown 1s ease;
+        }
+
+        .page-hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            animation: slideInUp 1s ease;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero-title {
+                font-size: 32px;
+            }
+        }
+
+        .page-hero-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero-description {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* ========== زر إظهار/إخفاء الإحصائيات ========== */
+        .stats-toggle-container {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .stats-toggle-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .stats-toggle-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stats-toggle-btn i {
+            font-size: 18px;
+        }
+
+        /* ========== لوحة الإحصائيات المتقدمة ========== */
+        .dashboard-stats {
+            max-width: 1200px;
+            margin: 30px auto 20px;
+            padding: 0 20px;
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .dashboard-stats.show {
+            display: grid;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-progress {
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .stat-progress-fill {
+            height: 100%;
+            background: var(--gradient-success);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* ========== التبويبات ========== */
+        .tabs-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 8px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tab-btn i {
+            font-size: 18px;
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn:not(.active):hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ========== أقسام الفعاليات ========== */
+        .events-section {
+            background: var(--bg-primary);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .section-count {
+            background: var(--bg-tertiary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .events-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* ========== بطاقة الفعالية المتطورة ========== */
+        .event-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        .badge-paid {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .badge-free {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .event-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient-secondary);
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+
+        .event-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .event-card:hover .event-image-overlay {
+            opacity: 1;
+        }
+
+        .event-image-overlay i {
+            color: white;
+            font-size: 3rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: bounce 2s infinite;
+        }
+
+        .event-content {
+            padding: 25px;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            background: var(--bg-tertiary);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .meta-item i {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        /* ========== موقع ووقت الفعالية ========== */
+        .event-location-time {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .event-location, .event-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .event-location i, .event-time i {
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        /* ========== شريط تقدم أيام الفعالية ========== */
+        .event-days-progress {
+            margin: 15px 0;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .days-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .days-header h4 {
+            font-size: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .days-header span {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .days-grid {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .day-indicator {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: help;
+        }
+
+        .day-indicator.attended {
+            background: var(--gradient-success);
+            color: white;
+            transform: scale(1);
+        }
+
+        .day-indicator.not-attended {
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            border: 1px dashed var(--border-color);
+        }
+
+        .day-indicator:hover {
+            transform: scale(1.2);
+            box-shadow: var(--shadow);
+        }
+
+        /* ========== تفاصيل الحضور المتقدمة ========== */
+        .attendance-details {
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .attendance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .attendance-stat-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .attendance-stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .attendance-stat-label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .attendance-progress-bar {
+            height: 12px;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .attendance-progress-fill {
+            height: 100%;
+            background: var(--gradient-success);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+
+        .attendance-days-table {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .attendance-table th {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .attendance-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .attendance-table tr:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .attendance-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-present {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .badge-absent {
+            background: var(--gradient-danger);
+            color: white;
+        }
+
+        /* ========== أزرار الإجراءات ========== */
+        .event-progress {
+            margin: 15px 0;
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .event-status {
+            background: var(--bg-tertiary);
+            padding: 12px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .status-full {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+
+        .status-expired {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+            border-color: var(--warning-color);
+        }
+
+        .status-available {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .status-registered {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info-color);
+            border-color: var(--info-color);
+        }
+
+        .status-attended {
+            background: rgba(108, 117, 125, 0.1);
+            color: var(--text-muted);
+            border-color: var(--text-muted);
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-info {
+            background: var(--gradient-info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ========== حالة عدم وجود فعاليات ========== */
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 2px dashed var(--border-color);
+            animation: fadeIn 1s ease;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* ========== نظام الصفحات ========== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 40px;
+            padding: 20px 0;
+        }
+
+        .pagination-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--text-muted);
+        }
+
+        .pagination-info {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* ========== نافذة التفاصيل المتطورة ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--border-color);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            white-space: pre-line;
+        }
+
+        .modal-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .modal-info-item {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-info-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .modal-info-label i {
+            color: var(--primary-color);
+        }
+
+        .modal-info-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .modal-price.free {
+            color: var(--success-color);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* ========== نافذة التسجيل ========== */
+        .register-modal {
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group label i {
+            color: var(--accent-color);
+        }
+
+        .form-group label.required::after {
+            content: ' *';
+            color: var(--primary-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(196, 22, 28, 0.2);
+        }
+
+        .form-input:disabled {
+            background: var(--bg-tertiary);
+            cursor: not-allowed;
+        }
+
+        .member-preview {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 2px solid var(--border-color);
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .member-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .member-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+            border: 1px solid var(--warning-color);
+        }
+
+        .alert-info {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info-color);
+            border: 1px solid var(--info-color);
+        }
+
+        .alert-danger {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+        }
+
+        /* ========== نافذة الحضور التفصيلية المتطورة ========== */
+        .attendance-modal {
+            max-width: 1000px;
+        }
+
+        .attendance-summary {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .attendance-chart-container {
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .attendance-tips {
+            background: linear-gradient(135deg, var(--info-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .attendance-tips i {
+            font-size: 30px;
+        }
+
+        .attendance-tips-content {
+            flex: 1;
+        }
+
+        .attendance-tips-content h4 {
+            margin-bottom: 5px;
+        }
+
+        /* ========== نافذة النجاح ========== */
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            border-radius: 50%;
+            box-sizing: content-box;
+            border: 4px solid var(--success-color);
+        }
+
+        .check-icon::before {
+            top: 3px;
+            left: -2px;
+            width: 30px;
+            transform-origin: 100% 50%;
+            border-radius: 100px 0 0 100px;
+        }
+
+        .check-icon::after {
+            top: 0;
+            left: 30px;
+            width: 60px;
+            transform-origin: 0 50%;
+            border-radius: 0 100px 100px 0;
+            animation: rotate-circle 4.25s ease-in;
+        }
+
+        .check-icon::before, .check-icon::after {
+            content: '';
+            height: 100px;
+            position: absolute;
+            transform: rotate(-45deg);
+        }
+
+        .icon-line {
+            height: 5px;
+            background-color: var(--success-color);
+            display: block;
+            border-radius: 2px;
+            position: absolute;
+            z-index: 10;
+        }
+
+        .icon-line.line-tip {
+            top: 46px;
+            left: 14px;
+            width: 25px;
+            transform: rotate(45deg);
+            animation: icon-line-tip 0.75s;
+        }
+
+        .icon-line.line-long {
+            top: 38px;
+            right: 8px;
+            width: 47px;
+            transform: rotate(-45deg);
+            animation: icon-line-long 0.75s;
+        }
+
+        .icon-circle {
+            top: -4px;
+            left: -4px;
+            z-index: 10;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            position: absolute;
+            box-sizing: content-box;
+            border: 4px solid rgba(40, 167, 69, 0.5);
+        }
+
+        .icon-fix {
+            top: 8px;
+            width: 5px;
+            left: 26px;
+            z-index: 1;
+            height: 85px;
+            position: absolute;
+            transform: rotate(-45deg);
+            background-color: var(--card-bg);
+        }
+
+        @keyframes rotate-circle {
+            0% { transform: rotate(-45deg); }
+            5% { transform: rotate(-45deg); }
+            12% { transform: rotate(-405deg); }
+            100% { transform: rotate(-405deg); }
+        }
+
+        @keyframes icon-line-tip {
+            0% { width: 0; left: 1px; top: 19px; }
+            54% { width: 0; left: 1px; top: 19px; }
+            70% { width: 50px; left: -8px; top: 37px; }
+            84% { width: 17px; left: 21px; top: 48px; }
+            100% { width: 25px; left: 14px; top: 45px; }
+        }
+
+        @keyframes icon-line-long {
+            0% { width: 0; right: 46px; top: 54px; }
+            65% { width: 0; right: 46px; top: 54px; }
+            84% { width: 55px; right: 0px; top: 35px; }
+            100% { width: 47px; right: 8px; top: 38px; }
+        }
+
+        /* ========== الفوتر ========== */
+        .main-footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 70px 20px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-column h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .footer-info p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-section {
+            margin-top: 20px;
+        }
+
+        .social-section-title {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-icon.whatsapp { background: #25D366; }
+        .social-icon.instagram { background: #E4405F; }
+        .social-icon.facebook { background: #1877F2; }
+        .social-icon.twitter { background: #1DA1F2; }
+        .social-icon.youtube { background: #FF0000; }
+        .social-icon.telegram { background: #0088cc; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* ========== PWA Install Button ========== */
+        #installPWA {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            z-index: 9999;
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+        }
+
+        /* ========== Offline Message ========== */
+        #offlineMessage {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #ff4444;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid white;
+        }
+
+        /* ========== Floating Action Button ========== */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: var(--shadow-hover);
+            z-index: 100;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        /* ========== Animations ========== */
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+
+        /* ========== Scrollbar ========== */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== شاشة التحميل ========== -->
+    <div class="loading" id="loadingScreen">
+        <img id="loadingLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="loading-logo">
+        <div class="loading-text" id="loadingTitle">كيان شباب الوطن</div>
+    </div>
+
+    <!-- ========== الهيدر ========== -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img id="siteLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="logo-img">
+                <div class="logo-text">
+                    <h1 id="siteName">كيان شباب الوطن</h1>
+                    <p id="siteMotto">يد تبني... يد تحمي</p>
+                </div>
+            </div>
+            
+            <!-- القائمة العلوية -->
+            <nav class="desktop-nav">
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-toggle"><i class="fas fa-ellipsis-h"></i> المزيد</a>
+                        <div class="dropdown-menu">
+                            <a href="akhbar.html" class="dropdown-item"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+                            <a href="maqalat.html" class="dropdown-item"><i class="fas fa-file-alt"></i> المقالات</a>
+                            <a href="afkar.html" class="dropdown-item"><i class="fas fa-lightbulb"></i> الأفكار</a>
+                            <a href="tadrebat.html" class="dropdown-item"><i class="fas fa-graduation-cap"></i> التدريبات والدراسة</a>
+                            <a href="anshita.html" class="dropdown-item active"><i class="fas fa-calendar-alt"></i> الفعاليات والأنشطة</a>
+                            <a href="ahkam.html" class="dropdown-item"><i class="fas fa-gavel"></i> الشروط والأحكام</a>
+                            <a href="olia.html" class="dropdown-item"><i class="fas fa-user-tie"></i> الهيئة العليا</a>
+                            <a href="ahdaf.html" class="dropdown-item"><i class="fas fa-bullseye"></i> الأهداف والمميزات</a>
+                        </div>
+                    </div>
+                    
+                    <a href="kaian.html"><i class="fas fa-info-circle"></i> عن الكيان</a>
+                    <a href="tawasl.html"><i class="fas fa-envelope"></i> تواصل معنا</a>
+                </div>
+                
+                <!-- زر الثيم -->
+                <button class="theme-toggle" id="themeToggleDesktop" title="تبديل الوضع">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- زر الملف الشخصي / انضم إلينا -->
+                <a href="login.html" class="cta-button" id="profileButton">
+                    <i class="fas fa-user-plus" id="profileIcon"></i>
+                    <span id="profileText">انضم إلينا</span>
+                </a>
+            </nav>
+            
+            <!-- زر القائمة المتنقلة -->
+            <button class="mobile-nav-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- القائمة المتنقلة -->
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-item">
+                <button class="mobile-nav-link" id="themeToggleMobile" style="justify-content: space-between; background: var(--gradient-primary); color: white; border: none; width: 100%; cursor: pointer;">
+                    <span><i class="fas fa-moon"></i> تبديل الوضع</span>
+                    <i class="fas fa-adjust"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+            </div>
+            
+            <div class="mobile-nav-item mobile-dropdown">
+                <a href="#" class="mobile-dropdown-toggle" id="mobileMoreToggle">
+                    <span><i class="fas fa-ellipsis-h"></i> المزيد</span>
+                    <i class="fas fa-chevron-down" id="mobileMoreIcon"></i>
+                </a>
+                <div class="mobile-dropdown-menu" id="mobileMoreMenu">
+                    <a href="akhbar.html" class="dropdown-item"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+                    <a href="maqalat.html" class="dropdown-item"><i class="fas fa-file-alt"></i> المقالات</a>
+                    <a href="afkar.html" class="dropdown-item"><i class="fas fa-lightbulb"></i> الأفكار</a>
+                    <a href="tadrebat.html" class="dropdown-item"><i class="fas fa-graduation-cap"></i> التدريبات والدراسة</a>
+                    <a href="anshita.html" class="dropdown-item active"><i class="fas fa-calendar-alt"></i> الفعاليات والأنشطة</a>
+                    <a href="ahkam.html" class="dropdown-item"><i class="fas fa-gavel"></i> الشروط والأحكام</a>
+                    <a href="olia.html" class="dropdown-item"><i class="fas fa-user-tie"></i> الهيئة العليا</a>
+                    <a href="ahdaf.html" class="dropdown-item"><i class="fas fa-bullseye"></i> الأهداف والمميزات</a>
+                </div>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="kaian.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i> عن الكيان</a>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="tawasl.html" class="mobile-nav-link"><i class="fas fa-envelope"></i> تواصل معنا</a>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="login.html" class="mobile-nav-link" id="mobileProfileLink" style="background: var(--gradient-primary); color: white;">
+                    <i class="fas fa-user-plus" id="mobileProfileIcon"></i>
+                    <span id="mobileProfileText">انضم إلينا</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== قسم البطل ========== -->
+    <section class="page-hero">
+        <div class="page-hero-container">
+            <span class="page-hero-badge">فعاليات مميزة</span>
+            <h1 class="page-hero-title">الفعاليات <span>والأنشطة</span></h1>
+            <p class="page-hero-description">اكتشف فعالياتنا المميزة، شارك في الأنشطة المتنوعة، وتابع حضورك مع تقارير متقدمة وتحليلات ذكية</p>
+        </div>
+    </section>
+
+    <!-- ========== زر إظهار/إخفاء الإحصائيات ========== -->
+    <div class="stats-toggle-container">
+        <button class="stats-toggle-btn" id="toggleStatsBtn">
+            <i class="fas fa-chart-line"></i>
+            <span id="toggleStatsText">إظهار الإحصائيات</span>
+            <i class="fas fa-chevron-down" id="toggleStatsIcon"></i>
+        </button>
+    </div>
+
+    <!-- ========== لوحة الإحصائيات المتقدمة ========== -->
+    <div class="dashboard-stats" id="dashboardStats">
+        <!-- سيتم تعبئة الإحصائيات هنا ديناميكياً -->
+    </div>
+
+    <!-- ========== التبويبات ========== -->
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="available">
+                <i class="fas fa-calendar-alt"></i>
+                الفعاليات المتاحة
+            </button>
+            <button class="tab-btn" data-tab="registered">
+                <i class="fas fa-check-circle"></i>
+                الفعاليات المسجلة
+            </button>
+            <button class="tab-btn" data-tab="attended">
+                <i class="fas fa-user-check"></i>
+                الفعاليات التي حضرتها
+            </button>
+        </div>
+
+        <!-- تبويب الفعاليات المتاحة -->
+        <div class="tab-content active" id="available">
+            <div class="events-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        الفعاليات المتاحة
+                    </h2>
+                    <span class="section-count" id="availableCount">0 فعالية</span>
+                </div>
+                <div class="events-grid" id="availableEvents">
+                    <!-- سيتم تحميل الفعاليات المتاحة هنا -->
+                </div>
+                <!-- Pagination for available -->
+                <div class="pagination" id="availablePagination" style="display: none;">
+                    <button class="pagination-btn" id="availablePrevBtn">
+                        <i class="fas fa-chevron-right"></i>
+                        السابق
+                    </button>
+                    <span class="pagination-info" id="availablePageInfo">الصفحة 1 من 1</span>
+                    <button class="pagination-btn" id="availableNextBtn">
+                        التالي
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويب الفعاليات المسجلة -->
+        <div class="tab-content" id="registered">
+            <div class="events-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-check-circle"></i>
+                        الفعاليات المسجلة
+                    </h2>
+                    <span class="section-count" id="registeredCount">0 فعالية</span>
+                </div>
+                <div class="events-grid" id="registeredEvents">
+                    <!-- سيتم تحميل الفعاليات المسجلة هنا -->
+                </div>
+                <!-- Pagination for registered -->
+                <div class="pagination" id="registeredPagination" style="display: none;">
+                    <button class="pagination-btn" id="registeredPrevBtn">
+                        <i class="fas fa-chevron-right"></i>
+                        السابق
+                    </button>
+                    <span class="pagination-info" id="registeredPageInfo">الصفحة 1 من 1</span>
+                    <button class="pagination-btn" id="registeredNextBtn">
+                        التالي
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويب الفعاليات التي حضرها -->
+        <div class="tab-content" id="attended">
+            <div class="events-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-user-check"></i>
+                        الفعاليات التي حضرتها
+                    </h2>
+                    <span class="section-count" id="attendedCount">0 فعالية</span>
+                </div>
+                <div class="events-grid" id="attendedEvents">
+                    <!-- سيتم تحميل الفعاليات التي حضرها العضو هنا -->
+                </div>
+                <!-- Pagination for attended -->
+                <div class="pagination" id="attendedPagination" style="display: none;">
+                    <button class="pagination-btn" id="attendedPrevBtn">
+                        <i class="fas fa-chevron-right"></i>
+                        السابق
+                    </button>
+                    <span class="pagination-info" id="attendedPageInfo">الصفحة 1 من 1</span>
+                    <button class="pagination-btn" id="attendedNextBtn">
+                        التالي
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== نافذة التفاصيل المتطورة ========== -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-info-circle"></i>
+                    تفاصيل الفعالية
+                </h2>
+                <button class="close-modal" id="closeDetailsModal">&times;</button>
+            </div>
+            <div class="modal-body" id="detailsModalBody">
+                <!-- سيتم تحميل التفاصيل هنا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== نافذة الحضور التفصيلية المتطورة ========== -->
+    <div class="modal" id="attendanceModal">
+        <div class="modal-content attendance-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-calendar-check"></i>
+                    تقرير الحضور المتقدم
+                </h2>
+                <button class="close-modal" id="closeAttendanceModal">&times;</button>
+            </div>
+            <div class="modal-body" id="attendanceModalBody">
+                <!-- سيتم تحميل تفاصيل الحضور هنا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== نافذة التسجيل ========== -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content register-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-pen"></i>
+                    التسجيل في الفعالية
+                </h2>
+                <button class="close-modal" id="closeRegisterModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="registerEventInfo"></div>
+                
+                <div id="registerForm">
+                    <div class="form-group">
+                        <label class="required">
+                            <i class="fas fa-id-card"></i>
+                            رقم العضوية
+                        </label>
+                        <input type="text" class="form-input" id="membershipNumber" placeholder="رقم عضويتك" readonly>
+                    </div>
+
+                    <div id="codeInput" style="display: none;">
+                        <div class="form-group">
+                            <label class="required">
+                                <i class="fas fa-qrcode"></i>
+                                كود الدفع
+                            </label>
+                            <input type="text" class="form-input" id="paymentCode" placeholder="أدخل كود الدفع">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="memberPreview" style="display: none;"></div>
+                <div id="registerMessage"></div>
+
+                <button class="btn btn-success" id="confirmRegisterBtn" style="width: 100%;">
+                    <i class="fas fa-check-circle"></i>
+                    تأكيد التسجيل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== نافذة النجاح ========== -->
+    <div class="modal" id="successModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-body" style="text-align: center; padding: 40px 30px;">
+                <div class="success-checkmark" style="margin-bottom: 20px;">
+                    <div class="check-icon">
+                        <span class="icon-line line-tip"></span>
+                        <span class="icon-line line-long"></span>
+                        <div class="icon-circle"></div>
+                        <div class="icon-fix"></div>
+                    </div>
+                </div>
+                <h3 style="margin: 20px 0 10px; color: var(--primary-color);" id="successTitle">تم التسجيل بنجاح</h3>
+                <p style="color: var(--text-secondary);" id="successMessage">تم تسجيلك في الفعالية بنجاح</p>
+            </div>
+            <div class="modal-footer" style="justify-content: center; padding: 20px;">
+                <button class="btn btn-primary" id="closeSuccessModal">
+                    <i class="fas fa-check"></i>
+                    حسناً
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== الفوتر ========== -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <img id="footerLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="logo-img" style="width: 80px; height: 80px; margin-bottom: 20px;">
+                <p style="color: var(--text-muted); line-height: 1.7;" id="footerDescription">
+                    منصة وطنية تهدف إلى تمكين الشباب، وتعزيز الانتماء الوطني، وبناء قدرات الأجيال القادمة.
+                </p>
+                
+                <div class="social-section">
+                    <div class="social-section-title">تابعونا على:</div>
+                    <div class="social-icons" id="socialIcons"></div>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="kaian.html"><i class="fas fa-chevron-left"></i> عن الكيان</a></li>
+                    <li><a href="ahdaf.html"><i class="fas fa-chevron-left"></i> الأهداف والمميزات</a></li>
+                    <li><a href="anshita.html"><i class="fas fa-chevron-left"></i> الفعاليات والأنشطة</a></li>
+                    <li><a href="tawasl.html"><i class="fas fa-chevron-left"></i> تواصل معنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خدماتنا</h3>
+                <ul class="footer-links">
+                    <li><a href="akhbar.html"><i class="fas fa-chevron-left"></i> آخر الأخبار</a></li>
+                    <li><a href="maqalat.html"><i class="fas fa-chevron-left"></i> المقالات</a></li>
+                    <li><a href="afkar.html"><i class="fas fa-chevron-left"></i> الأفكار</a></li>
+                    <li><a href="tadrebat.html"><i class="fas fa-chevron-left"></i> التدريبات والدراسة</a></li>
+                    <li><a href="ahkam.html"><i class="fas fa-chevron-left"></i> الشروط والأحكام</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>معلومات التواصل</h3>
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> <span id="footerLocation">مصر</span></p>
+                    <p><i class="fas fa-phone"></i> <span id="footerPhone">0</span></p>
+                    <p><i class="fas fa-envelope"></i> <span id="footerEmail">0</span></p>
+                    <p><i class="fas fa-clock"></i> <span id="footerHours">0</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p id="copyrightText">© كيان شباب الوطن. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- ========== Floating Action Button ========== -->
+    <button class="fab" id="fabBtn" title="الذهاب للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ============================================
+        // FIREBASE CONFIGURATION
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAPNL9mHZaeN_Ud2L7vBUv7PRethRqUp5Q",
+            authDomain: "bashar-kaian.firebaseapp.com",
+            projectId: "bashar-kaian",
+            storageBucket: "bashar-kaian.firebasestorage.app",
+            messagingSenderId: "955237848826",
+            appId: "1:955237848826:web:39e7ca4ee2d958a5c31b43"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // ============================================
+        // المتغيرات العامة
+        // ============================================
+        let currentUser = null;
+        let userData = null;
+        let memberData = null;
+        let allEvents = [];
+        let userEventRegistrations = [];
+        let userEventAttendance = [];
+        let eventAttendanceRecords = [];
+        let siteSettings = null;
+        let currentEventForRegistration = null;
+        let eventsLoaded = false;
+        let statsVisible = false;
+
+        // ============================================
+        // متغيرات الصفحات (Pagination)
+        // ============================================
+        const ITEMS_PER_PAGE = 6;
+        
+        // حالة الصفحات لكل تبويب
+        let paginationState = {
+            available: { currentPage: 1, totalPages: 1 },
+            registered: { currentPage: 1, totalPages: 1 },
+            attended: { currentPage: 1, totalPages: 1 }
+        };
+
+        // ============================================
+        // عناصر DOM
+        // ============================================
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loadingLogo = document.getElementById('loadingLogo');
+        const loadingTitle = document.getElementById('loadingTitle');
+        const siteLogo = document.getElementById('siteLogo');
+        const siteName = document.getElementById('siteName');
+        const siteMotto = document.getElementById('siteMotto');
+        const favicon = document.getElementById('favicon');
+        const pageTitle = document.getElementById('pageTitle');
+        const footerLogo = document.getElementById('footerLogo');
+        const footerDescription = document.getElementById('footerDescription');
+        const footerLocation = document.getElementById('footerLocation');
+        const footerPhone = document.getElementById('footerPhone');
+        const footerEmail = document.getElementById('footerEmail');
+        const footerHours = document.getElementById('footerHours');
+        const copyrightText = document.getElementById('copyrightText');
+        const socialIcons = document.getElementById('socialIcons');
+        const profileButton = document.getElementById('profileButton');
+        const profileText = document.getElementById('profileText');
+        const profileIcon = document.getElementById('profileIcon');
+        const mobileProfileLink = document.getElementById('mobileProfileLink');
+        const mobileProfileText = document.getElementById('mobileProfileText');
+        const mobileProfileIcon = document.getElementById('mobileProfileIcon');
+        const fabBtn = document.getElementById('fabBtn');
+        const dashboardStats = document.getElementById('dashboardStats');
+        const toggleStatsBtn = document.getElementById('toggleStatsBtn');
+        const toggleStatsText = document.getElementById('toggleStatsText');
+        const toggleStatsIcon = document.getElementById('toggleStatsIcon');
+
+        // Theme elements
+        const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileMoreToggle = document.getElementById('mobileMoreToggle');
+        const mobileMoreIcon = document.getElementById('mobileMoreIcon');
+        const mobileMoreMenu = document.getElementById('mobileMoreMenu');
+
+        // Events elements
+        const availableEvents = document.getElementById('availableEvents');
+        const registeredEvents = document.getElementById('registeredEvents');
+        const attendedEvents = document.getElementById('attendedEvents');
+        const availableCount = document.getElementById('availableCount');
+        const registeredCount = document.getElementById('registeredCount');
+        const attendedCount = document.getElementById('attendedCount');
+
+        // Pagination elements
+        const availablePagination = document.getElementById('availablePagination');
+        const registeredPagination = document.getElementById('registeredPagination');
+        const attendedPagination = document.getElementById('attendedPagination');
+        
+        const availablePrevBtn = document.getElementById('availablePrevBtn');
+        const availableNextBtn = document.getElementById('availableNextBtn');
+        const availablePageInfo = document.getElementById('availablePageInfo');
+        
+        const registeredPrevBtn = document.getElementById('registeredPrevBtn');
+        const registeredNextBtn = document.getElementById('registeredNextBtn');
+        const registeredPageInfo = document.getElementById('registeredPageInfo');
+        
+        const attendedPrevBtn = document.getElementById('attendedPrevBtn');
+        const attendedNextBtn = document.getElementById('attendedNextBtn');
+        const attendedPageInfo = document.getElementById('attendedPageInfo');
+
+        // Tab elements
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Modal elements
+        const detailsModal = document.getElementById('detailsModal');
+        const attendanceModal = document.getElementById('attendanceModal');
+        const registerModal = document.getElementById('registerModal');
+        const successModal = document.getElementById('successModal');
+        const closeDetailsModal = document.getElementById('closeDetailsModal');
+        const closeAttendanceModal = document.getElementById('closeAttendanceModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const closeSuccessModal = document.getElementById('closeSuccessModal');
+
+        // Register form elements
+        const registerEventInfo = document.getElementById('registerEventInfo');
+        const registerForm = document.getElementById('registerForm');
+        const membershipNumber = document.getElementById('membershipNumber');
+        const codeInput = document.getElementById('codeInput');
+        const paymentCode = document.getElementById('paymentCode');
+        const memberPreview = document.getElementById('memberPreview');
+        const registerMessage = document.getElementById('registerMessage');
+        const confirmRegisterBtn = document.getElementById('confirmRegisterBtn');
+
+        // ============================================
+        // THEME MANAGEMENT
+        // ============================================
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('kaian-site-theme');
+            const hour = new Date().getHours();
+            
+            if (savedTheme === 'dark') {
+                enableDarkMode();
+            } else if (savedTheme === 'light') {
+                enableLightMode();
+            } else {
+                if (hour >= 18 || hour < 6) {
+                    enableDarkMode();
+                } else {
+                    enableLightMode();
+                }
+            }
+        }
+
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            const themeIcons = document.querySelectorAll('.theme-toggle i, #themeToggleMobile i');
+            themeIcons.forEach(icon => {
+                if (icon.classList.contains('fa-moon')) {
+                    icon.className = 'fas fa-sun';
+                }
+            });
+            localStorage.setItem('kaian-site-theme', 'dark');
+        }
+
+        function enableLightMode() {
+            document.body.classList.remove('dark-mode');
+            const themeIcons = document.querySelectorAll('.theme-toggle i, #themeToggleMobile i');
+            themeIcons.forEach(icon => {
+                if (icon.classList.contains('fa-sun')) {
+                    icon.className = 'fas fa-moon';
+                }
+            });
+            localStorage.setItem('kaian-site-theme', 'light');
+        }
+
+        function toggleTheme() {
+            document.body.classList.contains('dark-mode') ? enableLightMode() : enableDarkMode();
+        }
+
+        themeToggleDesktop.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // ============================================
+        // TOGGLE STATS
+        // ============================================
+        toggleStatsBtn.addEventListener('click', function() {
+            statsVisible = !statsVisible;
+            if (statsVisible) {
+                dashboardStats.classList.add('show');
+                toggleStatsText.textContent = 'إخفاء الإحصائيات';
+                toggleStatsIcon.className = 'fas fa-chevron-up';
+            } else {
+                dashboardStats.classList.remove('show');
+                toggleStatsText.textContent = 'إظهار الإحصائيات';
+                toggleStatsIcon.className = 'fas fa-chevron-down';
+            }
+        });
+
+        // ============================================
+        // MOBILE NAVIGATION
+        // ============================================
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.className = mobileNav.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+            
+            if (!mobileNav.classList.contains('active')) {
+                mobileMoreMenu.classList.remove('active');
+                mobileMoreIcon.className = 'fas fa-chevron-down';
+            }
+        });
+
+        mobileMoreToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            mobileMoreMenu.classList.toggle('active');
+            mobileMoreIcon.className = mobileMoreMenu.classList.contains('active') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!mobileNav.contains(e.target) && !mobileToggle.contains(e.target) && !mobileMoreToggle.contains(e.target)) {
+                mobileNav.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                if (icon) icon.className = 'fas fa-bars';
+                mobileMoreMenu.classList.remove('active');
+                mobileMoreIcon.className = 'fas fa-chevron-down';
+            }
+        });
+
+        // ============================================
+        // PAGINATION SETUP
+        // ============================================
+        function setupPaginationListeners() {
+            // Available pagination
+            availablePrevBtn.addEventListener('click', () => {
+                if (paginationState.available.currentPage > 1) {
+                    paginationState.available.currentPage--;
+                    renderAvailableEvents();
+                }
+            });
+            
+            availableNextBtn.addEventListener('click', () => {
+                if (paginationState.available.currentPage < paginationState.available.totalPages) {
+                    paginationState.available.currentPage++;
+                    renderAvailableEvents();
+                }
+            });
+            
+            // Registered pagination
+            registeredPrevBtn.addEventListener('click', () => {
+                if (paginationState.registered.currentPage > 1) {
+                    paginationState.registered.currentPage--;
+                    renderRegisteredEvents();
+                }
+            });
+            
+            registeredNextBtn.addEventListener('click', () => {
+                if (paginationState.registered.currentPage < paginationState.registered.totalPages) {
+                    paginationState.registered.currentPage++;
+                    renderRegisteredEvents();
+                }
+            });
+            
+            // Attended pagination
+            attendedPrevBtn.addEventListener('click', () => {
+                if (paginationState.attended.currentPage > 1) {
+                    paginationState.attended.currentPage--;
+                    renderAttendedEvents();
+                }
+            });
+            
+            attendedNextBtn.addEventListener('click', () => {
+                if (paginationState.attended.currentPage < paginationState.attended.totalPages) {
+                    paginationState.attended.currentPage++;
+                    renderAttendedEvents();
+                }
+            });
+        }
+
+        // ============================================
+        // SESSION MANAGEMENT
+        // ============================================
+        function checkUserSession() {
+            let user = null;
+            const userSession = localStorage.getItem('kaian-user-session');
+            
+            if (userSession) {
+                try { 
+                    user = JSON.parse(userSession); 
+                } catch (error) { 
+                    console.error('User session error:', error); 
+                }
+            } else {
+                const adminSession = localStorage.getItem('kaian-admin-session');
+                if (adminSession) {
+                    try { 
+                        user = JSON.parse(adminSession); 
+                    } catch (error) { 
+                        console.error('Admin session error:', error); 
+                    }
+                }
+            }
+            
+            if (user) {
+                const userName = user.displayName || user.username || 'مستخدم';
+                profileText.textContent = `مرحباً ${userName}`;
+                profileIcon.className = 'fas fa-user-circle';
+                profileButton.href = 'profile.html';
+                
+                mobileProfileText.textContent = `مرحباً ${userName}`;
+                mobileProfileIcon.className = 'fas fa-user-circle';
+                mobileProfileLink.href = 'profile.html';
+            } else {
+                profileText.textContent = 'انضم إلينا';
+                profileIcon.className = 'fas fa-user-plus';
+                profileButton.href = 'login.html';
+                
+                mobileProfileText.textContent = 'انضم إلينا';
+                mobileProfileIcon.className = 'fas fa-user-plus';
+                mobileProfileLink.href = 'login.html';
+            }
+            
+            return user;
+        }
+
+        // ============================================
+        // LOAD SITE SETTINGS
+        // ============================================
+        async function loadSiteSettings() {
+            try {
+                const cachedSettings = localStorage.getItem('kaian-site-settings-cache');
+                if (cachedSettings) {
+                    try {
+                        siteSettings = JSON.parse(cachedSettings);
+                        updateSiteSettings(siteSettings);
+                    } catch (e) {}
+                }
+                
+                const settingsDoc = await db.collection('site_settings').doc('main_settings').get();
+                
+                if (settingsDoc.exists) {
+                    siteSettings = settingsDoc.data();
+                    updateSiteSettings(siteSettings);
+                    localStorage.setItem('kaian-site-settings-cache', JSON.stringify(siteSettings));
+                }
+            } catch (error) {
+                console.error('Error loading site settings:', error);
+            }
+        }
+
+        function updateSiteSettings(settings) {
+            if (settings.siteName) {
+                siteName.textContent = settings.siteName;
+                loadingTitle.textContent = settings.siteName;
+                pageTitle.textContent = `الفعاليات والأنشطة - ${settings.siteName}`;
+            }
+            
+            if (settings.logoUrl) {
+                siteLogo.src = settings.logoUrl;
+                footerLogo.src = settings.logoUrl;
+                loadingLogo.src = settings.logoUrl;
+                
+                const faviconUrl = settings.faviconUrl || settings.logoUrl;
+                favicon.href = faviconUrl;
+                updateFavicon(faviconUrl);
+            }
+            
+            if (settings.motto) {
+                siteMotto.textContent = settings.motto;
+            }
+            
+            if (settings.description) {
+                footerDescription.textContent = settings.description.length > 100 
+                    ? settings.description.substring(0, 100) + '...' 
+                    : settings.description;
+            }
+            
+            if (settings.contactInfo) {
+                if (settings.contactInfo.location) footerLocation.textContent = settings.contactInfo.location;
+                if (settings.contactInfo.phone) footerPhone.textContent = settings.contactInfo.phone;
+                if (settings.contactInfo.email) footerEmail.textContent = settings.contactInfo.email;
+                if (settings.contactInfo.hours) footerHours.textContent = settings.contactInfo.hours;
+            }
+            
+            if (settings.socialMedia) {
+                updateSocialLinks(settings.socialMedia);
+            }
+            
+            if (settings.copyright) {
+                copyrightText.textContent = settings.copyright;
+            }
+        }
+
+        function updateFavicon(url) {
+            const newFavicon = document.createElement('link');
+            newFavicon.rel = 'icon';
+            newFavicon.type = 'image/x-icon';
+            newFavicon.href = url;
+            
+            const existingFavicon = document.querySelector('link[rel="icon"]');
+            if (existingFavicon) {
+                document.head.removeChild(existingFavicon);
+            }
+            
+            document.head.appendChild(newFavicon);
+        }
+
+        function updateSocialLinks(socialMedia) {
+            socialIcons.innerHTML = '';
+            
+            const socialPlatforms = [
+                { key: 'whatsapp', icon: 'fab fa-whatsapp', label: 'واتساب', cls: 'whatsapp' },
+                { key: 'instagram', icon: 'fab fa-instagram', label: 'إنستجرام', cls: 'instagram' },
+                { key: 'facebook', icon: 'fab fa-facebook-f', label: 'فيسبوك', cls: 'facebook' },
+                { key: 'twitter', icon: 'fab fa-twitter', label: 'تويتر', cls: 'twitter' },
+                { key: 'youtube', icon: 'fab fa-youtube', label: 'يوتيوب', cls: 'youtube' },
+                { key: 'telegram', icon: 'fab fa-telegram', label: 'تلجرام', cls: 'telegram' }
+            ];
+            
+            let hasLinks = false;
+            
+            socialPlatforms.forEach(platform => {
+                if (socialMedia[platform.key]) {
+                    hasLinks = true;
+                    const link = document.createElement('a');
+                    link.href = socialMedia[platform.key];
+                    link.target = '_blank';
+                    link.className = `social-icon ${platform.cls}`;
+                    link.title = platform.label;
+                    link.innerHTML = `<i class="${platform.icon}"></i>`;
+                    socialIcons.appendChild(link);
+                }
+            });
+            
+            if (!hasLinks) {
+                const message = document.createElement('div');
+                message.style.cssText = 'color: #ccc; font-size: 0.9rem; text-align: center; width: 100%; padding: 10px;';
+                message.innerHTML = 'تابعونا قريباً<br><small>سيتم إضافة وسائل التواصل قريباً</small>';
+                socialIcons.appendChild(message);
+            }
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        function showAlert(message, type = 'info') {
+            Swal.fire({
+                icon: type,
+                title: message,
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'غير محدد';
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('ar-EG', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } catch (error) {
+                return 'غير محدد';
+            }
+        }
+
+        function formatDateShort(dateString) {
+            if (!dateString) return 'غير محدد';
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('ar-EG');
+            } catch (error) {
+                return 'غير محدد';
+            }
+        }
+
+        function formatTime(timeString) {
+            if (!timeString) return 'غير محدد';
+            return timeString;
+        }
+
+        function showLoading() {
+            loadingScreen.style.display = 'flex';
+            loadingScreen.style.opacity = '1';
+        }
+
+        function hideLoading() {
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 300);
+        }
+
+        function showModal(modal) {
+            modal.classList.add('active');
+        }
+
+        function hideModal(modal) {
+            modal.classList.remove('active');
+        }
+
+        function showSuccess(message = 'تم التسجيل بنجاح') {
+            document.getElementById('successMessage').textContent = message;
+            showModal(successModal);
+        }
+
+        // ============================================
+        // TAB MANAGEMENT
+        // ============================================
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // Load tab data if events are loaded
+                if (eventsLoaded) {
+                    switch(tabId) {
+                        case 'available':
+                            renderAvailableEvents();
+                            break;
+                        case 'registered':
+                            renderRegisteredEvents();
+                            break;
+                        case 'attended':
+                            renderAttendedEvents();
+                            break;
+                    }
+                }
+            });
+        });
+
+        // ============================================
+        // LOAD MEMBER DATA FROM PROFILE
+        // ============================================
+        async function loadMemberData() {
+            if (!currentUser) return null;
+            
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                
+                // Load user data
+                const userDoc = await db.collection('users').doc(userId).get();
+                if (userDoc.exists) {
+                    userData = userDoc.data();
+                    userData.id = userDoc.id;
+                }
+                
+                // Load member data
+                const memberSnapshot = await db.collection('members')
+                    .where('userId', '==', userId)
+                    .where('status', 'in', ['active', 'approved'])
+                    .limit(1)
+                    .get();
+                
+                if (!memberSnapshot.empty) {
+                    memberData = memberSnapshot.docs[0].data();
+                    memberData.id = memberSnapshot.docs[0].id;
+                } else {
+                    memberData = null;
+                }
+                
+                return memberData;
+            } catch (error) {
+                console.error('Error loading member data:', error);
+                return null;
+            }
+        }
+
+        // ============================================
+        // LOAD EVENTS
+        // ============================================
+        async function loadAllEvents() {
+            try {
+                showLoading();
+                
+                // Get all published events
+                const eventsSnapshot = await db.collection('events')
+                    .where('status', '==', 'published')
+                    .get();
+                
+                allEvents = [];
+                eventsSnapshot.forEach(doc => {
+                    allEvents.push({ id: doc.id, ...doc.data() });
+                });
+                
+                // Get counts for each event
+                const registrationsSnapshot = await db.collection('event_registrations').get();
+                const registrationCounts = {};
+                registrationsSnapshot.forEach(doc => {
+                    const data = doc.data();
+                    registrationCounts[data.eventId] = (registrationCounts[data.eventId] || 0) + 1;
+                });
+                
+                // Add registration count to each event
+                allEvents = allEvents.map(event => ({
+                    ...event,
+                    currentRegistrations: registrationCounts[event.id] || 0,
+                    eventDays: event.eventDays || 1
+                }));
+                
+                // If user is logged in, get their registrations and attendance
+                if (currentUser && memberData) {
+                    await loadUserEventRegistrations(memberData.id);
+                } else {
+                    userEventRegistrations = [];
+                    userEventAttendance = [];
+                    eventAttendanceRecords = [];
+                }
+                
+                eventsLoaded = true;
+                
+                // Render dashboard stats if member exists
+                if (memberData) {
+                    renderDashboardStats();
+                }
+                
+                // Render all tabs
+                renderAvailableEvents();
+                renderRegisteredEvents();
+                renderAttendedEvents();
+                
+            } catch (error) {
+                console.error('Error loading events:', error);
+                showAlert('حدث خطأ في تحميل الفعاليات', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function loadUserEventRegistrations(memberId) {
+            try {
+                // Get user registrations
+                const registrationsSnapshot = await db.collection('event_registrations')
+                    .where('memberId', '==', memberId)
+                    .get();
+                
+                userEventRegistrations = [];
+                registrationsSnapshot.forEach(doc => {
+                    userEventRegistrations.push({ id: doc.id, ...doc.data() });
+                });
+                
+                // Get user attendance records
+                const attendanceSnapshot = await db.collection('event_attendance')
+                    .where('memberId', '==', memberId)
+                    .get();
+                
+                eventAttendanceRecords = [];
+                attendanceSnapshot.forEach(doc => {
+                    eventAttendanceRecords.push(doc.data());
+                });
+                
+                // Get unique event IDs from attendance
+                userEventAttendance = [...new Set(eventAttendanceRecords.map(a => a.eventId))];
+                
+            } catch (error) {
+                console.error('Error loading user registrations:', error);
+            }
+        }
+
+        // ============================================
+        // RENDER DASHBOARD STATS
+        // ============================================
+        function renderDashboardStats() {
+            const totalEvents = allEvents.length;
+            const registeredCount = userEventRegistrations.length;
+            const attendedCount = userEventAttendance.length;
+            const completionRate = registeredCount > 0 ? Math.round((attendedCount / registeredCount) * 100) : 0;
+            
+            // حساب إجمالي أيام الحضور
+            let totalAttendedDays = 0;
+            eventAttendanceRecords.forEach(record => {
+                if (record.day) totalAttendedDays++;
+            });
+            
+            dashboardStats.innerHTML = `
+                <div class="stat-card animate__animated animate__fadeInUp">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-label">إجمالي الفعاليات</div>
+                    <div class="stat-value">${totalEvents}</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-label">الفعاليات المسجلة</div>
+                    <div class="stat-value">${registeredCount}</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: ${registeredCount > 0 ? Math.min(100, (registeredCount / totalEvents) * 100) : 0}%"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-label">الفعاليات المحضورة</div>
+                    <div class="stat-value">${attendedCount}</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: ${completionRate}%"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-label">أيام الحضور</div>
+                    <div class="stat-value">${totalAttendedDays}</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // الحصول على تفاصيل حضور العضو في فعالية معينة
+        // ============================================
+        function getAttendanceDetails(eventId) {
+            const memberAttendance = eventAttendanceRecords.filter(a => a.eventId === eventId);
+            const event = allEvents.find(e => e.id === eventId);
+            const totalDays = event?.eventDays || 1;
+            
+            const attendedDays = memberAttendance.filter(a => a.day).length;
+            const notAttendedDays = totalDays - attendedDays;
+            const attendanceRate = Math.round((attendedDays / totalDays) * 100) || 0;
+            
+            // إنشاء مصفوفة الأيام
+            const days = [];
+            for (let i = 1; i <= totalDays; i++) {
+                const attended = memberAttendance.some(a => a.day === i);
+                days.push({
+                    day: i,
+                    attended: attended,
+                    date: memberAttendance.find(a => a.day === i)?.attendanceDate || null
+                });
+            }
+            
+            return {
+                totalDays,
+                attendedDays,
+                notAttendedDays,
+                attendanceRate,
+                days,
+                records: memberAttendance
+            };
+        }
+
+        // ============================================
+        // RENDER FUNCTIONS WITH PAGINATION
+        // ============================================
+        function renderAvailableEvents() {
+            const now = new Date().toISOString().split('T')[0];
+            
+            // Filter available events
+            const allAvailable = allEvents.filter(event => {
+                const isRegistered = userEventRegistrations.some(r => r.eventId === event.id);
+                const isAttended = userEventAttendance.includes(event.id);
+                const isRegistrationExpired = event.registrationEnd < now;
+                const isFull = event.currentRegistrations >= (event.maxParticipants || 999999);
+                
+                return !isRegistered && !isAttended && !isRegistrationExpired && !isFull;
+            });
+            
+            availableCount.textContent = `${allAvailable.length} فعالية`;
+            
+            // Update pagination
+            paginationState.available.totalPages = Math.ceil(allAvailable.length / ITEMS_PER_PAGE) || 1;
+            if (paginationState.available.currentPage > paginationState.available.totalPages) {
+                paginationState.available.currentPage = 1;
+            }
+            
+            // Get current page items
+            const startIndex = (paginationState.available.currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const currentPageEvents = allAvailable.slice(startIndex, endIndex);
+            
+            // Update pagination UI
+            availablePageInfo.textContent = `الصفحة ${paginationState.available.currentPage} من ${paginationState.available.totalPages}`;
+            availablePrevBtn.disabled = paginationState.available.currentPage === 1;
+            availableNextBtn.disabled = paginationState.available.currentPage === paginationState.available.totalPages;
+            availablePagination.style.display = paginationState.available.totalPages > 1 ? 'flex' : 'none';
+            
+            if (allAvailable.length === 0) {
+                availableEvents.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>لا توجد فعاليات متاحة حالياً</h3>
+                        <p>ترقبوا فعاليات جديدة قريباً</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            availableEvents.innerHTML = currentPageEvents.map((event, index) => 
+                renderEventCard(event, 'available', index)
+            ).join('');
+        }
+
+        function renderRegisteredEvents() {
+            // Filter registered events
+            const allRegistered = allEvents.filter(event => {
+                const isRegistered = userEventRegistrations.some(r => r.eventId === event.id);
+                const isAttended = userEventAttendance.includes(event.id);
+                
+                return isRegistered && !isAttended;
+            });
+            
+            registeredCount.textContent = `${allRegistered.length} فعالية`;
+            
+            // Update pagination
+            paginationState.registered.totalPages = Math.ceil(allRegistered.length / ITEMS_PER_PAGE) || 1;
+            if (paginationState.registered.currentPage > paginationState.registered.totalPages) {
+                paginationState.registered.currentPage = 1;
+            }
+            
+            // Get current page items
+            const startIndex = (paginationState.registered.currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const currentPageEvents = allRegistered.slice(startIndex, endIndex);
+            
+            // Update pagination UI
+            registeredPageInfo.textContent = `الصفحة ${paginationState.registered.currentPage} من ${paginationState.registered.totalPages}`;
+            registeredPrevBtn.disabled = paginationState.registered.currentPage === 1;
+            registeredNextBtn.disabled = paginationState.registered.currentPage === paginationState.registered.totalPages;
+            registeredPagination.style.display = paginationState.registered.totalPages > 1 ? 'flex' : 'none';
+            
+            if (allRegistered.length === 0) {
+                registeredEvents.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>لم تسجل في أي فعالية بعد</h3>
+                        <p>تصفح الفعاليات المتاحة وسجل الآن</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            registeredEvents.innerHTML = currentPageEvents.map((event, index) => 
+                renderEventCard(event, 'registered', index)
+            ).join('');
+        }
+
+        function renderAttendedEvents() {
+            // Filter attended events
+            const allAttended = allEvents.filter(event => 
+                userEventAttendance.includes(event.id)
+            );
+            
+            attendedCount.textContent = `${allAttended.length} فعالية`;
+            
+            // Update pagination
+            paginationState.attended.totalPages = Math.ceil(allAttended.length / ITEMS_PER_PAGE) || 1;
+            if (paginationState.attended.currentPage > paginationState.attended.totalPages) {
+                paginationState.attended.currentPage = 1;
+            }
+            
+            // Get current page items
+            const startIndex = (paginationState.attended.currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const currentPageEvents = allAttended.slice(startIndex, endIndex);
+            
+            // Update pagination UI
+            attendedPageInfo.textContent = `الصفحة ${paginationState.attended.currentPage} من ${paginationState.attended.totalPages}`;
+            attendedPrevBtn.disabled = paginationState.attended.currentPage === 1;
+            attendedNextBtn.disabled = paginationState.attended.currentPage === paginationState.attended.totalPages;
+            attendedPagination.style.display = paginationState.attended.totalPages > 1 ? 'flex' : 'none';
+            
+            if (allAttended.length === 0) {
+                attendedEvents.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-check"></i>
+                        <h3>لم تحضر أي فعالية بعد</h3>
+                        <p>احرص على حضور الفعاليات المسجلة</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            attendedEvents.innerHTML = currentPageEvents.map((event, index) => 
+                renderEventCard(event, 'attended', index)
+            ).join('');
+        }
+
+        function renderEventCard(event, type, index) {
+            const now = new Date().toISOString().split('T')[0];
+            const isRegistrationExpired = event.registrationEnd < now;
+            const isFull = event.currentRegistrations >= (event.maxParticipants || 999999);
+            const progress = event.maxParticipants ? 
+                Math.min(100, Math.round((event.currentRegistrations / event.maxParticipants) * 100)) : 0;
+            
+            // الحصول على تفاصيل الحضور إذا كان العضو مسجل
+            let attendanceDetails = null;
+            let daysHTML = '';
+            
+            if (type === 'attended' || (type === 'registered' && userEventRegistrations.some(r => r.eventId === event.id))) {
+                attendanceDetails = getAttendanceDetails(event.id);
+                
+                // إنشاء مؤشرات الأيام
+                let daysIndicators = '';
+                attendanceDetails.days.forEach(day => {
+                    daysIndicators += `
+                        <div class="day-indicator ${day.attended ? 'attended' : 'not-attended'}" 
+                             title="اليوم ${day.day}: ${day.attended ? 'حضر' : 'لم يحضر'}">
+                            ${day.day}
+                        </div>
+                    `;
+                });
+                
+                daysHTML = `
+                    <div class="event-days-progress">
+                        <div class="days-header">
+                            <h4><i class="fas fa-calendar-week"></i> أيام الفعالية</h4>
+                            <span>${attendanceDetails.attendedDays}/${attendanceDetails.totalDays}</span>
+                        </div>
+                        <div class="days-grid">
+                            ${daysIndicators}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            let statusHTML = '';
+            let registerButton = null;
+            
+            if (type === 'available') {
+                if (isRegistrationExpired) {
+                    statusHTML = `
+                        <div class="event-status status-expired">
+                            <i class="fas fa-clock"></i>
+                            <span>انتهت مدة التسجيل</span>
+                        </div>
+                    `;
+                } else if (isFull) {
+                    statusHTML = `
+                        <div class="event-status status-full">
+                            <i class="fas fa-users"></i>
+                            <span>اكتمل العدد (${event.currentRegistrations}/${event.maxParticipants})</span>
+                        </div>
+                    `;
+                } else {
+                    statusHTML = `
+                        <div class="event-status status-available">
+                            <i class="fas fa-check-circle"></i>
+                            <span>متاح للتسجيل (${event.currentRegistrations}/${event.maxParticipants})</span>
+                        </div>
+                    `;
+                }
+                
+                registerButton = `
+                    <button class="btn btn-primary" onclick="handleRegisterClick('${event.id}')">
+                        <i class="fas fa-pen"></i> تسجيل
+                    </button>
+                `;
+            } else if (type === 'registered') {
+                statusHTML = `
+                    <div class="event-status status-registered">
+                        <i class="fas fa-check-circle"></i>
+                        <span>مسجل في هذه الفعالية</span>
+                    </div>
+                `;
+                registerButton = `
+                    <button class="btn btn-success" disabled>
+                        <i class="fas fa-check"></i> مسجل
+                    </button>
+                `;
+            } else if (type === 'attended') {
+                const attendanceRate = attendanceDetails?.attendanceRate || 0;
+                statusHTML = `
+                    <div class="event-status status-attended">
+                        <i class="fas fa-user-check"></i>
+                        <span>تم الحضور (نسبة الحضور: ${attendanceRate}%)</span>
+                    </div>
+                `;
+                registerButton = `
+                    <button class="btn btn-success" onclick="showAttendanceDetails('${event.id}')">
+                        <i class="fas fa-chart-line"></i> تقرير الحضور
+                    </button>
+                `;
+            }
+            
+            return `
+                <div class="event-card fade-in-up delay-${index % 5}">
+                    <div class="event-badge ${event.type === 'paid' ? 'badge-paid' : 'badge-free'}">
+                        ${event.type === 'paid' ? 'مدفوع' : 'مجاني'}
+                    </div>
+                    <div class="event-image">
+                        <img src="${event.imageUrl || 'https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg'}" 
+                             alt="${event.title}"
+                             onerror="this.src='https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg'">
+                        <div class="event-image-overlay">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">${event.title}</h3>
+                        
+                        <div class="event-location-time">
+                            <div class="event-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${event.location || 'لم يحدد'}
+                            </div>
+                            <div class="event-time">
+                                <i class="fas fa-clock"></i>
+                                ${event.eventTime || 'لم يحدد'}
+                            </div>
+                        </div>
+                        
+                        <div class="event-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                ${formatDateShort(event.eventDate)}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-tag"></i>
+                                ${event.type === 'paid' ? `${event.price} جنيه` : 'مجاني'}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar-week"></i>
+                                ${event.eventDays || 1} أيام
+                            </div>
+                        </div>
+                        
+                        ${daysHTML}
+                        
+                        ${type !== 'attended' ? `
+                            <div class="event-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${progress}%"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span>المسجلون: ${event.currentRegistrations}</span>
+                                    <span>الحد الأقصى: ${event.maxParticipants || 'غير محدد'}</span>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        ${statusHTML}
+                        
+                        <div class="event-actions">
+                            ${registerButton}
+                            <button class="btn btn-secondary" onclick="showDetails('${event.id}')">
+                                <i class="fas fa-info-circle"></i> تفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // HANDLE REGISTER CLICK - مع رسالة لغير الأعضاء
+        // ============================================
+        window.handleRegisterClick = function(eventId) {
+            const event = allEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            // التحقق من وجود عضوية
+            if (!memberData) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'غير مسموح بالتسجيل',
+                    text: 'يجب أن تكون عضواً في الكيان للتسجيل في الفعاليات',
+                    confirmButtonText: 'الذهاب للملف الشخصي',
+                    cancelButtonText: 'إلغاء',
+                    showCancelButton: true,
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = 'profile.html';
+                    }
+                });
+                return;
+            }
+            
+            // التحقق من حالة العضوية
+            if (memberData.status !== 'active' && memberData.status !== 'approved') {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'عضوية غير نشطة',
+                    text: 'حالة عضويتك لا تسمح بالتسجيل في الفعاليات',
+                    confirmButtonText: 'الذهاب للملف الشخصي'
+                }).then(() => {
+                    window.location.href = 'profile.html';
+                });
+                return;
+            }
+            
+            // إذا كان عضواً نشطاً، افتح نافذة التسجيل
+            openRegisterModal(eventId);
+        };
+
+        // ============================================
+        // SHOW DETAILS MODAL
+        // ============================================
+        window.showDetails = function(eventId) {
+            const event = allEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const now = new Date().toISOString().split('T')[0];
+            const isRegistrationExpired = event.registrationEnd < now;
+            const isFull = event.currentRegistrations >= (event.maxParticipants || 999999);
+            const isRegistered = userEventRegistrations.some(r => r.eventId === event.id);
+            const isAttended = userEventAttendance.includes(event.id);
+            
+            let actionButton = '';
+            
+            if (!isAttended && !isRegistered && !isRegistrationExpired && !isFull) {
+                actionButton = `
+                    <button class="btn btn-primary" onclick="handleRegisterClick('${event.id}')">
+                        <i class="fas fa-pen"></i> تسجيل الآن
+                    </button>
+                `;
+            } else if (isRegistered && !isAttended) {
+                actionButton = `
+                    <button class="btn btn-success" disabled>
+                        <i class="fas fa-check"></i> مسجل بالفعل
+                    </button>
+                `;
+            } else if (isAttended) {
+                actionButton = `
+                    <button class="btn btn-success" onclick="showAttendanceDetails('${event.id}')">
+                        <i class="fas fa-chart-line"></i> تقرير الحضور
+                    </button>
+                `;
+            }
+            
+            const modalBody = document.getElementById('detailsModalBody');
+            modalBody.innerHTML = `
+                <div class="modal-image">
+                    <img src="${event.imageUrl || 'https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg'}" 
+                         alt="${event.title}"
+                         onerror="this.src='https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg'">
+                </div>
+                
+                <div class="modal-description">${event.description || 'لا يوجد وصف'}</div>
+                
+                <div class="modal-info-grid">
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-calendar-plus"></i> بداية التسجيل</div>
+                        <div class="modal-info-value">${formatDate(event.registrationStart)}</div>
+                    </div>
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-calendar-times"></i> نهاية التسجيل</div>
+                        <div class="modal-info-value">${formatDate(event.registrationEnd)}</div>
+                    </div>
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-calendar-day"></i> تاريخ الفعالية</div>
+                        <div class="modal-info-value">${formatDate(event.eventDate)}</div>
+                    </div>
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-clock"></i> وقت الفعالية</div>
+                        <div class="modal-info-value">${event.eventTime || 'لم يحدد'}</div>
+                    </div>
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-map-marker-alt"></i> الموقع</div>
+                        <div class="modal-info-value">${event.location || 'لم يحدد'}</div>
+                    </div>
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-calendar-week"></i> عدد الأيام</div>
+                        <div class="modal-info-value">${event.eventDays || 1} أيام</div>
+                    </div>
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-users"></i> الحد الأقصى</div>
+                        <div class="modal-info-value">${event.maxParticipants || 'غير محدد'}</div>
+                    </div>
+                    <div class="modal-info-item">
+                        <div class="modal-info-label"><i class="fas fa-user-check"></i> المسجلون حالياً</div>
+                        <div class="modal-info-value">${event.currentRegistrations}</div>
+                    </div>
+                </div>
+                
+                <div class="modal-price ${event.type === 'free' ? 'free' : ''}">
+                    ${event.type === 'paid' ? `${event.price} جنيه` : 'مجاني'}
+                </div>
+                
+                <div class="modal-actions">
+                    ${actionButton}
+                    <button class="btn btn-secondary" onclick="hideModal(detailsModal)">
+                        <i class="fas fa-times"></i> إغلاق
+                    </button>
+                </div>
+            `;
+            
+            showModal(detailsModal);
+        };
+
+        // ============================================
+        // SHOW ATTENDANCE DETAILS MODAL (المتطورة)
+        // ============================================
+        window.showAttendanceDetails = function(eventId) {
+            const event = allEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const attendance = getAttendanceDetails(eventId);
+            
+            // إنشاء جدول الأيام
+            let daysTableRows = '';
+            attendance.days.forEach(day => {
+                daysTableRows += `
+                    <tr>
+                        <td>اليوم ${day.day}</td>
+                        <td>
+                            <span class="attendance-badge ${day.attended ? 'badge-present' : 'badge-absent'}">
+                                ${day.attended ? 'حاضر' : 'غائب'}
+                            </span>
+                        </td>
+                        <td>${day.attended ? '✓' : '✗'}</td>
+                    </tr>
+                `;
+            });
+            
+            const modalBody = document.getElementById('attendanceModalBody');
+            modalBody.innerHTML = `
+                <div class="attendance-summary">
+                    <h3 style="margin-bottom: 15px; color: var(--text-primary);">${event.title}</h3>
+                    
+                    <div class="attendance-stats">
+                        <div class="attendance-stat-item">
+                            <div class="attendance-stat-value">${attendance.totalDays}</div>
+                            <div class="attendance-stat-label">إجمالي الأيام</div>
+                        </div>
+                        <div class="attendance-stat-item">
+                            <div class="attendance-stat-value" style="color: var(--success-color);">${attendance.attendedDays}</div>
+                            <div class="attendance-stat-label">الأيام التي حضرتها</div>
+                        </div>
+                        <div class="attendance-stat-item">
+                            <div class="attendance-stat-value" style="color: var(--danger-color);">${attendance.notAttendedDays}</div>
+                            <div class="attendance-stat-label">الأيام التي غبت عنها</div>
+                        </div>
+                        <div class="attendance-stat-item">
+                            <div class="attendance-stat-value">${attendance.attendanceRate}%</div>
+                            <div class="attendance-stat-label">نسبة الحضور</div>
+                        </div>
+                    </div>
+                    
+                    <div class="attendance-progress-bar">
+                        <div class="attendance-progress-fill" style="width: ${attendance.attendanceRate}%"></div>
+                    </div>
+                    
+                    ${attendance.attendanceRate < 75 ? `
+                        <div class="attendance-tips">
+                            <i class="fas fa-lightbulb"></i>
+                            <div class="attendance-tips-content">
+                                <h4>نصيحة لتحسين حضورك</h4>
+                                <p>نسبة حضورك أقل من 75%، حاول الالتزام بحضور باقي الأيام لتحقيق أقصى استفادة من الفعالية</p>
+                            </div>
+                        </div>
+                    ` : attendance.attendanceRate === 100 ? `
+                        <div class="attendance-tips" style="background: var(--gradient-success);">
+                            <i class="fas fa-star"></i>
+                            <div class="attendance-tips-content">
+                                <h4>ممتاز! 🎉</h4>
+                                <p>لقد حضرت جميع أيام الفعالية بنسبة 100%، استمر في التميز</p>
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="attendance-days-table">
+                        <h4 style="margin: 20px 0 15px;">تفاصيل الأيام</h4>
+                        <table class="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>اليوم</th>
+                                    <th>الحالة</th>
+                                    <th>الحضور</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${daysTableRows}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            showModal(attendanceModal);
+        };
+
+        // ============================================
+        // REGISTRATION FUNCTIONS
+        // ============================================
+        window.openRegisterModal = function(eventId) {
+            const event = allEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            currentEventForRegistration = event;
+            
+            // عرض معلومات الفعالية
+            registerEventInfo.innerHTML = `
+                <div style="background: var(--bg-secondary); padding: 20px; border-radius: var(--radius); margin-bottom: 20px; border: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: 10px; color: var(--text-primary);">${event.title}</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 5px;">
+                        <i class="fas fa-map-marker-alt"></i> ${event.location || 'لم يحدد'}
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: 5px;">
+                        <i class="fas fa-clock"></i> ${event.eventTime || 'لم يحدد'}
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: 5px;">
+                        <i class="fas fa-calendar-alt"></i> ${formatDate(event.eventDate)}
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: 5px;">
+                        <i class="fas fa-calendar-week"></i> عدد الأيام: ${event.eventDays || 1}
+                    </p>
+                    ${event.type === 'paid' ? 
+                        `<p style="color: var(--primary-color); font-weight: 700; font-size: 1.2rem;">${event.price} جنيه</p>` : 
+                        ''
+                    }
+                </div>
+            `;
+            
+            // تعبئة رقم العضوية تلقائياً
+            membershipNumber.value = memberData.memberNumber || '';
+            
+            // إظهار/إخفاء حقل الكود
+            codeInput.style.display = event.type === 'paid' ? 'block' : 'none';
+            paymentCode.value = '';
+            
+            // إخفاء رسائل سابقة
+            registerMessage.innerHTML = '';
+            
+            showModal(registerModal);
+        };
+
+        // ============================================
+        // CONFIRM REGISTRATION
+        // ============================================
+        confirmRegisterBtn.addEventListener('click', async () => {
+            if (!memberData || !currentEventForRegistration) return;
+            
+            // التحقق من صحة البيانات قبل الإرسال
+            if (!memberData.id || !memberData.memberNumber) {
+                registerMessage.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                        بيانات العضوية غير مكتملة
+                    </div>
+                `;
+                return;
+            }
+            
+            // للفعاليات المدفوعة، التحقق من كود الدفع فقط
+            if (currentEventForRegistration.type === 'paid') {
+                const code = paymentCode.value.trim();
+                
+                if (!code) {
+                    registerMessage.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i>
+                            الرجاء إدخال كود الدفع
+                        </div>
+                    `;
+                    return;
+                }
+                
+                try {
+                    showLoading();
+                    
+                    // التحقق من صحة الكود
+                    const codeQuery = await db.collection('event_codes')
+                        .where('code', '==', code)
+                        .where('eventId', '==', currentEventForRegistration.id)
+                        .where('status', '==', 'active')
+                        .get();
+                    
+                    if (codeQuery.empty) {
+                        registerMessage.innerHTML = `
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle"></i>
+                                كود الدفع غير صحيح أو منتهي الصلاحية
+                            </div>
+                        `;
+                        hideLoading();
+                        return;
+                    }
+                    
+                    const codeDoc = codeQuery.docs[0];
+                    const codeData = codeDoc.data();
+                    
+                    // التحقق من تاريخ انتهاء الصلاحية
+                    const now = new Date().toISOString().split('T')[0];
+                    if (codeData.expiresAt < now) {
+                        registerMessage.innerHTML = `
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle"></i>
+                                انتهت صلاحية كود الدفع
+                            </div>
+                        `;
+                        hideLoading();
+                        return;
+                    }
+                    
+                    // التحقق من عدد مرات الاستخدام
+                    if (codeData.currentUses >= codeData.maxUses) {
+                        registerMessage.innerHTML = `
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle"></i>
+                                تم استخدام هذا الكود بأقصى عدد مسموح
+                            </div>
+                        `;
+                        hideLoading();
+                        return;
+                    }
+                    
+                    // للكود ذو الاستخدام الواحد، التحقق من عدم استخدامه من قبل هذا العضو
+                    if (codeData.type === 'single' && codeData.usedBy && codeData.usedBy.includes(memberData.id)) {
+                        registerMessage.innerHTML = `
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle"></i>
+                                لقد استخدمت هذا الكود بالفعل
+                            </div>
+                        `;
+                        hideLoading();
+                        return;
+                    }
+                    
+                    // تحديث استخدام الكود
+                    await codeDoc.ref.update({
+                        currentUses: codeData.currentUses + 1,
+                        usedBy: codeData.usedBy ? [...codeData.usedBy, memberData.id] : [memberData.id],
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    
+                } catch (error) {
+                    console.error('Error verifying code:', error);
+                    registerMessage.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i>
+                            حدث خطأ في التحقق من كود الدفع
+                        </div>
+                    `;
+                    hideLoading();
+                    return;
+                } finally {
+                    hideLoading();
+                }
+            }
+            
+            try {
+                showLoading();
+                
+                // تجهيز بيانات التسجيل
+                const registrationData = {
+                    eventId: currentEventForRegistration.id,
+                    memberId: memberData.id,
+                    fullName: memberData.fullName || '',
+                    username: userData?.username || '',
+                    phone: memberData.phone || '',
+                    membershipNumber: memberData.memberNumber,
+                    registrationDate: firebase.firestore.FieldValue.serverTimestamp(),
+                    paymentStatus: currentEventForRegistration.type === 'paid' ? 'paid' : 'free',
+                    paymentCode: currentEventForRegistration.type === 'paid' ? paymentCode.value.trim() : null,
+                    attended: false,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+                
+                // إنشاء سجل التسجيل
+                await db.collection('event_registrations').add(registrationData);
+                
+                // إخفاء نافذة التسجيل
+                hideModal(registerModal);
+                
+                // إظهار رسالة النجاح
+                showSuccess('تم التسجيل في الفعالية بنجاح');
+                
+                // تحديث البيانات فوراً
+                await loadUserEventRegistrations(memberData.id);
+                
+                // إعادة تعيين الصفحات إلى الصفحة الأولى
+                paginationState.available.currentPage = 1;
+                paginationState.registered.currentPage = 1;
+                paginationState.attended.currentPage = 1;
+                
+                // تحديث واجهة المستخدم فوراً
+                renderAvailableEvents();
+                renderRegisteredEvents();
+                renderAttendedEvents();
+                
+                // تحديث الإحصائيات إذا كانت ظاهرة
+                if (statsVisible) {
+                    renderDashboardStats();
+                }
+                
+            } catch (error) {
+                console.error('Error registering:', error);
+                registerMessage.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                        حدث خطأ في التسجيل: ${error.message}
+                    </div>
+                `;
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // ============================================
+        // MODAL HANDLERS
+        // ============================================
+        closeDetailsModal.addEventListener('click', () => hideModal(detailsModal));
+        closeAttendanceModal.addEventListener('click', () => hideModal(attendanceModal));
+        closeRegisterModal.addEventListener('click', () => hideModal(registerModal));
+        closeSuccessModal.addEventListener('click', () => hideModal(successModal));
+
+        window.addEventListener('click', (e) => {
+            if (e.target === detailsModal) hideModal(detailsModal);
+            if (e.target === attendanceModal) hideModal(attendanceModal);
+            if (e.target === registerModal) hideModal(registerModal);
+            if (e.target === successModal) hideModal(successModal);
+        });
+
+        // ============================================
+        // FLOATING ACTION BUTTON
+        // ============================================
+        fabBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', () => {
+            fabBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+        });
+
+        // ============================================
+        // PWA - SERVICE WORKER
+        // ============================================
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+                });
+            }
+        }
+
+        // ============================================
+        // PWA - INSTALL BUTTON
+        // ============================================
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            const installButton = document.createElement('button');
+            installButton.id = 'installPWA';
+            installButton.innerHTML = '<i class="fas fa-download"></i> تثبيت التطبيق';
+            
+            installButton.onclick = async () => {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response: ${outcome}`);
+                deferredPrompt = null;
+                installButton.remove();
+            };
+            
+            document.body.appendChild(installButton);
+            
+            setTimeout(() => {
+                if (installButton) installButton.remove();
+            }, 10000);
+        });
+
+        window.addEventListener('appinstalled', () => {
+            const btn = document.getElementById('installPWA');
+            if (btn) btn.remove();
+        });
+
+        // ============================================
+        // OFFLINE DETECTION
+        // ============================================
+        window.addEventListener('online', () => {
+            const offlineMsg = document.getElementById('offlineMessage');
+            if (offlineMsg) offlineMsg.remove();
+        });
+
+        window.addEventListener('offline', () => {
+            if (!document.getElementById('offlineMessage')) {
+                const offlineMsg = document.createElement('div');
+                offlineMsg.id = 'offlineMessage';
+                offlineMsg.innerHTML = '<i class="fas fa-wifi"></i> لا يوجد اتصال بالإنترنت';
+                document.body.appendChild(offlineMsg);
+            }
+        });
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        window.addEventListener('DOMContentLoaded', async () => {
+            // Initialize theme
+            initializeTheme();
+            
+            // Setup pagination listeners
+            setupPaginationListeners();
+            
+            // Check user session (لا ترسل إلى login)
+            currentUser = checkUserSession();
+            
+            // Load site settings
+            await loadSiteSettings();
+            
+            // Load member data if user exists
+            if (currentUser) {
+                await loadMemberData();
+            }
+            
+            // Load events (دائماً يتم تحميلها حتى للزوار)
+            await loadAllEvents();
+            
+            // Register service worker
+            registerServiceWorker();
+            
+            // Refresh session every 5 minutes
+            setInterval(() => {
+                if (currentUser) {
+                    currentUser.loginTime = new Date().getTime();
+                    localStorage.setItem('kaian-user-session', JSON.stringify(currentUser));
+                }
+            }, 5 * 60 * 1000);
+            
+            // جلب التحديثات كل 10 دقائق
+            setInterval(async () => {
+                if (currentUser && memberData) {
+                    await loadUserEventRegistrations(memberData.id);
+                    renderAvailableEvents();
+                    renderRegisteredEvents();
+                    renderAttendedEvents();
+                    
+                    if (statsVisible) {
+                        renderDashboardStats();
+                    }
+                }
+            }, 10 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>

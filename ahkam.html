@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الشروط والأحكام | كيان شباب الوطن</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#c4161c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="كيان شباب الوطن">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="كيان شباب الوطن">
+  <meta name="msapplication-TileColor" content="#c4161c">
+  <meta name="msapplication-TileImage" content="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+  
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+  <link rel="apple-touch-icon" sizes="152x152" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+  <link rel="apple-touch-icon" sizes="167x167" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+  
+  <!-- Splash Screens for iOS -->
+  <link rel="apple-touch-startup-image" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+  
+  <!-- Favicon -->
+  <link id="favicon" rel="icon" type="image/x-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  
+  <style>
+    /* ========== المتغيرات والثيمات - مطابق للصفحة الرئيسية ========== */
+    :root {
+      --primary-color: #c4161c;
+      --primary-dark: #9a1015;
+      --primary-light: #e63946;
+      --secondary-color: #2a6e78;
+      --secondary-dark: #1d4d54;
+      --secondary-light: #3a8d9a;
+      --accent-color: #d4a017;
+      --accent-dark: #b08612;
+      --accent-light: #e6b730;
+      
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-tertiary: #e9ecef;
+      
+      --text-primary: #212529;
+      --text-secondary: #495057;
+      --text-muted: #6c757d;
+      --text-light: #ffffff;
+      
+      --border-color: #dee2e6;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+      
+      --card-bg: #ffffff;
+      --header-bg: #ffffff;
+      --footer-bg: #1a1a1a;
+      --footer-text: #f8f9fa;
+      
+      --gradient-primary: linear-gradient(135deg, #c4161c 0%, #9a1015 100%);
+      --gradient-secondary: linear-gradient(135deg, #2a6e78 0%, #1d4d54 100%);
+      --gradient-accent: linear-gradient(135deg, #d4a017 0%, #b08612 100%);
+      
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 12px;
+    }
+
+    /* النمط الليلي - مطابق للصفحة الرئيسية */
+    body.dark-mode {
+      --primary-color: #e63946;
+      --primary-dark: #c4161c;
+      --primary-light: #ff6b6b;
+      --secondary-color: #3a8d9a;
+      --secondary-dark: #2a6e78;
+      --secondary-light: #4db5c4;
+      --accent-color: #e6b730;
+      --accent-dark: #d4a017;
+      --accent-light: #f3d264;
+      
+      --bg-primary: #121212;
+      --bg-secondary: #1e1e1e;
+      --bg-tertiary: #2d2d2d;
+      
+      --text-primary: #ffffff;
+      --text-secondary: #e0e0e0;
+      --text-muted: #aaaaaa;
+      --text-light: #ffffff;
+      
+      --border-color: #333333;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+      
+      --card-bg: #1e1e1e;
+      --header-bg: #1a1a1a;
+      --footer-bg: #0d0d0d;
+      --footer-text: #e9ecef;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: var(--transition);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========== شاشة التحميل - مطابقة للصفحة الرئيسية ========== */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+
+    .loading-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      object-fit: cover;
+      border: 3px solid var(--primary-color);
+      animation: pulse 2s infinite;
+    }
+
+    .loading-text {
+      color: var(--primary-color);
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ========== الهيدر - مطابق للصفحة الرئيسية ========== */
+    .main-header {
+      background-color: var(--header-bg);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--primary-color);
+    }
+
+    .logo-text h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ========== القائمة العلوية (ديستوب) ========== */
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .desktop-nav {
+        display: none;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      position: relative;
+      padding: 5px 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ========== القائمة المنسدلة ========== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle::after {
+      content: '▼';
+      font-size: 0.8rem;
+      margin-right: 5px;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: var(--card-bg);
+      min-width: 220px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      padding: 10px 0;
+      display: none;
+      border: 1px solid var(--border-color);
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 15px;
+    }
+
+    .dropdown-item:hover {
+      background: var(--primary-color);
+      color: var(--text-light);
+    }
+
+    .dropdown-item i {
+      width: 20px;
+      text-align: center;
+      margin-left: 10px;
+      font-size: 16px;
+    }
+
+    /* ========== زر الثيم ========== */
+    .theme-toggle {
+      background: var(--gradient-primary);
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ========== زر انضم إلينا ========== */
+    .cta-button {
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ========== القائمة المتنقلة ========== */
+    .mobile-nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--primary-color);
+      cursor: pointer;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .mobile-nav-toggle:hover {
+      background: var(--bg-secondary);
+    }
+
+    @media (max-width: 992px) {
+      .mobile-nav-toggle {
+        display: flex;
+      }
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 80px;
+      right: -100%;
+      width: 100%;
+      height: calc(100vh - 80px);
+      background: var(--bg-primary);
+      transition: var(--transition);
+      z-index: 999;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 992px) {
+      .mobile-nav {
+        display: block;
+      }
+    }
+
+    .mobile-nav.active {
+      right: 0;
+    }
+
+    .mobile-nav-item {
+      margin-bottom: 10px;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-radius: var(--radius);
+      background: var(--bg-secondary);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .mobile-nav-link:hover {
+      background: var(--primary-color);
+      color: var(--text-light);
+    }
+
+    .mobile-nav-link i {
+      margin-left: 10px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .mobile-dropdown {
+      margin-bottom: 10px;
+    }
+
+    .mobile-dropdown-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-radius: var(--radius);
+      background: var(--bg-secondary);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .mobile-dropdown-menu {
+      padding-right: 20px;
+      margin-top: 10px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .mobile-dropdown-menu.active {
+      display: block;
+    }
+
+    /* ========== هيدر الصفحة الداخلية ========== */
+    .page-hero {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      padding: 60px 20px;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .page-hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero-container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .page-hero-content {
+      flex: 1;
+    }
+
+    .page-hero-badge {
+      display: inline-block;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .page-hero-title {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 768px) {
+      .page-hero-title {
+        font-size: 32px;
+      }
+    }
+
+    .page-hero-title span {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-hero-description {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .page-hero-icon {
+      width: 120px;
+      height: 120px;
+      background: var(--gradient-primary);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 48px;
+      box-shadow: var(--shadow);
+      transform: rotate(5deg);
+      transition: var(--transition);
+    }
+
+    .page-hero-icon:hover {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    /* ========== تبويبات الصفحة ========== */
+    .tabs-section {
+      padding: 40px 20px 0;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tabs-container {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      margin-bottom: 40px;
+    }
+
+    .tab-btn {
+      padding: 15px 25px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tab-btn i {
+      font-size: 18px;
+    }
+
+    .tab-btn.active {
+      background: var(--gradient-primary);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: var(--bg-tertiary);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .tabs-container {
+        flex-direction: column;
+      }
+      
+      .tab-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* ========== محتوى التبويبات ========== */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ========== قسم المحتوى الرئيسي ========== */
+    .content-section {
+      padding: 40px 20px 60px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .terms-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .terms-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .terms-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid var(--gradient-primary);
+      position: relative;
+    }
+
+    .terms-title i {
+      margin-left: 15px;
+      color: var(--primary-color);
+    }
+
+    .terms-content {
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .terms-content h2 {
+      font-size: 24px;
+      color: var(--secondary-color);
+      margin: 30px 0 15px;
+    }
+
+    .terms-content h3 {
+      font-size: 20px;
+      color: var(--accent-color);
+      margin: 25px 0 10px;
+    }
+
+    .terms-content p {
+      margin-bottom: 15px;
+    }
+
+    .terms-content ul, .terms-content ol {
+      margin-right: 20px;
+      margin-bottom: 20px;
+    }
+
+    .terms-content li {
+      margin-bottom: 8px;
+    }
+
+    .terms-content strong {
+      color: var(--primary-color);
+    }
+
+    /* ========== كروت العقوبات ========== */
+    .penalties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .penalties-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .penalty-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .penalty-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-primary);
+    }
+
+    .penalty-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-color);
+    }
+
+    .penalty-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .penalty-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-danger, linear-gradient(135deg, #dc3545, #a71d2a));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+
+    .penalty-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 0;
+    }
+
+    .penalty-description {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .penalty-punishment {
+      background: var(--bg-tertiary);
+      padding: 15px;
+      border-radius: 8px;
+      border-right: 3px solid var(--accent-color);
+    }
+
+    .penalty-punishment strong {
+      color: var(--accent-color);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .penalty-punishment span {
+      color: var(--text-primary);
+    }
+
+    /* ========== كروت القوانين المصرية ========== */
+    .laws-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .laws-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .law-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .law-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-color);
+    }
+
+    .law-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .law-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+
+    .law-title {
+      flex: 1;
+    }
+
+    .law-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 5px;
+    }
+
+    .law-number {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .law-articles {
+      background: var(--bg-tertiary);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .law-content {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ========== تاريخ التحديث ========== */
+    .update-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 40px;
+      padding: 20px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .update-info i {
+      color: var(--primary-color);
+    }
+
+    /* ========== الفوتر - مطابق للصفحة الرئيسية ========== */
+    .main-footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 70px 20px 30px;
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-column h3 {
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: white;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--gradient-primary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(-5px);
+    }
+
+    .footer-info p {
+      margin-bottom: 15px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-section {
+      margin-top: 20px;
+    }
+
+    .social-section-title {
+      color: white;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px);
+    }
+
+    .social-icon.whatsapp { background: #25D366; }
+    .social-icon.instagram { background: #E4405F; }
+    .social-icon.facebook { background: #1877F2; }
+    .social-icon.twitter { background: #1DA1F2; }
+    .social-icon.youtube { background: #FF0000; }
+    .social-icon.telegram { background: #0088cc; }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ========== زر تثبيت PWA ========== */
+    #installPWA {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-hover);
+      z-index: 9999;
+      animation: pulse 2s infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid white;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* ========== رسالة الأوفلاين ========== */
+    #offlineMessage {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff4444;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 9999;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ========== أنيميشن ========== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+
+    /* ========== حالة عدم وجود بيانات ========== */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      margin-bottom: 20px;
+      color: var(--border-color);
+    }
+
+    .empty-state h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state p {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== شاشة التحميل - مطابقة للصفحة الرئيسية ========== -->
+  <div class="loading" id="loadingScreen">
+    <img id="loadingLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="loading-logo">
+    <div class="loading-text" id="loadingTitle">كيان شباب الوطن</div>
+  </div>
+
+  <!-- ========== الهيدر - مطابق للصفحة الرئيسية ========== -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo-section">
+        <img id="siteLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="logo-img">
+        <div class="logo-text">
+          <h1 id="siteName">كيان شباب الوطن</h1>
+          <p id="siteMotto">يد تبني...يد تحمي</p>
+        </div>
+      </div>
+      
+      <!-- القائمة العلوية (ديستوب) -->
+      <nav class="desktop-nav">
+        <div class="nav-links">
+          <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+          
+          <div class="dropdown">
+            <a href="#" class="dropdown-toggle"><i class="fas fa-ellipsis-h"></i> المزيد</a>
+            <div class="dropdown-menu">
+              <a href="akhbar.html" class="dropdown-item"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+              <a href="maqalat.html" class="dropdown-item"><i class="fas fa-file-alt"></i> المقالات</a>
+              <a href="afkar.html" class="dropdown-item"><i class="fas fa-lightbulb"></i> الأفكار</a>
+              <a href="tadrebat.html" class="dropdown-item"><i class="fas fa-graduation-cap"></i> التدريبات والدراسة</a>
+              <a href="terms.html" class="dropdown-item" style="background: var(--primary-color); color: white;"><i class="fas fa-gavel"></i> الشروط والأحكام</a>
+              <a href="olia.html" class="dropdown-item"><i class="fas fa-user-tie"></i> الهيئة العليا</a>
+              <a href="ahdaf.html" class="dropdown-item"><i class="fas fa-bullseye"></i> الأهداف والمميزات</a>
+            </div>
+          </div>
+          
+          <a href="kaian.html"><i class="fas fa-info-circle"></i> عن الكيان</a>
+          <a href="anshita.html"><i class="fas fa-calendar-alt"></i> الفعاليات والأنشطة</a>
+          <a href="tawasl.html"><i class="fas fa-envelope"></i> تواصل معنا</a>
+        </div>
+        
+        <!-- زر الثيم -->
+        <button class="theme-toggle" id="themeToggleDesktop" title="تبديل الوضع">
+          <i class="fas fa-moon"></i>
+        </button>
+        
+        <!-- زر انضم إلينا -->
+        <a href="login.html" class="cta-button" id="joinButton">
+          <i class="fas fa-user-plus"></i>
+          <span id="joinText">انضم إلينا</span>
+        </a>
+      </nav>
+      
+      <!-- زر القائمة المتنقلة -->
+      <button class="mobile-nav-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- القائمة المتنقلة -->
+    <div class="mobile-nav" id="mobileNav">
+      <div class="mobile-nav-item">
+        <button class="mobile-nav-link" id="themeToggleMobile" style="justify-content: space-between; background: var(--gradient-primary); color: white; border: none; width: 100%; cursor: pointer;">
+          <span><i class="fas fa-moon"></i> تبديل الوضع</span>
+          <i class="fas fa-adjust"></i>
+        </button>
+      </div>
+      
+      <div class="mobile-nav-item">
+        <a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+      </div>
+      
+      <div class="mobile-nav-item mobile-dropdown">
+        <a href="#" class="mobile-dropdown-toggle" id="mobileMoreToggle">
+          <span><i class="fas fa-ellipsis-h"></i> المزيد</span>
+          <i class="fas fa-chevron-down" id="mobileMoreIcon"></i>
+        </a>
+        <div class="mobile-dropdown-menu" id="mobileMoreMenu">
+          <a href="akhbar.html" class="dropdown-item"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+          <a href="maqalat.html" class="dropdown-item"><i class="fas fa-file-alt"></i> المقالات</a>
+          <a href="afkar.html" class="dropdown-item"><i class="fas fa-lightbulb"></i> الأفكار</a>
+          <a href="tadrebat.html" class="dropdown-item"><i class="fas fa-graduation-cap"></i> التدريبات والدراسة</a>
+          <a href="terms.html" class="dropdown-item" style="background: var(--primary-color); color: white;"><i class="fas fa-gavel"></i> الشروط والأحكام</a>
+          <a href="olia.html" class="dropdown-item"><i class="fas fa-user-tie"></i> الهيئة العليا</a>
+          <a href="ahdaf.html" class="dropdown-item"><i class="fas fa-bullseye"></i> الأهداف والمميزات</a>
+        </div>
+      </div>
+      
+      <div class="mobile-nav-item">
+        <a href="kaian.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i> عن الكيان</a>
+      </div>
+      
+      <div class="mobile-nav-item">
+        <a href="anshita.html" class="mobile-nav-link"><i class="fas fa-calendar-alt"></i> الفعاليات والأنشطة</a>
+      </div>
+      
+      <div class="mobile-nav-item">
+        <a href="tawasl.html" class="mobile-nav-link"><i class="fas fa-envelope"></i> تواصل معنا</a>
+      </div>
+      
+      <div class="mobile-nav-item" id="mobileJoinItem">
+        <a href="login.html" class="mobile-nav-link" id="mobileJoinLink" style="background: var(--gradient-primary); color: white;">
+          <i class="fas fa-user-plus"></i>
+          <span id="mobileJoinText">انضم إلينا</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== قسم الهيرو الداخلي ========== -->
+  <section class="page-hero">
+    <div class="page-hero-container">
+      <div class="page-hero-content fade-in-up">
+        <span class="page-hero-badge">الوثائق الرسمية</span>
+        <h1 class="page-hero-title">الشروط <span>والأحكام</span></h1>
+        <p class="page-hero-description" id="heroDescription">تعرف على الشروط والأحكام وسياسة الخصوصية والعقوبات والقوانين المصرية المنظمة لعمل الكيان</p>
+      </div>
+      <div class="page-hero-icon fade-in-up delay-1">
+        <i class="fas fa-gavel"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== تبويبات الصفحة ========== -->
+  <section class="tabs-section">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="main-terms">
+        <i class="fas fa-file-contract"></i>
+        الشروط والأحكام
+      </button>
+      <button class="tab-btn" data-tab="privacy">
+        <i class="fas fa-lock"></i>
+        سياسة الخصوصية
+      </button>
+      <button class="tab-btn" data-tab="penalties">
+        <i class="fas fa-exclamation-triangle"></i>
+        العقوبات والجزاءات
+      </button>
+      <button class="tab-btn" data-tab="laws">
+        <i class="fas fa-balance-scale"></i>
+        القوانين المصرية
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== المحتوى ========== -->
+  <section class="content-section">
+    <!-- تبويب الشروط والأحكام -->
+    <div id="main-terms-tab" class="tab-content active">
+      <div class="terms-card fade-in-up">
+        <h2 class="terms-title">
+          <i class="fas fa-file-contract"></i>
+          <span id="mainTermsTitle">الشروط والأحكام العامة</span>
+        </h2>
+        <div class="terms-content" id="mainTermsContent">
+          <!-- سيتم تحميل المحتوى من Firebase -->
+          <div class="empty-state">
+            <i class="fas fa-file-alt"></i>
+            <h3>جاري تحميل الشروط والأحكام...</h3>
+            <p>الرجاء الانتظار قليلاً</p>
+          </div>
+        </div>
+        <div class="update-info" id="mainTermsUpdateInfo">
+          <i class="fas fa-clock"></i>
+          <span>آخر تحديث: جاري التحميل...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويب سياسة الخصوصية -->
+    <div id="privacy-tab" class="tab-content">
+      <div class="terms-card fade-in-up">
+        <h2 class="terms-title">
+          <i class="fas fa-lock"></i>
+          <span id="privacyTitle">سياسة الخصوصية وحماية البيانات</span>
+        </h2>
+        <div class="terms-content" id="privacyContent">
+          <div class="empty-state">
+            <i class="fas fa-shield-alt"></i>
+            <h3>جاري تحميل سياسة الخصوصية...</h3>
+            <p>الرجاء الانتظار قليلاً</p>
+          </div>
+        </div>
+        <div class="update-info" id="privacyUpdateInfo">
+          <i class="fas fa-clock"></i>
+          <span>آخر تحديث: جاري التحميل...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويب العقوبات والجزاءات -->
+    <div id="penalties-tab" class="tab-content">
+      <div class="terms-card fade-in-up">
+        <h2 class="terms-title">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span id="penaltiesTitle">عقوبات مخالفة شروط الكيان</span>
+        </h2>
+        <div id="penaltiesContainer" class="penalties-grid">
+          <!-- سيتم تحميل العقوبات من Firebase -->
+          <div class="empty-state" style="grid-column: 1/-1;">
+            <i class="fas fa-gavel"></i>
+            <h3>جاري تحميل العقوبات...</h3>
+            <p>الرجاء الانتظار قليلاً</p>
+          </div>
+        </div>
+        <div class="update-info" id="penaltiesUpdateInfo">
+          <i class="fas fa-clock"></i>
+          <span>آخر تحديث: جاري التحميل...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويب القوانين المصرية -->
+    <div id="laws-tab" class="tab-content">
+      <div class="terms-card fade-in-up">
+        <h2 class="terms-title">
+          <i class="fas fa-balance-scale"></i>
+          <span>القوانين المصرية ذات الصلة</span>
+        </h2>
+        <div id="lawsContainer" class="laws-grid">
+          <!-- سيتم تحميل القوانين من Firebase -->
+          <div class="empty-state" style="grid-column: 1/-1;">
+            <i class="fas fa-book-law"></i>
+            <h3>جاري تحميل القوانين...</h3>
+            <p>الرجاء الانتظار قليلاً</p>
+          </div>
+        </div>
+        <div class="update-info" id="lawsUpdateInfo">
+          <i class="fas fa-clock"></i>
+          <span>آخر تحديث: جاري التحميل...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== الفوتر - مطابق للصفحة الرئيسية ========== -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <img id="footerLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="logo-img" style="width: 80px; height: 80px; margin-bottom: 20px;">
+        <p style="color: var(--text-muted); line-height: 1.7;" id="footerDescription">منصة وطنية تهدف إلى تمكين الشباب، وتعزيز الانتماء الوطني، وبناء قدرات الأجيال القادمة.</p>
+        <div class="social-section">
+          <div class="social-section-title">تابعونا على:</div>
+          <div class="social-icons" id="socialIcons"></div>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3>روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+          <li><a href="kaian.html"><i class="fas fa-chevron-left"></i> عن الكيان</a></li>
+          <li><a href="ahdaf.html"><i class="fas fa-chevron-left"></i> الأهداف والمميزات</a></li>
+          <li><a href="anshita.html"><i class="fas fa-chevron-left"></i> الفعاليات والأنشطة</a></li>
+          <li><a href="tawasl.html"><i class="fas fa-chevron-left"></i> تواصل معنا</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>خدماتنا</h3>
+        <ul class="footer-links">
+          <li><a href="akhbar.html"><i class="fas fa-chevron-left"></i> آخر الأخبار</a></li>
+          <li><a href="maqalat.html"><i class="fas fa-chevron-left"></i> المقالات</a></li>
+          <li><a href="afkar.html"><i class="fas fa-chevron-left"></i> الأفكار</a></li>
+          <li><a href="tadrebat.html"><i class="fas fa-chevron-left"></i> التدريبات والدراسة</a></li>
+          <li><a href="terms.html"><i class="fas fa-chevron-left"></i> الشروط والأحكام</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>معلومات التواصل</h3>
+        <div class="footer-info">
+          <p><i class="fas fa-map-marker-alt"></i> <span id="footerLocation">مصر</span></p>
+          <p><i class="fas fa-phone"></i> <span id="footerPhone">0</span></p>
+          <p><i class="fas fa-envelope"></i> <span id="footerEmail">0</span></p>
+          <p><i class="fas fa-clock"></i> <span id="footerHours">0</span></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p id="copyrightText">© كيان شباب الوطن. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================
+    // FIREBASE CONFIGURATION - نفس الإعدادات
+    // ============================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPNL9mHZaeN_Ud2L7vBUv7PRethRqUp5Q",
+      authDomain: "bashar-kaian.firebaseapp.com",
+      projectId: "bashar-kaian",
+      storageBucket: "bashar-kaian.firebasestorage.app",
+      messagingSenderId: "955237848826",
+      appId: "1:955237848826:web:39e7ca4ee2d958a5c31b43",
+      measurementId: "G-4DJR2X7PFH"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // ============================================
+    // DOM ELEMENTS
+    // ============================================
+    const loadingScreen = document.getElementById('loadingScreen');
+    const loadingLogo = document.getElementById('loadingLogo');
+    const loadingTitle = document.getElementById('loadingTitle');
+    const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileMoreToggle = document.getElementById('mobileMoreToggle');
+    const mobileMoreIcon = document.getElementById('mobileMoreIcon');
+    const mobileMoreMenu = document.getElementById('mobileMoreMenu');
+    const joinButton = document.getElementById('joinButton');
+    const joinText = document.getElementById('joinText');
+    const favicon = document.getElementById('favicon');
+    const mobileJoinLink = document.getElementById('mobileJoinLink');
+    const mobileJoinText = document.getElementById('mobileJoinText');
+    const siteLogo = document.getElementById('siteLogo');
+    const siteName = document.getElementById('siteName');
+    const siteMotto = document.getElementById('siteMotto');
+    const footerLogo = document.getElementById('footerLogo');
+    const footerDescription = document.getElementById('footerDescription');
+    const socialIcons = document.getElementById('socialIcons');
+    const footerLocation = document.getElementById('footerLocation');
+    const footerPhone = document.getElementById('footerPhone');
+    const footerEmail = document.getElementById('footerEmail');
+    const footerHours = document.getElementById('footerHours');
+    const copyrightText = document.getElementById('copyrightText');
+    
+    // Terms page elements
+    const heroDescription = document.getElementById('heroDescription');
+    const mainTermsTitle = document.getElementById('mainTermsTitle');
+    const mainTermsContent = document.getElementById('mainTermsContent');
+    const mainTermsUpdateInfo = document.getElementById('mainTermsUpdateInfo');
+    const privacyTitle = document.getElementById('privacyTitle');
+    const privacyContent = document.getElementById('privacyContent');
+    const privacyUpdateInfo = document.getElementById('privacyUpdateInfo');
+    const penaltiesTitle = document.getElementById('penaltiesTitle');
+    const penaltiesContainer = document.getElementById('penaltiesContainer');
+    const penaltiesUpdateInfo = document.getElementById('penaltiesUpdateInfo');
+    const lawsContainer = document.getElementById('lawsContainer');
+    const lawsUpdateInfo = document.getElementById('lawsUpdateInfo');
+
+    // ============================================
+    // THEME MANAGEMENT - مطابق للصفحة الرئيسية
+    // ============================================
+    function initializeTheme() {
+      const savedTheme = localStorage.getItem('kaian-site-theme');
+      const hour = new Date().getHours();
+      
+      if (savedTheme === 'dark') {
+        enableDarkMode();
+      } else if (savedTheme === 'light') {
+        enableLightMode();
+      } else {
+        if (hour >= 18 || hour < 6) {
+          enableDarkMode();
+        } else {
+          enableLightMode();
+        }
+      }
+    }
+
+    function enableDarkMode() {
+      document.body.classList.add('dark-mode');
+      document.querySelectorAll('.theme-toggle i, #themeToggleMobile i').forEach(icon => {
+        if (icon.classList.contains('fa-moon')) {
+          icon.className = 'fas fa-sun';
+        }
+      });
+      localStorage.setItem('kaian-site-theme', 'dark');
+    }
+
+    function enableLightMode() {
+      document.body.classList.remove('dark-mode');
+      document.querySelectorAll('.theme-toggle i, #themeToggleMobile i').forEach(icon => {
+        if (icon.classList.contains('fa-sun')) {
+          icon.className = 'fas fa-moon';
+        }
+      });
+      localStorage.setItem('kaian-site-theme', 'light');
+    }
+
+    function toggleTheme() {
+      document.body.classList.contains('dark-mode') ? enableLightMode() : enableDarkMode();
+    }
+
+    themeToggleDesktop.addEventListener('click', toggleTheme);
+    themeToggleMobile.addEventListener('click', toggleTheme);
+
+    // ============================================
+    // MOBILE NAVIGATION - مطابق للصفحة الرئيسية
+    // ============================================
+    mobileToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('active');
+      const icon = mobileToggle.querySelector('i');
+      icon.className = mobileNav.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+      if (!mobileNav.classList.contains('active')) {
+        mobileMoreMenu.classList.remove('active');
+        mobileMoreIcon.className = 'fas fa-chevron-down';
+      }
+    });
+
+    mobileMoreToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      mobileMoreMenu.classList.toggle('active');
+      mobileMoreIcon.className = mobileMoreMenu.classList.contains('active') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileNav.contains(e.target) && !mobileToggle.contains(e.target) && !mobileMoreToggle.contains(e.target)) {
+        mobileNav.classList.remove('active');
+        mobileToggle.querySelector('i').className = 'fas fa-bars';
+        mobileMoreMenu.classList.remove('active');
+        mobileMoreIcon.className = 'fas fa-chevron-down';
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link, .dropdown-item').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('active');
+        mobileToggle.querySelector('i').className = 'fas fa-bars';
+        mobileMoreMenu.classList.remove('active');
+        mobileMoreIcon.className = 'fas fa-chevron-down';
+      });
+    });
+
+    // ============================================
+    // SESSION MANAGEMENT - مطابق للصفحة الرئيسية
+    // ============================================
+    function checkUserSession() {
+      let userData = null;
+      const userSession = localStorage.getItem('kaian-user-session');
+      
+      if (userSession) {
+        try { userData = JSON.parse(userSession); } 
+        catch (error) { console.error('User session error:', error); }
+      } else {
+        const adminSession = localStorage.getItem('kaian-admin-session');
+        if (adminSession) {
+          try { userData = JSON.parse(adminSession); } 
+          catch (error) { console.error('Admin session error:', error); }
+        }
+      }
+      
+      if (userData) {
+        const userName = userData.displayName || userData.username || 'مستخدم';
+        joinText.textContent = `مرحباً ${userName}`;
+        joinButton.href = 'profile.html';
+        mobileJoinText.textContent = `مرحباً ${userName}`;
+        mobileJoinLink.href = 'profile.html';
+        mobileJoinLink.classList.add('profile-link');
+      } else {
+        joinText.textContent = 'انضم إلينا';
+        joinButton.href = 'login.html';
+        mobileJoinText.textContent = 'انضم إلينا';
+        mobileJoinLink.href = 'login.html';
+        mobileJoinLink.classList.remove('profile-link');
+      }
+    }
+
+    // ============================================
+    // TAB MANAGEMENT
+    // ============================================
+    function initializeTabs() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.dataset.tab;
+          
+          // Update active states
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          tabContents.forEach(content => content.classList.remove('active'));
+          document.getElementById(`${tabId}-tab`).classList.add('active');
+        });
+      });
+    }
+
+    // ============================================
+    // LOAD SITE SETTINGS
+    // ============================================
+    async function loadSiteSettings() {
+      try {
+        const settingsDoc = await db.collection('site_settings').doc('main_settings').get();
+        
+        if (settingsDoc.exists) {
+          const settings = settingsDoc.data();
+          
+          // Update site name
+          if (settings.siteName) {
+            siteName.textContent = settings.siteName;
+            loadingTitle.textContent = settings.siteName;
+            document.title = `الشروط والأحكام | ${settings.siteName}`;
+          }
+          
+          // Update logo
+          if (settings.logoUrl) {
+            [siteLogo, footerLogo, loadingLogo].forEach(el => {
+              if (el) el.src = settings.logoUrl;
+            });
+            favicon.href = settings.faviconUrl || settings.logoUrl;
+          }
+          
+          // Update motto
+          siteMotto.textContent = settings.motto || "يد تبني...يد تحمي";
+          
+          // Update footer description
+          footerDescription.textContent = settings.description ? 
+            (settings.description.length > 100 ? settings.description.substring(0, 100) + '...' : settings.description) 
+            : footerDescription.textContent;
+          
+          // Update contact info
+          if (settings.contactInfo) {
+            const updateContact = (el, value) => { if (el) el.textContent = value || 'معلومات غير متوفرة'; };
+            updateContact(footerLocation, settings.contactInfo.location);
+            updateContact(footerPhone, settings.contactInfo.phone);
+            updateContact(footerEmail, settings.contactInfo.email);
+            updateContact(footerHours, settings.contactInfo.hours);
+          }
+          
+          // Update social links
+          if (settings.socialMedia) updateSocialLinks(settings.socialMedia);
+          
+          // Update copyright
+          if (settings.copyright) copyrightText.textContent = settings.copyright;
+          
+          // Update hero description
+          if (settings.termsDescription) heroDescription.textContent = settings.termsDescription;
+        }
+      } catch (error) {
+        console.error('Error loading site settings:', error);
+      }
+    }
+
+    function updateSocialLinks(socialMedia) {
+      socialIcons.innerHTML = '';
+      const platforms = [
+        { key: 'whatsapp', icon: 'fab fa-whatsapp', label: 'واتساب', cls: 'whatsapp' },
+        { key: 'instagram', icon: 'fab fa-instagram', label: 'إنستجرام', cls: 'instagram' },
+        { key: 'facebook', icon: 'fab fa-facebook-f', label: 'فيسبوك', cls: 'facebook' },
+        { key: 'twitter', icon: 'fab fa-twitter', label: 'تويتر', cls: 'twitter' },
+        { key: 'youtube', icon: 'fab fa-youtube', label: 'يوتيوب', cls: 'youtube' },
+        { key: 'telegram', icon: 'fab fa-telegram', label: 'تلجرام', cls: 'telegram' }
+      ];
+      
+      let hasLinks = false;
+      platforms.forEach(p => {
+        if (socialMedia[p.key]) {
+          hasLinks = true;
+          const link = document.createElement('a');
+          link.href = socialMedia[p.key];
+          link.target = '_blank';
+          link.className = `social-icon ${p.cls}`;
+          link.title = p.label;
+          link.innerHTML = `<i class="${p.icon}"></i>`;
+          socialIcons.appendChild(link);
+        }
+      });
+      
+      if (!hasLinks) {
+        socialIcons.innerHTML = '<div style="color: #ccc; font-size: 0.9rem; text-align: center; width: 100%; padding: 10px;">تابعونا قريباً<br><small>سيتم إضافة وسائل التواصل قريباً</small></div>';
+      }
+    }
+
+    // ============================================
+    // LOAD TERMS CONTENT FROM FIRESTORE
+    // ============================================
+    async function loadTermsContent() {
+      try {
+        loadingScreen.style.display = 'flex';
+        
+        // Load Main Terms
+        const mainTermsDoc = await db.collection('terms_conditions').doc('main_terms').get();
+        if (mainTermsDoc.exists) {
+          const data = mainTermsDoc.data();
+          if (data.title) mainTermsTitle.textContent = data.title;
+          if (data.content) {
+            mainTermsContent.innerHTML = data.content;
+          } else {
+            mainTermsContent.innerHTML = '<p style="color: var(--text-muted);">لا توجد شروط وأحكام مضافة حاليًا.</p>';
+          }
+          if (data.lastUpdated) {
+            const date = data.lastUpdated.toDate();
+            mainTermsUpdateInfo.innerHTML = `<i class="fas fa-clock"></i><span>آخر تحديث: ${formatDate(date)}</span>`;
+          }
+        } else {
+          mainTermsContent.innerHTML = '<p style="color: var(--text-muted);">لم يتم إضافة الشروط والأحكام بعد.</p>';
+        }
+
+        // Load Privacy Policy
+        const privacyDoc = await db.collection('privacy_policy').doc('general').get();
+        if (privacyDoc.exists) {
+          const data = privacyDoc.data();
+          if (data.title) privacyTitle.textContent = data.title;
+          if (data.content) {
+            privacyContent.innerHTML = data.content;
+          } else {
+            privacyContent.innerHTML = '<p style="color: var(--text-muted);">لا توجد سياسة خصوصية مضافة حاليًا.</p>';
+          }
+          if (data.lastUpdated) {
+            const date = data.lastUpdated.toDate();
+            privacyUpdateInfo.innerHTML = `<i class="fas fa-clock"></i><span>آخر تحديث: ${formatDate(date)}</span>`;
+          }
+        } else {
+          privacyContent.innerHTML = '<p style="color: var(--text-muted);">لم يتم إضافة سياسة الخصوصية بعد.</p>';
+        }
+
+        // Load Penalties
+        await loadPenalties();
+        
+        // Load Egyptian Laws
+        await loadEgyptianLaws();
+        
+      } catch (error) {
+        console.error('Error loading terms content:', error);
+        showErrorStates();
+      } finally {
+        setTimeout(() => {
+          loadingScreen.style.opacity = '0';
+          setTimeout(() => loadingScreen.style.display = 'none', 300);
+        }, 500);
+      }
+    }
+
+    async function loadPenalties() {
+      try {
+        const penaltiesDoc = await db.collection('terms_conditions').doc('penalties').get();
+        
+        if (penaltiesDoc.exists) {
+          const data = penaltiesDoc.data();
+          if (data.title) penaltiesTitle.textContent = data.title;
+          
+          if (data.penalties && data.penalties.length > 0) {
+            renderPenalties(data.penalties);
+          } else {
+            penaltiesContainer.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-check-circle"></i><h3>لا توجد عقوبات مضافة</h3><p>سيتم إضافة العقوبات قريباً</p></div>';
+          }
+          
+          if (data.lastUpdated) {
+            const date = data.lastUpdated.toDate();
+            penaltiesUpdateInfo.innerHTML = `<i class="fas fa-clock"></i><span>آخر تحديث: ${formatDate(date)}</span>`;
+          }
+        } else {
+          penaltiesContainer.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-gavel"></i><h3>لم يتم إضافة العقوبات بعد</h3><p>سيتم إضافتها قريباً من قبل إدارة الكيان</p></div>';
+        }
+      } catch (error) {
+        console.error('Error loading penalties:', error);
+        penaltiesContainer.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-exclamation-triangle"></i><h3>حدث خطأ في تحميل العقوبات</h3><p>يرجى المحاولة مرة أخرى لاحقاً</p></div>';
+      }
+    }
+
+    function renderPenalties(penalties) {
+      penaltiesContainer.innerHTML = '';
+      
+      penalties.forEach((penalty, index) => {
+        const penaltyCard = document.createElement('div');
+        penaltyCard.className = `penalty-card fade-in-up ${index > 0 ? `delay-${Math.min(index, 4)}` : ''}`;
+        
+        // Get law name
+        let lawName = 'لائحة الجزاءات الداخلية';
+        if (penalty.law === 'penal_code') lawName = 'قانون العقوبات المصري';
+        else if (penalty.law === 'cyber') lawName = 'قانون مكافحة جرائم المعلومات';
+        else if (penalty.law === 'civil') lawName = 'القانون المدني المصري';
+        else if (penalty.law && penalty.law !== 'internal') lawName = penalty.law;
+        
+        penaltyCard.innerHTML = `
+          <div class="penalty-header">
+            <div class="penalty-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 class="penalty-title">${penalty.title || 'مخالفة'}</h3>
+          </div>
+          <div class="penalty-description">
+            ${penalty.content || 'وصف المخالفة'}
+          </div>
+          <div class="penalty-punishment">
+            <strong><i class="fas fa-gavel"></i> العقوبة:</strong>
+            <span>${penalty.punishment || 'غير محدد'}</span>
+            <br>
+            <small style="display: block; margin-top: 8px; color: var(--accent-color);">
+              <i class="fas fa-balance-scale"></i> المرجع: ${lawName}
+            </small>
+          </div>
+        `;
+        
+        penaltiesContainer.appendChild(penaltyCard);
+      });
+    }
+
+    async function loadEgyptianLaws() {
+      try {
+        const lawsSnapshot = await db.collection('egyptian_laws').get();
+        
+        if (!lawsSnapshot.empty) {
+          lawsContainer.innerHTML = '';
+          
+          lawsSnapshot.docs.forEach((doc, index) => {
+            const law = doc.data();
+            renderLawCard(law, index);
+          });
+        } else {
+          lawsContainer.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-book"></i><h3>لا توجد قوانين مضافة</h3><p>سيتم إضافة القوانين المصرية ذات الصلة قريباً</p></div>';
+        }
+        
+        // Load laws update info
+        const settingsDoc = await db.collection('settings').doc('terms_status').get();
+        if (settingsDoc.exists && settingsDoc.data().lawsLastUpdated) {
+          const date = settingsDoc.data().lawsLastUpdated.toDate();
+          lawsUpdateInfo.innerHTML = `<i class="fas fa-clock"></i><span>آخر تحديث: ${formatDate(date)}</span>`;
+        }
+      } catch (error) {
+        console.error('Error loading laws:', error);
+        lawsContainer.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-exclamation-triangle"></i><h3>حدث خطأ في تحميل القوانين</h3><p>يرجى المحاولة مرة أخرى لاحقاً</p></div>';
+      }
+    }
+
+    function renderLawCard(law, index) {
+      const lawCard = document.createElement('div');
+      lawCard.className = `law-card fade-in-up ${index > 0 ? `delay-${Math.min(index, 4)}` : ''}`;
+      
+      lawCard.innerHTML = `
+        <div class="law-header">
+          <div class="law-icon">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <div class="law-title">
+            <div class="law-name">${law.name || 'قانون'}</div>
+            <div class="law-number">${law.number || ''}</div>
+          </div>
+        </div>
+        ${law.articles ? `<div class="law-articles"><i class="fas fa-file-signature"></i> ${law.articles}</div>` : ''}
+        <div class="law-content">
+          ${law.content || 'نص القانون غير متوفر'}
+        </div>
+      `;
+      
+      lawsContainer.appendChild(lawCard);
+    }
+
+    function formatDate(date) {
+      const options = { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      };
+      return date.toLocaleDateString('ar-EG', options);
+    }
+
+    function showErrorStates() {
+      mainTermsContent.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>حدث خطأ في تحميل الشروط</h3><p>يرجى المحاولة مرة أخرى لاحقاً</p></div>';
+      privacyContent.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>حدث خطأ في تحميل سياسة الخصوصية</h3><p>يرجى المحاولة مرة أخرى لاحقاً</p></div>';
+      penaltiesContainer.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-exclamation-triangle"></i><h3>حدث خطأ في تحميل العقوبات</h3><p>يرجى المحاولة مرة أخرى لاحقاً</p></div>';
+      lawsContainer.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-exclamation-triangle"></i><h3>حدث خطأ في تحميل القوانين</h3><p>يرجى المحاولة مرة أخرى لاحقاً</p></div>';
+    }
+
+    // ============================================
+    // REAL-TIME UPDATES
+    // ============================================
+    function setupRealtimeUpdates() {
+      // Listen for main terms updates
+      db.collection('terms_conditions').doc('main_terms').onSnapshot((doc) => {
+        if (doc.exists) {
+          const data = doc.data();
+          if (data.title) mainTermsTitle.textContent = data.title;
+          if (data.content) mainTermsContent.innerHTML = data.content;
+          if (data.lastUpdated) {
+            const date = data.lastUpdated.toDate();
+            mainTermsUpdateInfo.innerHTML = `<i class="fas fa-clock"></i><span>آخر تحديث: ${formatDate(date)}</span>`;
+          }
+        }
+      });
+
+      // Listen for privacy policy updates
+      db.collection('privacy_policy').doc('general').onSnapshot((doc) => {
+        if (doc.exists) {
+          const data = doc.data();
+          if (data.title) privacyTitle.textContent = data.title;
+          if (data.content) privacyContent.innerHTML = data.content;
+          if (data.lastUpdated) {
+            const date = data.lastUpdated.toDate();
+            privacyUpdateInfo.innerHTML = `<i class="fas fa-clock"></i><span>آخر تحديث: ${formatDate(date)}</span>`;
+          }
+        }
+      });
+
+      // Listen for penalties updates
+      db.collection('terms_conditions').doc('penalties').onSnapshot((doc) => {
+        if (doc.exists) {
+          const data = doc.data();
+          if (data.title) penaltiesTitle.textContent = data.title;
+          if (data.penalties) renderPenalties(data.penalties);
+          if (data.lastUpdated) {
+            const date = data.lastUpdated.toDate();
+            penaltiesUpdateInfo.innerHTML = `<i class="fas fa-clock"></i><span>آخر تحديث: ${formatDate(date)}</span>`;
+          }
+        }
+      });
+
+      // Listen for site settings updates
+      db.collection('site_settings').doc('main_settings').onSnapshot((doc) => {
+        if (doc.exists) {
+          const settings = doc.data();
+          if (settings.termsDescription) heroDescription.textContent = settings.termsDescription;
+          if (settings.siteName) {
+            siteName.textContent = settings.siteName;
+            document.title = `الشروط والأحكام | ${settings.siteName}`;
+          }
+          if (settings.motto) siteMotto.textContent = settings.motto;
+          if (settings.logoUrl) {
+            [siteLogo, footerLogo, loadingLogo].forEach(el => {
+              if (el) el.src = settings.logoUrl;
+            });
+          }
+          if (settings.socialMedia) updateSocialLinks(settings.socialMedia);
+          if (settings.copyright) copyrightText.textContent = settings.copyright;
+        }
+      });
+    }
+
+    // ============================================
+    // PWA - SERVICE WORKER REGISTRATION
+    // ============================================
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+              console.log('✅ Service Worker registered:', registration.scope);
+              
+              registration.addEventListener('updatefound', function() {
+                const newWorker = registration.installing;
+                newWorker.addEventListener('statechange', function() {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    if (confirm('📱 يتوفر تحديث جديد للتطبيق. هل تريد تحديث الصفحة الآن؟')) {
+                      window.location.reload();
+                    }
+                  }
+                });
+              });
+            })
+            .catch(function(error) {
+              console.log('❌ Service Worker registration failed:', error);
+            });
+        });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function() {
+          if (!refreshing) {
+            window.location.reload();
+            refreshing = true;
+          }
+        });
+      }
+    }
+
+    // ============================================
+    // PWA - INSTALL BUTTON
+    // ============================================
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      
+      const installButton = document.createElement('button');
+      installButton.id = 'installPWA';
+      installButton.innerHTML = '<i class="fas fa-download"></i> تثبيت التطبيق';
+      
+      installButton.onclick = async function() {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`✅ User response: ${outcome}`);
+        deferredPrompt = null;
+        installButton.remove();
+      };
+      
+      document.body.appendChild(installButton);
+      
+      setTimeout(() => {
+        if (installButton) installButton.remove();
+      }, 10000);
+    });
+
+    window.addEventListener('appinstalled', function() {
+      console.log('✅ App installed successfully');
+      const btn = document.getElementById('installPWA');
+      if (btn) btn.remove();
+    });
+
+    // ============================================
+    // OFFLINE DETECTION
+    // ============================================
+    window.addEventListener('online', function() {
+      const offlineMsg = document.getElementById('offlineMessage');
+      if (offlineMsg) offlineMsg.remove();
+    });
+
+    window.addEventListener('offline', function() {
+      if (!document.getElementById('offlineMessage')) {
+        const offlineMsg = document.createElement('div');
+        offlineMsg.id = 'offlineMessage';
+        offlineMsg.innerHTML = '<i class="fas fa-wifi"></i> لا يوجد اتصال بالإنترنت';
+        document.body.appendChild(offlineMsg);
+      }
+    });
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initializeTheme();
+      checkUserSession();
+      initializeTabs();
+      loadSiteSettings();
+      loadTermsContent();
+      setupRealtimeUpdates();
+      registerServiceWorker();
+      
+      // Refresh session every 5 seconds
+      setInterval(checkUserSession, 5000);
+    });
+  </script>
+</body>
+</html>
