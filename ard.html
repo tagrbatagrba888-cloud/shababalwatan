@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title id="pageTitle">شاهد المقال - كيان شباب الوطن</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#c4161c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="كيان شباب الوطن">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="كيان شباب الوطن">
+    <meta name="msapplication-TileColor" content="#c4161c">
+    <meta name="msapplication-TileImage" content="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    
+    <!-- Favicon -->
+    <link id="favicon" rel="icon" type="image/x-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --primary-color: #c4161c;
+            --primary-dark: #9a1015;
+            --primary-light: #e63946;
+            --secondary-color: #2a6e78;
+            --secondary-dark: #1d4d54;
+            --secondary-light: #3a8d9a;
+            --accent-color: #d4a017;
+            --accent-dark: #b08612;
+            --accent-light: #e6b730;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+            --text-light: #ffffff;
+            
+            --border-color: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+            
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+            --footer-bg: #1a1a1a;
+            --footer-text: #f8f9fa;
+            
+            --gradient-primary: linear-gradient(135deg, #c4161c 0%, #9a1015 100%);
+            --gradient-secondary: linear-gradient(135deg, #2a6e78 0%, #1d4d54 100%);
+            --gradient-accent: linear-gradient(135deg, #d4a017 0%, #b08612 100%);
+            --gradient-success: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body.dark-mode {
+            --primary-color: #e63946;
+            --primary-dark: #c4161c;
+            --primary-light: #ff6b6b;
+            --secondary-color: #3a8d9a;
+            --secondary-dark: #2a6e78;
+            --secondary-light: #4db5c4;
+            --accent-color: #e6b730;
+            --accent-dark: #d4a017;
+            --accent-light: #f3d264;
+            
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-tertiary: #2d2d2d;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --text-light: #ffffff;
+            
+            --border-color: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+            
+            --card-bg: #1e1e1e;
+            --header-bg: #1a1a1a;
+            --footer-bg: #0d0d0d;
+            --footer-text: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        .loading-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            animation: pulse 2s infinite;
+        }
+
+        .loading-text {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .main-header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .desktop-nav {
+                display: none;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle::after {
+            content: '▼';
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card-bg);
+            min-width: 220px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            padding: 10px 0;
+            display: none;
+            border: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+            margin-left: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--gradient-primary);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .cta-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 992px) {
+            .mobile-nav-toggle {
+                display: flex;
+            }
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 100%;
+            height: calc(100vh - 80px);
+            background: var(--bg-primary);
+            transition: var(--transition);
+            z-index: 999;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 992px) {
+            .mobile-nav {
+                display: block;
+            }
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 10px;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--radius);
+            background: var(--bg-secondary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .mobile-nav-link i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-dropdown-menu {
+            padding-right: 20px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .mobile-dropdown-menu.active {
+            display: block;
+        }
+
+        .main-content {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .article-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-header {
+            padding: 30px 30px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .article-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .article-author:hover {
+            background: var(--bg-secondary);
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .author-username {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 25px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .article-meta i {
+            color: var(--primary-color);
+        }
+
+        .article-content {
+            padding: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            white-space: pre-line;
+        }
+
+        .article-content a {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .article-stats {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-numbers {
+            display: flex;
+            gap: 25px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .stat-item i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .like-button {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .like-button:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .like-button.liked {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .like-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .comments-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .comments-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comments-title i {
+            color: var(--primary-color);
+        }
+
+        .login-message {
+            background: var(--bg-secondary);
+            padding: 30px;
+            text-align: center;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .login-message i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .login-message p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .login-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .comment-form {
+            margin-bottom: 30px;
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 15px;
+        }
+
+        .comment-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .comment-submit {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .comment-submit.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .comment-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .comment-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .comment-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-info {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .comment-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .comment-content {
+            color: var(--text-primary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            padding-right: 60px;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 15px;
+            padding-right: 60px;
+        }
+
+        .comment-action {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .comment-action:hover {
+            background: var(--bg-tertiary);
+            color: var(--primary-color);
+        }
+
+        .comment-action.liked {
+            color: var(--primary-color);
+        }
+
+        .comment-action.liked i {
+            color: var(--primary-color);
+        }
+
+        .comment-action.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .comment-action.delete:hover {
+            color: #dc3545;
+        }
+
+        .replies-section {
+            margin-top: 20px;
+            margin-right: 60px;
+            padding-right: 20px;
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .reply-item {
+            background: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .reply-form {
+            margin-top: 15px;
+            margin-right: 60px;
+        }
+
+        .reply-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+            resize: vertical;
+            min-height: 60px;
+            margin-bottom: 10px;
+        }
+
+        .reply-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .reply-submit {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .reply-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: var(--shadow-hover);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+
+        .main-footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 70px 20px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-column h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .footer-info p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-section {
+            margin-top: 20px;
+        }
+
+        .social-section-title {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-icon.whatsapp { background: #25D366; }
+        .social-icon.instagram { background: #E4405F; }
+        .social-icon.facebook { background: #1877F2; }
+        .social-icon.twitter { background: #1DA1F2; }
+        .social-icon.youtube { background: #FF0000; }
+        .social-icon.telegram { background: #0088cc; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            
+            .article-image {
+                height: 250px;
+            }
+            
+            .article-content {
+                padding: 20px;
+                font-size: 1rem;
+            }
+            
+            .article-stats {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .replies-section {
+                margin-right: 30px;
+            }
+            
+            .comment-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loadingScreen">
+        <img id="loadingLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="loading-logo">
+        <div class="loading-text" id="loadingTitle">كيان شباب الوطن</div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img id="siteLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="logo-img">
+                <div class="logo-text">
+                    <h1 id="siteName">كيان شباب الوطن</h1>
+                    <p id="siteMotto">يد تبني... يد تحمي</p>
+                </div>
+            </div>
+            
+            <nav class="desktop-nav">
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-toggle"><i class="fas fa-ellipsis-h"></i> المزيد</a>
+                        <div class="dropdown-menu">
+                            <a href="akhbar.html" class="dropdown-item"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+                            <a href="maqalat.html" class="dropdown-item"><i class="fas fa-file-alt"></i> المقالات</a>
+                            <a href="afkar.html" class="dropdown-item"><i class="fas fa-lightbulb"></i> الأفكار</a>
+                            <a href="tadrebat.html" class="dropdown-item"><i class="fas fa-graduation-cap"></i> التدريبات والدراسة</a>
+                            <a href="ahkam.html" class="dropdown-item"><i class="fas fa-gavel"></i> الشروط والأحكام</a>
+                            <a href="olia.html" class="dropdown-item"><i class="fas fa-user-tie"></i> الهيئة العليا</a>
+                            <a href="ahdaf.html" class="dropdown-item"><i class="fas fa-bullseye"></i> الأهداف والمميزات</a>
+                        </div>
+                    </div>
+                    
+                    <a href="kaian.html"><i class="fas fa-info-circle"></i> عن الكيان</a>
+                    <a href="anshita.html"><i class="fas fa-calendar-alt"></i> الفعاليات والأنشطة</a>
+                    <a href="tawasl.html"><i class="fas fa-envelope"></i> تواصل معنا</a>
+                </div>
+                
+                <button class="theme-toggle" id="themeToggleDesktop" title="تبديل الوضع">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <a href="login.html" class="cta-button" id="joinButton">
+                    <i class="fas fa-user-plus"></i>
+                    <span id="joinText">انضم إلينا</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-nav-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-item">
+                <button class="mobile-nav-link" id="themeToggleMobile" style="justify-content: space-between; background: var(--gradient-primary); color: white; border: none; width: 100%; cursor: pointer;">
+                    <span><i class="fas fa-moon"></i> تبديل الوضع</span>
+                    <i class="fas fa-adjust"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+            </div>
+            
+            <div class="mobile-nav-item mobile-dropdown">
+                <a href="#" class="mobile-dropdown-toggle" id="mobileMoreToggle" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--bg-secondary); border-radius: var(--radius); text-decoration: none; color: var(--text-primary); font-weight: 600;">
+                    <span><i class="fas fa-ellipsis-h"></i> المزيد</span>
+                    <i class="fas fa-chevron-down" id="mobileMoreIcon"></i>
+                </a>
+                <div class="mobile-dropdown-menu" id="mobileMoreMenu">
+                    <a href="akhbar.html" class="dropdown-item" style="display: block; padding: 12px; background: var(--bg-secondary); margin-bottom: 5px; border-radius: 8px; text-decoration: none; color: var(--text-primary);"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+                    <a href="maqalat.html" class="dropdown-item" style="display: block; padding: 12px; background: var(--bg-secondary); margin-bottom: 5px; border-radius: 8px; text-decoration: none; color: var(--text-primary);"><i class="fas fa-file-alt"></i> المقالات</a>
+                    <a href="afkar.html" class="dropdown-item" style="display: block; padding: 12px; background: var(--bg-secondary); margin-bottom: 5px; border-radius: 8px; text-decoration: none; color: var(--text-primary);"><i class="fas fa-lightbulb"></i> الأفكار</a>
+                    <a href="tadrebat.html" class="dropdown-item" style="display: block; padding: 12px; background: var(--bg-secondary); margin-bottom: 5px; border-radius: 8px; text-decoration: none; color: var(--text-primary);"><i class="fas fa-graduation-cap"></i> التدريبات والدراسة</a>
+                    <a href="ahkam.html" class="dropdown-item" style="display: block; padding: 12px; background: var(--bg-secondary); margin-bottom: 5px; border-radius: 8px; text-decoration: none; color: var(--text-primary);"><i class="fas fa-gavel"></i> الشروط والأحكام</a>
+                    <a href="olia.html" class="dropdown-item" style="display: block; padding: 12px; background: var(--bg-secondary); margin-bottom: 5px; border-radius: 8px; text-decoration: none; color: var(--text-primary);"><i class="fas fa-user-tie"></i> الهيئة العليا</a>
+                    <a href="ahdaf.html" class="dropdown-item" style="display: block; padding: 12px; background: var(--bg-secondary); margin-bottom: 5px; border-radius: 8px; text-decoration: none; color: var(--text-primary);"><i class="fas fa-bullseye"></i> الأهداف والمميزات</a>
+                </div>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="kaian.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i> عن الكيان</a>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="anshita.html" class="mobile-nav-link"><i class="fas fa-calendar-alt"></i> الفعاليات والأنشطة</a>
+            </div>
+            
+            <div class="mobile-nav-item">
+                <a href="tawasl.html" class="mobile-nav-link"><i class="fas fa-envelope"></i> تواصل معنا</a>
+            </div>
+            
+            <div class="mobile-nav-item" id="mobileJoinItem">
+                <a href="login.html" class="mobile-nav-link" id="mobileJoinLink" style="background: var(--gradient-primary); color: white;">
+                    <i class="fas fa-user-plus"></i>
+                    <span id="mobileJoinText">انضم إلينا</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+        <div id="articleContainer"></div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <img id="footerLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="logo-img" style="width: 80px; height: 80px; margin-bottom: 20px;">
+                <p style="color: var(--text-muted); line-height: 1.7;" id="footerDescription">
+                    منصة وطنية تهدف إلى تمكين الشباب، وتعزيز الانتماء الوطني، وبناء قدرات الأجيال القادمة.
+                </p>
+                
+                <div class="social-section">
+                    <div class="social-section-title">تابعونا على:</div>
+                    <div class="social-icons" id="socialIcons"></div>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="kaian.html"><i class="fas fa-chevron-left"></i> عن الكيان</a></li>
+                    <li><a href="ahdaf.html"><i class="fas fa-chevron-left"></i> الأهداف والمميزات</a></li>
+                    <li><a href="anshita.html"><i class="fas fa-chevron-left"></i> الفعاليات والأنشطة</a></li>
+                    <li><a href="tawasl.html"><i class="fas fa-chevron-left"></i> تواصل معنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خدماتنا</h3>
+                <ul class="footer-links">
+                    <li><a href="akhbar.html"><i class="fas fa-chevron-left"></i> آخر الأخبار</a></li>
+                    <li><a href="maqalat.html"><i class="fas fa-chevron-left"></i> المقالات</a></li>
+                    <li><a href="afkar.html"><i class="fas fa-chevron-left"></i> الأفكار</a></li>
+                    <li><a href="tadrebat.html"><i class="fas fa-chevron-left"></i> التدريبات والدراسة</a></li>
+                    <li><a href="ahkam.html"><i class="fas fa-chevron-left"></i> الشروط والأحكام</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>معلومات التواصل</h3>
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> <span id="footerLocation">مصر</span></p>
+                    <p><i class="fas fa-phone"></i> <span id="footerPhone">0</span></p>
+                    <p><i class="fas fa-envelope"></i> <span id="footerEmail">0</span></p>
+                    <p><i class="fas fa-clock"></i> <span id="footerHours">0</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p id="copyrightText">© كيان شباب الوطن. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <button class="fab" id="fabBtn" title="الذهاب للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAPNL9mHZaeN_Ud2L7vBUv7PRethRqUp5Q",
+            authDomain: "bashar-kaian.firebaseapp.com",
+            projectId: "bashar-kaian",
+            storageBucket: "bashar-kaian.firebasestorage.app",
+            messagingSenderId: "955237848826",
+            appId: "1:955237848826:web:39e7ca4ee2d958a5c31b43"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let currentUser = null;
+        let isMember = false;
+        let currentArticle = null;
+        let articleId = null;
+        let comments = [];
+        let userLikes = new Set();
+        let commentLikes = new Set();
+
+        const loadingScreen = document.getElementById('loadingScreen');
+        const siteLogo = document.getElementById('siteLogo');
+        const siteName = document.getElementById('siteName');
+        const siteMotto = document.getElementById('siteMotto');
+        const favicon = document.getElementById('favicon');
+        const pageTitle = document.getElementById('pageTitle');
+        const footerLogo = document.getElementById('footerLogo');
+        const footerDescription = document.getElementById('footerDescription');
+        const footerLocation = document.getElementById('footerLocation');
+        const footerPhone = document.getElementById('footerPhone');
+        const footerEmail = document.getElementById('footerEmail');
+        const footerHours = document.getElementById('footerHours');
+        const copyrightText = document.getElementById('copyrightText');
+        const socialIcons = document.getElementById('socialIcons');
+        const joinButton = document.getElementById('joinButton');
+        const joinText = document.getElementById('joinText');
+        const mobileJoinLink = document.getElementById('mobileJoinLink');
+        const mobileJoinText = document.getElementById('mobileJoinText');
+        const fabBtn = document.getElementById('fabBtn');
+        const articleContainer = document.getElementById('articleContainer');
+
+        const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileMoreToggle = document.getElementById('mobileMoreToggle');
+        const mobileMoreIcon = document.getElementById('mobileMoreIcon');
+        const mobileMoreMenu = document.getElementById('mobileMoreMenu');
+
+        function showLoading() {
+            loadingScreen.style.display = 'flex';
+            loadingScreen.style.opacity = '1';
+        }
+
+        function hideLoading() {
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => loadingScreen.style.display = 'none', 300);
+        }
+
+        function showToast(message, icon = 'success') {
+            Swal.fire({
+                icon: icon,
+                title: message,
+                showConfirmButton: false,
+                timer: 2000,
+                position: 'top-end',
+                toast: true
+            });
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000) return (num/1000000).toFixed(1) + 'م';
+            if (num >= 1000) return (num/1000).toFixed(1) + 'ك';
+            return num;
+        }
+
+        function formatDate(date) {
+            if (!date) return 'غير محدد';
+            try {
+                const d = date.toDate ? date.toDate() : new Date(date);
+                const now = new Date();
+                const diff = now - d;
+                
+                const minutes = Math.floor(diff / 60000);
+                const hours = Math.floor(diff / 3600000);
+                const days = Math.floor(diff / 86400000);
+                
+                if (minutes < 1) return 'الآن';
+                if (minutes < 60) return `قبل ${minutes} دقيقة`;
+                if (hours < 24) return `قبل ${hours} ساعة`;
+                if (days < 7) return `قبل ${days} يوم`;
+                
+                return d.toLocaleDateString('ar-EG', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            } catch {
+                return 'غير محدد';
+            }
+        }
+
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('kaian-site-theme');
+            const hour = new Date().getHours();
+            
+            if (savedTheme === 'dark') {
+                enableDarkMode();
+            } else if (savedTheme === 'light') {
+                enableLightMode();
+            } else {
+                if (hour >= 18 || hour < 6) {
+                    enableDarkMode();
+                } else {
+                    enableLightMode();
+                }
+            }
+        }
+
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            document.querySelectorAll('.theme-toggle i, #themeToggleMobile i').forEach(icon => {
+                if (icon.classList.contains('fa-moon')) {
+                    icon.className = 'fas fa-sun';
+                }
+            });
+            localStorage.setItem('kaian-site-theme', 'dark');
+        }
+
+        function enableLightMode() {
+            document.body.classList.remove('dark-mode');
+            document.querySelectorAll('.theme-toggle i, #themeToggleMobile i').forEach(icon => {
+                if (icon.classList.contains('fa-sun')) {
+                    icon.className = 'fas fa-moon';
+                }
+            });
+            localStorage.setItem('kaian-site-theme', 'light');
+        }
+
+        function toggleTheme() {
+            document.body.classList.contains('dark-mode') ? enableLightMode() : enableDarkMode();
+        }
+
+        themeToggleDesktop.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.className = mobileNav.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+            if (!mobileNav.classList.contains('active')) {
+                if (mobileMoreMenu) mobileMoreMenu.classList.remove('active');
+                if (mobileMoreIcon) mobileMoreIcon.className = 'fas fa-chevron-down';
+            }
+        });
+
+        if (mobileMoreToggle) {
+            mobileMoreToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                mobileMoreMenu.classList.toggle('active');
+                mobileMoreIcon.className = mobileMoreMenu.classList.contains('active') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!mobileNav.contains(e.target) && !mobileToggle.contains(e.target) && !mobileMoreToggle?.contains(e.target)) {
+                mobileNav.classList.remove('active');
+                mobileToggle.querySelector('i').className = 'fas fa-bars';
+                if (mobileMoreMenu) mobileMoreMenu.classList.remove('active');
+                if (mobileMoreIcon) mobileMoreIcon.className = 'fas fa-chevron-down';
+            }
+        });
+
+        document.querySelectorAll('.mobile-nav-link, .dropdown-item').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                mobileToggle.querySelector('i').className = 'fas fa-bars';
+                if (mobileMoreMenu) mobileMoreMenu.classList.remove('active');
+                if (mobileMoreIcon) mobileMoreIcon.className = 'fas fa-chevron-down';
+            });
+        });
+
+        function checkUserSession() {
+            let userData = null;
+            const userSession = localStorage.getItem('kaian-user-session');
+            
+            if (userSession) {
+                try { 
+                    userData = JSON.parse(userSession);
+                    const sessionAge = new Date().getTime() - userData.loginTime;
+                    if (sessionAge > 12 * 60 * 60 * 1000) {
+                        localStorage.removeItem('kaian-user-session');
+                        userData = null;
+                    }
+                } catch (error) { console.error('User session error:', error); }
+            } else {
+                const adminSession = localStorage.getItem('kaian-admin-session');
+                if (adminSession) {
+                    try { 
+                        userData = JSON.parse(adminSession);
+                    } catch (error) { console.error('Admin session error:', error); }
+                }
+            }
+            
+            currentUser = userData;
+            
+            if (currentUser) {
+                const userName = currentUser.displayName || currentUser.username || 'مستخدم';
+                joinText.textContent = `مرحباً ${userName}`;
+                joinButton.href = 'profile.html';
+                mobileJoinText.textContent = `مرحباً ${userName}`;
+                mobileJoinLink.href = 'profile.html';
+                
+                checkMemberStatus();
+            } else {
+                joinText.textContent = 'انضم إلينا';
+                joinButton.href = 'login.html';
+                mobileJoinText.textContent = 'انضم إلينا';
+                mobileJoinLink.href = 'login.html';
+                isMember = false;
+            }
+            
+            return userData;
+        }
+
+        async function checkMemberStatus() {
+            if (!currentUser) return;
+            
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                const memberSnap = await db.collection('members').where('userId', '==', userId).limit(1).get();
+                isMember = !memberSnap.empty;
+            } catch (error) {
+                console.error('Error checking member status:', error);
+                isMember = false;
+            }
+        }
+
+        async function loadSiteSettings() {
+            try {
+                const doc = await db.collection('site_settings').doc('main_settings').get();
+                if (doc.exists) {
+                    const settings = doc.data();
+                    
+                    if (settings.siteName) {
+                        siteName.textContent = settings.siteName;
+                        pageTitle.textContent = `شاهد المقال - ${settings.siteName}`;
+                    }
+                    
+                    if (settings.logoUrl) {
+                        siteLogo.src = settings.logoUrl;
+                        footerLogo.src = settings.logoUrl;
+                        document.getElementById('loadingLogo').src = settings.logoUrl;
+                        favicon.href = settings.faviconUrl || settings.logoUrl;
+                    }
+                    
+                    if (settings.motto) siteMotto.textContent = settings.motto;
+                    if (settings.description) {
+                        footerDescription.textContent = settings.description.length > 100 ? 
+                            settings.description.substring(0, 100) + '...' : settings.description;
+                    }
+                    
+                    if (settings.contactInfo) {
+                        if (settings.contactInfo.location) footerLocation.textContent = settings.contactInfo.location;
+                        if (settings.contactInfo.phone) footerPhone.textContent = settings.contactInfo.phone;
+                        if (settings.contactInfo.email) footerEmail.textContent = settings.contactInfo.email;
+                        if (settings.contactInfo.hours) footerHours.textContent = settings.contactInfo.hours;
+                    }
+                    
+                    if (settings.socialMedia) updateSocialLinks(settings.socialMedia);
+                    if (settings.copyright) copyrightText.textContent = settings.copyright;
+                }
+            } catch (error) {
+                console.error('Error loading site settings:', error);
+            }
+        }
+
+        function updateSocialLinks(socialMedia) {
+            socialIcons.innerHTML = '';
+            const platforms = [
+                { key: 'whatsapp', icon: 'fab fa-whatsapp', cls: 'whatsapp' },
+                { key: 'instagram', icon: 'fab fa-instagram', cls: 'instagram' },
+                { key: 'facebook', icon: 'fab fa-facebook-f', cls: 'facebook' },
+                { key: 'twitter', icon: 'fab fa-twitter', cls: 'twitter' },
+                { key: 'youtube', icon: 'fab fa-youtube', cls: 'youtube' },
+                { key: 'telegram', icon: 'fab fa-telegram', cls: 'telegram' }
+            ];
+            
+            let hasLinks = false;
+            platforms.forEach(p => {
+                if (socialMedia[p.key]) {
+                    hasLinks = true;
+                    const link = document.createElement('a');
+                    link.href = socialMedia[p.key];
+                    link.target = '_blank';
+                    link.className = `social-icon ${p.cls}`;
+                    link.title = p.key;
+                    link.innerHTML = `<i class="${p.icon}"></i>`;
+                    socialIcons.appendChild(link);
+                }
+            });
+            
+            if (!hasLinks) {
+                socialIcons.innerHTML = '<div style="color: #ccc; text-align: center; width: 100%;">تابعونا قريباً</div>';
+            }
+        }
+
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        async function loadArticle() {
+            try {
+                showLoading();
+                
+                articleId = getUrlParameter('id');
+                if (!articleId) {
+                    articleContainer.innerHTML = `
+                        <div class="empty-state" style="text-align: center; padding: 60px;">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 60px; color: var(--text-muted); margin-bottom: 20px;"></i>
+                            <h3>المقال غير موجود</h3>
+                            <p>لم يتم العثور على المقال المطلوب</p>
+                            <a href="maqalat.html" class="login-button" style="margin-top: 20px; display: inline-flex;">
+                                <i class="fas fa-arrow-right"></i>
+                                العودة للمقالات
+                            </a>
+                        </div>
+                    `;
+                    hideLoading();
+                    return;
+                }
+
+                const articleDoc = await db.collection('articles').doc(articleId).get();
+                
+                if (!articleDoc.exists) {
+                    articleContainer.innerHTML = `
+                        <div class="empty-state" style="text-align: center; padding: 60px;">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 60px; color: var(--text-muted); margin-bottom: 20px;"></i>
+                            <h3>المقال غير موجود</h3>
+                            <p>لم يتم العثور على المقال المطلوب</p>
+                            <a href="maqalat.html" class="login-button" style="margin-top: 20px; display: inline-flex;">
+                                <i class="fas fa-arrow-right"></i>
+                                العودة للمقالات
+                            </a>
+                        </div>
+                    `;
+                    hideLoading();
+                    return;
+                }
+
+                currentArticle = {
+                    id: articleDoc.id,
+                    ...articleDoc.data()
+                };
+
+                await Promise.all([
+                    loadComments(),
+                    loadUserLikes()
+                ]);
+
+                renderArticle();
+
+                // Increase views only once
+                const views = currentArticle.views || 0;
+                await db.collection('articles').doc(articleId).update({
+                    views: views + 1
+                });
+                currentArticle.views = views + 1;
+
+            } catch (error) {
+                console.error('Error loading article:', error);
+                articleContainer.innerHTML = `
+                    <div class="empty-state" style="text-align: center; padding: 60px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 60px; color: var(--text-muted); margin-bottom: 20px;"></i>
+                        <h3>حدث خطأ</h3>
+                        <p>لم نتمكن من تحميل المقال</p>
+                        <a href="maqalat.html" class="login-button" style="margin-top: 20px; display: inline-flex;">
+                            <i class="fas fa-arrow-right"></i>
+                            العودة للمقالات
+                        </a>
+                    </div>
+                `;
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function loadComments() {
+            try {
+                const commentsSnapshot = await db.collection('comments')
+                    .where('articleId', '==', articleId)
+                    .orderBy('createdAt', 'desc')
+                    .get();
+
+                comments = await Promise.all(commentsSnapshot.docs.map(async (doc) => {
+                    const comment = {
+                        id: doc.id,
+                        ...doc.data(),
+                        replies: []
+                    };
+
+                    const repliesSnapshot = await db.collection('replies')
+                        .where('commentId', '==', doc.id)
+                        .orderBy('createdAt', 'asc')
+                        .get();
+
+                    comment.replies = repliesSnapshot.docs.map(replyDoc => ({
+                        id: replyDoc.id,
+                        ...replyDoc.data()
+                    }));
+
+                    return comment;
+                }));
+            } catch (error) {
+                console.error('Error loading comments:', error);
+                comments = [];
+            }
+        }
+
+        async function loadUserLikes() {
+            if (!currentUser || !isMember) return;
+
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                
+                const articleLikeSnap = await db.collection('articleLikes')
+                    .where('articleId', '==', articleId)
+                    .where('userId', '==', userId)
+                    .limit(1)
+                    .get();
+
+                if (!articleLikeSnap.empty) {
+                    userLikes.add('article');
+                }
+
+                const commentLikesSnap = await db.collection('commentLikes')
+                    .where('userId', '==', userId)
+                    .get();
+
+                commentLikesSnap.docs.forEach(doc => {
+                    commentLikes.add(doc.data().commentId);
+                });
+            } catch (error) {
+                console.error('Error loading user likes:', error);
+            }
+        }
+
+        async function toggleArticleLike() {
+            if (!currentUser || !isMember) {
+                showToast('يجب تسجيل الدخول كعضو للإعجاب', 'warning');
+                return;
+            }
+
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                const likeQuery = await db.collection('articleLikes')
+                    .where('articleId', '==', articleId)
+                    .where('userId', '==', userId)
+                    .limit(1)
+                    .get();
+
+                const articleRef = db.collection('articles').doc(articleId);
+                const currentLikes = currentArticle.likes || 0;
+
+                if (likeQuery.empty) {
+                    await db.collection('articleLikes').add({
+                        articleId,
+                        userId,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    await articleRef.update({
+                        likes: currentLikes + 1
+                    });
+                    currentArticle.likes = currentLikes + 1;
+                    userLikes.add('article');
+                    showToast('تم الإعجاب بالمقال');
+                } else {
+                    await likeQuery.docs[0].ref.delete();
+                    await articleRef.update({
+                        likes: Math.max(0, currentLikes - 1)
+                    });
+                    currentArticle.likes = Math.max(0, currentLikes - 1);
+                    userLikes.delete('article');
+                    showToast('تم إلغاء الإعجاب');
+                }
+
+                renderArticle();
+            } catch (error) {
+                console.error('Error toggling like:', error);
+                showToast('حدث خطأ', 'error');
+            }
+        }
+
+        async function addComment() {
+            if (!currentUser || !isMember) {
+                showToast('يجب تسجيل الدخول كعضو للتعليق', 'warning');
+                return;
+            }
+
+            const content = document.getElementById('newComment').value.trim();
+            if (!content) {
+                showToast('اكتب تعليقك أولاً', 'warning');
+                return;
+            }
+
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                const userSnap = await db.collection('users').doc(userId).get();
+                const user = userSnap.data();
+
+                let authorName = user?.fullName || currentUser.displayName || 'مستخدم';
+                let authorImage = user?.profileImage || null;
+
+                const commentData = {
+                    articleId,
+                    userId,
+                    content,
+                    authorName,
+                    authorImage,
+                    likes: 0,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                await db.collection('comments').add(commentData);
+
+                const articleRef = db.collection('articles').doc(articleId);
+                const currentComments = currentArticle.comments || 0;
+                await articleRef.update({
+                    comments: currentComments + 1
+                });
+                currentArticle.comments = currentComments + 1;
+
+                document.getElementById('newComment').value = '';
+                showToast('تم نشر التعليق');
+                
+                await loadComments();
+                renderArticle();
+            } catch (error) {
+                console.error('Error adding comment:', error);
+                showToast('حدث خطأ', 'error');
+            }
+        }
+
+        async function toggleCommentLike(commentId) {
+            if (!currentUser || !isMember) {
+                showToast('يجب تسجيل الدخول كعضو للإعجاب', 'warning');
+                return;
+            }
+
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                const likeQuery = await db.collection('commentLikes')
+                    .where('commentId', '==', commentId)
+                    .where('userId', '==', userId)
+                    .limit(1)
+                    .get();
+
+                const commentRef = db.collection('comments').doc(commentId);
+                const comment = comments.find(c => c.id === commentId);
+                const currentLikes = comment?.likes || 0;
+
+                if (likeQuery.empty) {
+                    await db.collection('commentLikes').add({
+                        commentId,
+                        userId,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    await commentRef.update({
+                        likes: currentLikes + 1
+                    });
+                    commentLikes.add(commentId);
+                } else {
+                    await likeQuery.docs[0].ref.delete();
+                    await commentRef.update({
+                        likes: Math.max(0, currentLikes - 1)
+                    });
+                    commentLikes.delete(commentId);
+                }
+
+                await loadComments();
+                renderArticle();
+            } catch (error) {
+                console.error('Error toggling comment like:', error);
+                showToast('حدث خطأ', 'error');
+            }
+        }
+
+        async function addReply(commentId) {
+            if (!currentUser || !isMember) {
+                showToast('يجب تسجيل الدخول كعضو للرد', 'warning');
+                return;
+            }
+
+            const content = document.getElementById(`reply-${commentId}`).value.trim();
+            if (!content) return;
+
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                const userSnap = await db.collection('users').doc(userId).get();
+                const user = userSnap.data();
+
+                let authorName = user?.fullName || currentUser.displayName || 'مستخدم';
+                let authorImage = user?.profileImage || null;
+
+                const replyData = {
+                    commentId,
+                    userId,
+                    content,
+                    authorName,
+                    authorImage,
+                    likes: 0,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                await db.collection('replies').add(replyData);
+                
+                showToast('تم نشر الرد');
+                
+                await loadComments();
+                renderArticle();
+            } catch (error) {
+                console.error('Error adding reply:', error);
+                showToast('حدث خطأ', 'error');
+            }
+        }
+
+        async function toggleReplyLike(replyId) {
+            if (!currentUser || !isMember) {
+                showToast('يجب تسجيل الدخول كعضو للإعجاب', 'warning');
+                return;
+            }
+
+            try {
+                const userId = currentUser.userId || currentUser.id;
+                const likeQuery = await db.collection('replyLikes')
+                    .where('replyId', '==', replyId)
+                    .where('userId', '==', userId)
+                    .limit(1)
+                    .get();
+
+                const replyRef = db.collection('replies').doc(replyId);
+                const reply = comments
+                    .flatMap(c => c.replies)
+                    .find(r => r.id === replyId);
+                const currentLikes = reply?.likes || 0;
+
+                if (likeQuery.empty) {
+                    await db.collection('replyLikes').add({
+                        replyId,
+                        userId,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    await replyRef.update({
+                        likes: currentLikes + 1
+                    });
+                } else {
+                    await likeQuery.docs[0].ref.delete();
+                    await replyRef.update({
+                        likes: Math.max(0, currentLikes - 1)
+                    });
+                }
+
+                await loadComments();
+                renderArticle();
+            } catch (error) {
+                console.error('Error toggling reply like:', error);
+                showToast('حدث خطأ', 'error');
+            }
+        }
+
+        async function deleteComment(commentId) {
+            if (!currentUser || !isMember) return;
+
+            const result = await Swal.fire({
+                title: 'تأكيد الحذف',
+                text: 'هل أنت متأكد من حذف هذا التعليق؟',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'حذف',
+                cancelButtonText: 'إلغاء'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const repliesSnap = await db.collection('replies')
+                    .where('commentId', '==', commentId)
+                    .get();
+
+                const batch = db.batch();
+                
+                repliesSnap.docs.forEach(doc => {
+                    batch.delete(doc.ref);
+                });
+                
+                batch.delete(db.collection('comments').doc(commentId));
+                
+                await batch.commit();
+
+                const articleRef = db.collection('articles').doc(articleId);
+                const currentComments = currentArticle.comments || 0;
+                const repliesCount = repliesSnap.size;
+                await articleRef.update({
+                    comments: Math.max(0, currentComments - 1 - repliesCount)
+                });
+                currentArticle.comments = Math.max(0, currentComments - 1 - repliesCount);
+
+                showToast('تم حذف التعليق');
+                
+                await loadComments();
+                renderArticle();
+            } catch (error) {
+                console.error('Error deleting comment:', error);
+                showToast('حدث خطأ', 'error');
+            }
+        }
+
+        async function deleteReply(replyId) {
+            if (!currentUser || !isMember) return;
+
+            const result = await Swal.fire({
+                title: 'تأكيد الحذف',
+                text: 'هل أنت متأكد من حذف هذا الرد؟',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'حذف',
+                cancelButtonText: 'إلغاء'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                await db.collection('replies').doc(replyId).delete();
+
+                const articleRef = db.collection('articles').doc(articleId);
+                const currentComments = currentArticle.comments || 0;
+                await articleRef.update({
+                    comments: Math.max(0, currentComments - 1)
+                });
+                currentArticle.comments = Math.max(0, currentComments - 1);
+
+                showToast('تم حذف الرد');
+                
+                await loadComments();
+                renderArticle();
+            } catch (error) {
+                console.error('Error deleting reply:', error);
+                showToast('حدث خطأ', 'error');
+            }
+        }
+
+        function renderArticle() {
+            if (!currentArticle) return;
+
+            const imageUrl = currentArticle.image || 'https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg';
+            const date = formatDate(currentArticle.createdAt);
+            const views = formatNumber(currentArticle.views || 0);
+            const likes = formatNumber(currentArticle.likes || 0);
+            const commentsCount = formatNumber(currentArticle.comments || 0);
+            const isLiked = userLikes.has('article');
+            const canInteract = currentUser && isMember;
+
+            let html = `
+                <div class="article-container">
+                    <div class="article-image">
+                        <img src="${imageUrl}" alt="${currentArticle.title || 'صورة المقال'}">
+                    </div>
+                    
+                    <div class="article-header">
+                        <h1 class="article-title">${currentArticle.title || 'بدون عنوان'}</h1>
+                        
+                        <div class="article-author" onclick="goToProfile('${currentArticle.authorId}')">
+                            <div class="author-avatar">
+                                ${currentArticle.authorImage ? 
+                                    `<img src="${currentArticle.authorImage}" alt="${currentArticle.authorName}">` : 
+                                    `<i class="fas fa-user"></i>`
+                                }
+                            </div>
+                            <div class="author-info">
+                                <div class="author-name">${currentArticle.authorName || 'مستخدم'}</div>
+                                <div class="author-username">@${currentArticle.authorUsername || 'user'}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${date}</span>
+                            <span><i class="far fa-eye"></i> ${views} مشاهدة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="article-content">
+                        ${currentArticle.content || ''}
+                    </div>
+                    
+                    <div class="article-stats">
+                        <div class="stats-numbers">
+                            <span class="stat-item"><i class="far fa-heart"></i> ${likes} إعجاب</span>
+                            <span class="stat-item"><i class="far fa-comment"></i> ${commentsCount} تعليق</span>
+                        </div>
+                        
+                        <button class="like-button ${isLiked ? 'liked' : ''} ${!canInteract ? 'disabled' : ''}" 
+                                onclick="toggleArticleLike()" ${!canInteract ? 'disabled' : ''}>
+                            <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i>
+                            ${isLiked ? 'تم الإعجاب' : 'أعجبني'}
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="comments-section">
+                    <h3 class="comments-title">
+                        <i class="far fa-comments"></i>
+                        التعليقات (${commentsCount})
+                    </h3>
+            `;
+
+            if (!currentUser || !isMember) {
+                html += `
+                    <div class="login-message">
+                        <i class="fas fa-lock"></i>
+                        <p>المشاركة في التعليقات متاحة للأعضاء فقط</p>
+                        <a href="login.html" class="login-button">
+                            <i class="fas fa-user-plus"></i>
+                            انضم إلينا الآن
+                        </a>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="comment-form">
+                        <textarea id="newComment" class="comment-input" placeholder="اكتب تعليقك..."></textarea>
+                        <button class="comment-submit" onclick="addComment()">
+                            <i class="fas fa-paper-plane"></i>
+                            نشر التعليق
+                        </button>
+                    </div>
+                `;
+            }
+
+            html += '<div class="comments-list">';
+
+            comments.forEach(comment => {
+                const commentDate = formatDate(comment.createdAt);
+                const isCommentLiked = commentLikes.has(comment.id);
+                const isCommentOwner = currentUser && (currentUser.userId || currentUser.id) === comment.userId;
+
+                html += `
+                    <div class="comment-item">
+                        <div class="comment-header" onclick="goToProfile('${comment.userId}')">
+                            <div class="comment-avatar">
+                                ${comment.authorImage ? 
+                                    `<img src="${comment.authorImage}" alt="${comment.authorName}">` : 
+                                    `<i class="fas fa-user"></i>`
+                                }
+                            </div>
+                            <div class="comment-info">
+                                <div class="comment-author">${comment.authorName}</div>
+                                <div class="comment-date">
+                                    <i class="far fa-clock"></i>
+                                    ${commentDate}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment-content">
+                            ${comment.content}
+                        </div>
+                        
+                        <div class="comment-actions">
+                            <button class="comment-action ${isCommentLiked ? 'liked' : ''} ${!canInteract ? 'disabled' : ''}" 
+                                    onclick="toggleCommentLike('${comment.id}')" ${!canInteract ? 'disabled' : ''}>
+                                <i class="${isCommentLiked ? 'fas' : 'far'} fa-heart"></i>
+                                ${comment.likes || 0}
+                            </button>
+                            
+                            <button class="comment-action ${!canInteract ? 'disabled' : ''}" 
+                                    onclick="document.getElementById('reply-form-${comment.id}').style.display = 'block'" 
+                                    ${!canInteract ? 'disabled' : ''}>
+                                <i class="far fa-comment"></i>
+                                رد
+                            </button>
+            `;
+
+                if (isCommentOwner) {
+                    html += `
+                            <button class="comment-action delete" onclick="deleteComment('${comment.id}')">
+                                <i class="fas fa-trash"></i>
+                                حذف
+                            </button>
+                    `;
+                }
+
+                html += `</div>`;
+
+                if (canInteract) {
+                    html += `
+                        <div id="reply-form-${comment.id}" class="reply-form" style="display: none;">
+                            <textarea id="reply-${comment.id}" class="reply-input" placeholder="اكتب ردك..."></textarea>
+                            <button class="reply-submit" onclick="addReply('${comment.id}')">
+                                <i class="fas fa-paper-plane"></i>
+                                نشر الرد
+                            </button>
+                        </div>
+                    `;
+                }
+
+                if (comment.replies && comment.replies.length > 0) {
+                    html += `<div class="replies-section">`;
+                    
+                    comment.replies.forEach(reply => {
+                        const replyDate = formatDate(reply.createdAt);
+                        const isReplyOwner = currentUser && (currentUser.userId || currentUser.id) === reply.userId;
+
+                        html += `
+                            <div class="reply-item">
+                                <div class="comment-header" style="cursor: pointer;" onclick="goToProfile('${reply.userId}')">
+                                    <div class="comment-avatar" style="width: 35px; height: 35px;">
+                                        ${reply.authorImage ? 
+                                            `<img src="${reply.authorImage}" alt="${reply.authorName}">` : 
+                                            `<i class="fas fa-user"></i>`
+                                        }
+                                    </div>
+                                    <div class="comment-info">
+                                        <div class="comment-author" style="font-size: 0.95rem;">${reply.authorName}</div>
+                                        <div class="comment-date" style="font-size: 0.8rem;">
+                                            <i class="far fa-clock"></i>
+                                            ${replyDate}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="comment-content" style="padding-right: 50px;">
+                                    ${reply.content}
+                                </div>
+                                
+                                <div class="comment-actions" style="padding-right: 50px;">
+                                    <button class="comment-action ${!canInteract ? 'disabled' : ''}" 
+                                            onclick="toggleReplyLike('${reply.id}')" ${!canInteract ? 'disabled' : ''}>
+                                        <i class="far fa-heart"></i>
+                                        ${reply.likes || 0}
+                                    </button>
+                        `;
+
+                        if (isReplyOwner) {
+                            html += `
+                                    <button class="comment-action delete" onclick="deleteReply('${reply.id}')">
+                                        <i class="fas fa-trash"></i>
+                                        حذف
+                                    </button>
+                            `;
+                        }
+
+                        html += `</div>`;
+                        html += `</div>`;
+                    });
+                    
+                    html += `</div>`;
+                }
+
+                html += `</div>`;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            articleContainer.innerHTML = html;
+        }
+
+        window.goToProfile = function(userId) {
+            window.location.href = `malaf.html?id=${userId}`;
+        };
+
+        window.toggleArticleLike = toggleArticleLike;
+        window.addComment = addComment;
+        window.toggleCommentLike = toggleCommentLike;
+        window.addReply = addReply;
+        window.toggleReplyLike = toggleReplyLike;
+        window.deleteComment = deleteComment;
+        window.deleteReply = deleteReply;
+
+        fabBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', () => {
+            fabBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            initializeTheme();
+            checkUserSession();
+            
+            await Promise.all([
+                loadSiteSettings(),
+                loadArticle()
+            ]);
+            
+            setInterval(() => {
+                if (currentUser) {
+                    currentUser.loginTime = new Date().getTime();
+                    localStorage.setItem('kaian-user-session', JSON.stringify(currentUser));
+                }
+            }, 5 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>
