@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/news/:id",
+      "destination": "/ardkhabar.html?id=:id"
+    }
+  ]
+}
