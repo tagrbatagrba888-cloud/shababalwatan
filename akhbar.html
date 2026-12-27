@@ -1759,7 +1759,44 @@
         border: 1px solid #ccc;
       }
     }
-  </style>
+  
+    /* ===== إصلاحات مراجعة ٢٨ ديسمبر ===== */
+    .hero-image-placeholder {
+      border: 0 !important;
+      background: linear-gradient(135deg, #0b1f42 0%, #14386f 55%, #0b1f42 100%) !important;
+    }
+    .hero-image-overlay { background: linear-gradient(180deg, rgba(7,18,39,.45), rgba(7,18,39,.85)) !important; }
+    .hero-image-overlay p { display: none !important; }
+    .hero-image-logo {
+      width: 120px !important; height: 120px !important; border: 0 !important;
+      border-radius: 26px !important; box-shadow: 0 14px 34px rgba(0,0,0,.45) !important;
+    }
+    .ticker-container img { display: none !important; }
+    .news-image { background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark, #7d0f13) 100%) !important; }
+    @media (max-width: 768px) {
+      .stats-container { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+      .stat-card { padding: 16px 10px !important; }
+      .stat-icon { width: 44px !important; height: 44px !important; margin-bottom: 10px !important; font-size: 18px !important; }
+      .stat-number { font-size: 26px !important; }
+      .stat-text { font-size: 12px !important; }
+      .hero-image-placeholder { height: 220px !important; }
+      .hero-image-logo { width: 88px !important; height: 88px !important; }
+    }
+
+    /* ===== بديل نضيف لصورة الخبر ===== */
+    .news-image {
+      display: flex !important; align-items: center !important; justify-content: center !important;
+      background: linear-gradient(135deg, #0b1f42 0%, #14386f 60%, #0b1f42 100%) !important;
+      position: relative; overflow: hidden;
+    }
+    .news-image::after {
+      content: ""; position: absolute; inset: 0;
+      background: url("logo-badge.webp") center/84px no-repeat;
+      opacity: .18; pointer-events: none;
+    }
+    .news-image-overlay { background: transparent !important; }
+    .news-image-overlay i { opacity: .30 !important; font-size: 40px !important; }
+</style>
   <link rel="icon" type="image/png" href="favicon-32.png">
   <link rel="stylesheet" href="identity.css">
 </head>
@@ -2052,6 +2089,8 @@
       <p id="copyrightText">© كيان شباب الوطن. جميع الحقوق محفوظة.</p>
     </div>
   </footer>
+
+  <script src="imgfix.js"></script>
 
   <script>
     // ============================================
@@ -2537,7 +2576,7 @@
         const sharesCount = interactionData.shares[item.id] || 0;
         
         // استخدام الصورة من Firebase
-        const newsImage = item.imageUrl;
+        const newsImage = (window.cleanImg ? cleanImg(item.imageUrl) : item.imageUrl);
         
         html += `
           <div class="news-card fade-in-up" style="animation-delay: ${index * 0.1}s">
@@ -2630,7 +2669,7 @@
         const commentsCount = interactionData.comments[item.id] || 0;
         
         // استخدام الصورة من Firebase
-        const newsImage = item.imageUrl;
+        const newsImage = (window.cleanImg ? cleanImg(item.imageUrl) : item.imageUrl);
         
         html += `
           <div class="most-viewed-card fade-in-up" style="animation-delay: ${index * 0.1}s">
