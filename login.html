@@ -14,15 +14,15 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="application-name" content="كيان شباب الوطن">
     <meta name="msapplication-TileColor" content="#c4161c">
-    <meta name="msapplication-TileImage" content="logo-badge.webp">
+    <meta name="msapplication-TileImage" content="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
     
     <!-- iOS Icons -->
-    <link rel="apple-touch-icon" href="logo-badge.webp">
-    <link rel="apple-touch-icon" sizes="152x152" href="logo-badge.webp">
-    <link rel="apple-touch-icon" sizes="180x180" href="logo-badge.webp">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
     
     <!-- Favicon -->
-    <link id="favicon" rel="icon" type="image/x-icon" href="logo-badge.webp">
+    <link id="favicon" rel="icon" type="image/x-icon" href="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg">
     
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +31,7 @@
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     
     <style>
         /* ========== المتغيرات الأساسية ========== */
@@ -847,13 +848,11 @@
             }
         }
     </style>
-  <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="stylesheet" href="identity.css">
 </head>
 <body>
     <!-- شاشة التحميل -->
     <div class="loading" id="loadingScreen">
-        <img id="loadingLogo" src="logo-badge.webp" alt="كيان شباب الوطن" class="loading-logo">
+        <img id="loadingLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="loading-logo">
         <div class="loading-text" id="loadingTitle">كيان شباب الوطن</div>
     </div>
 
@@ -862,7 +861,7 @@
         <div class="header-container">
             <!-- اللوجو - عند الضغط يحول للرئيسية -->
             <div class="logo-section" onclick="window.location.href='index.html'">
-                <img id="siteLogo" src="logo-badge.webp" alt="كيان شباب الوطن" class="logo-img">
+                <img id="siteLogo" src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="logo-img">
                 <div class="logo-text">
                     <h1 id="siteName">كيان شباب الوطن</h1>
                     <p id="siteMotto">يد تبني... يد تحمي</p>
@@ -891,7 +890,7 @@
             <div class="auth-card">
                 <!-- رأس البطاقة -->
                 <div class="auth-header">
-                    <img src="logo-badge.webp" alt="كيان شباب الوطن" class="auth-header-logo">
+                    <img src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن" class="auth-header-logo">
                     <h2>كيان شباب الوطن</h2>
                     <p>انضم إلى مجتمعنا الشبابي</p>
                 </div>
@@ -1125,6 +1124,38 @@
         // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // ===== ترجمة رسائل Firebase للإنجليزي لعربي مصري =====
+        function arFirebaseError(err) {
+            var code = (err && err.code) || '';
+            var msg = String((err && err.message) || '');
+            var map = {
+                'auth/invalid-email': 'الإيميل مش مكتوب صح',
+                'auth/missing-password': 'اكتب الباسورد',
+                'auth/user-disabled': 'الحساب ده موقوف — كلّم إدارة الكيان',
+                'auth/user-not-found': 'مفيش حساب بالبيانات دي',
+                'auth/wrong-password': 'الباسورد غلط',
+                'auth/invalid-credential': 'الاسم أو الباسورد غلط',
+                'auth/invalid-login-credentials': 'الاسم أو الباسورد غلط',
+                'auth/email-already-in-use': 'الإيميل ده متسجل قبل كده',
+                'auth/weak-password': 'الباسورد ضعيف — خليه ٦ حروف أو أكتر',
+                'auth/too-many-requests': 'محاولات كتير — استنى شوية وجرب تاني',
+                'auth/network-request-failed': 'مشكلة في الاتصال بالإنترنت — جرب تاني',
+                'auth/operation-not-allowed': 'تسجيل الدخول بالإيميل مش متفعّل — كلّم إدارة الكيان',
+                'permission-denied': 'مفيش صلاحية للوصول للبيانات',
+                'unavailable': 'الخدمة مش متاحة دلوقتي — جرب تاني',
+                'failed-precondition': 'الطلب مش مكتمل — جرب تاني',
+                'resource-exhausted': 'ضغط على الموقع — استنى شوية وجرب تاني'
+            };
+            if (map[code]) return map[code];
+            if (/[\u0600-\u06FF]/.test(msg)) return msg;
+            if (/Missing or insufficient permissions/i.test(msg)) return 'مفيش صلاحية للوصول للبيانات';
+            if (/network|offline/i.test(msg)) return 'مشكلة في الاتصال بالإنترنت — جرب تاني';
+            if (/INTERNAL|internal/i.test(msg)) return 'حصل خطأ من السيرفر — جرب تاني';
+            return 'حصل خطأ غير متوقع — جرب تاني';
+        }
+
 
         // ============================================
         // DOM ELEMENTS
@@ -1613,33 +1644,50 @@
             try {
                 showLoading();
                 
-                const snapshot = await db.collection('users').where('username', '==', username.toLowerCase()).get();
-                
-                if (snapshot.empty) {
-                    throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
-                }
-                
-                const userDoc = snapshot.docs[0];
-                const userData = userDoc.data();
-                
-                if (userData.password !== password) {
-                    throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
-                }
-                
+                // اسم المستخدم → إيميل داخلي ثابت (النظام الجديد: username@kayan.local)
+                const rawName = username.trim();
+                const emailInput = rawName.indexOf('@') >= 0
+                    ? rawName.toLowerCase()
+                    : rawName.toLowerCase().replace(/\s+/g, '') + '@kayan.local';
+
+                const cred = await auth.signInWithEmailAndPassword(emailInput, password);
+
+                let docId = cred.user.uid;
+                let uname = rawName.indexOf('@') >= 0 ? rawName.split('@')[0] : rawName.toLowerCase();
+                let dname = cred.user.displayName || '';
+                let phone = '';
+
+                // ملف العضو: بمعرّف الحساب، وإلا بالحقل authUid (القواعد بتسمح بالاتنين)
+                try {
+                    const mq = await db.collection('members').where('authUid', '==', cred.user.uid).limit(1).get();
+                    if (!mq.empty) {
+                        const md = mq.docs[0];
+                        const m = md.data() || {};
+                        docId = md.id;
+                        dname = m.fullName || dname;
+                        phone = m.phone || phone;
+                    } else {
+                        const md2 = await db.collection('members').doc(cred.user.uid).get();
+                        if (md2.exists) {
+                            const m = md2.data() || {};
+                            docId = cred.user.uid;
+                            dname = m.fullName || dname;
+                            phone = m.phone || phone;
+                        }
+                    }
+                } catch (e) { }
+
                 const sessionData = {
-                    id: userDoc.id,
-                    username: userData.username,
-                    displayName: userData.fullName,
-                    email: userData.email,
-                    phone: userData.phone,
+                    id: docId,
+                    username: uname,
+                    displayName: dname || uname,
+                    email: cred.user.email || emailInput,
+                    phone: phone,
                     lastLogin: new Date().toISOString()
                 };
-                
+
                 localStorage.setItem('kaian-user-session', JSON.stringify(sessionData));
                 
-                await userDoc.ref.update({
-                    lastLogin: firebase.firestore.FieldValue.serverTimestamp()
-                });
                 
                 showStatus('success', '✓ تم تسجيل الدخول بنجاح');
                 
@@ -1649,7 +1697,7 @@
                 
             } catch (error) {
                 console.error('Login error:', error);
-                showStatus('error', error.message);
+                showStatus('error', arFirebaseError(error));
             } finally {
                 hideLoading();
             }
