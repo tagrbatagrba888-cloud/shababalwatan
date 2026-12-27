@@ -31,6 +31,7 @@
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     
     <style>
         /* ========== المتغيرات الأساسية ========== */
@@ -1162,7 +1163,7 @@
         }
     </style>
   <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="stylesheet" href="card.css">
+  <link rel="stylesheet" href="card.css?v=5">
   <link rel="stylesheet" href="identity.css">
 </head>
 <body>
@@ -1786,6 +1787,26 @@
             updateSocialLinks({});
         }
 
+        // ===== تشخيص مؤقت: تسجيل أي خطأ =====
+        window.__errs = window.__errs || [];
+        window.addEventListener('error', function (e) { try { window.__errs.push((e.message || '') + ' @line ' + e.lineno); } catch (_) { } });
+        window.addEventListener('unhandledrejection', function (e) { try { window.__errs.push('REJ:' + ((e.reason && (e.reason.code || e.reason.message)) || e.reason)); } catch (_) { } });
+
+        // ===== انتظار جاهزية Firebase Auth قبل أي قراءة من Firestore =====
+        async function waitForFirebaseAuth() {
+            try {
+                if (typeof firebase === 'undefined' || !firebase.auth) return;
+                if (firebase.auth().currentUser) return;
+                await new Promise(function (resolve) {
+                    var done = false;
+                    var finish = function () { if (!done) { done = true; resolve(); } };
+                    try { firebase.auth().onAuthStateChanged(finish); } catch (e) { finish(); }
+                    setTimeout(finish, 5000);
+                });
+            } catch (e) { }
+        }
+
+
         // ============================================
         // GET MEMBER ID FROM URL
         // ============================================
@@ -1798,8 +1819,8 @@
                 return null;
             }
             
-            const parsedId = parseInt(id);
-            return isNaN(parsedId) ? id : parsedId;
+            // أرقام بس هي اللي تتحوّل رقم — معرّف العضو (uid) بيفضل نص
+            return /^[0-9]+$/.test(id) ? parseInt(id, 10) : id;
         }
 
         // ============================================
@@ -1809,6 +1830,9 @@
             if (!currentUser || !memberData) return false;
             
             const userId = currentUser.userId || currentUser.id;
+            if (!userId) return false;
+            // النظام الجديد: معرّف مستند العضو هو نفسه uid الحساب
+            if (memberData.id && String(memberData.id) === String(userId)) return true;
             return memberData.userId === userId;
         }
 
@@ -1818,31 +1842,40 @@
         async function loadMemberData() {
             try {
                 showLoading();
+                await waitForFirebaseAuth();
                 
                 const memberIdValue = getMemberIdFromUrl();
                 if (!memberIdValue) return;
                 
                 memberId = memberIdValue;
                 
-                // Search for member by memberNumber or memberId
-                const memberQuery = await db.collection('members')
-                    .where('memberNumber', '==', memberId)
-                    .limit(1)
-                    .get();
-                
+                // البحث عن العضو: الرقم العضوي (النظام الجديد) ثم الحقول القديمة
                 let memberDoc = null;
-                
-                if (memberQuery.empty) {
-                    const memberQuery2 = await db.collection('members')
-                        .where('memberId', '==', memberId)
-                        .limit(1)
-                        .get();
-                    
-                    if (!memberQuery2.empty) {
-                        memberDoc = memberQuery2.docs[0];
+                // 1) مستند العضو بمعرّفه (النظام الجديد: members/{uid})
+                for (let attempt = 1; attempt <= 3; attempt++) {
+                    try {
+                        const direct = await db.collection('members').doc(String(memberId)).get();
+                        if (direct.exists) memberDoc = direct;
+                        break;
+                    } catch (e) {
+                        window.__errs.push('direct#' + attempt + ':' + (e && (e.code || e.message)));
+                        if (attempt < 3) await new Promise(r => setTimeout(r, 700));
                     }
-                } else {
-                    memberDoc = memberQuery.docs[0];
+                }
+                const numValue = (typeof memberId === 'number') ? memberId : parseInt(memberId, 10);
+                const tries = [];
+                if (!isNaN(numValue)) {
+                    tries.push(['membershipNumber', numValue]);
+                    tries.push(['memberNumber', numValue]);
+                }
+                tries.push(['memberNumber', memberId]);
+                tries.push(['memberId', memberId]);
+                for (const [field, value] of tries) {
+                    if (memberDoc) break;
+                    try {
+                        const q = await db.collection('members').where(field, '==', value).limit(1).get();
+                        if (!q.empty) memberDoc = q.docs[0];
+                    } catch (e) { /* الحقل مش موجود أو القاعدة رفضت — بنجرب اللي بعده */ }
                 }
                 
                 if (!memberDoc) {
@@ -1852,14 +1885,29 @@
                 
                 memberData = memberDoc.data();
                 memberData.id = memberDoc.id;
-                
-                // Load user data
-                if (memberData.userId) {
-                    const userDoc = await db.collection('users').doc(memberData.userId).get();
-                    if (userDoc.exists) {
-                        userData = userDoc.data();
-                    }
+
+                // توحيد أسماء الحقول بين النظام القديم والجديد
+                if (memberData.memberNumber === undefined && memberData.membershipNumber !== undefined) {
+                    memberData.memberNumber = memberData.membershipNumber;
                 }
+                if (!memberData.joinDate && memberData.joinedAt) memberData.joinDate = memberData.joinedAt;
+                if (!memberData.memberType) memberData.memberType = memberData.grade || memberData.committee || memberData.job || 'عضو';
+                if (!memberData.title) memberData.title = memberData.job || memberData.grade || '';
+
+                // بيانات المستخدم القديمة (اختيارية — لو القاعدة رفضت بنكمل ببيانات العضو)
+                if (memberData.userId) {
+                    try {
+                        const userDoc = await db.collection('users').doc(memberData.userId).get();
+                        if (userDoc.exists) userData = userDoc.data();
+                    } catch (e) { }
+                }
+
+                // صورة العضو: من بيانات العضو نفسه، وإلا من مستند المستخدم القديم
+                if (!memberData.profileImage) {
+                    if (memberData.photo) memberData.profileImage = memberData.photo;
+                    else if (userData && userData.profileImage) memberData.profileImage = userData.profileImage;
+                }
+                if (!memberData.fullName && userData && userData.fullName) memberData.fullName = userData.fullName;
                 
                 // Update UI
                 updateProfileUI();
@@ -1927,6 +1975,42 @@
             
             // Member Type
             memberType.textContent = memberData.memberType || memberData.title || 'عضو';
+
+            // ===== كارنيه العضوية: ربط مباشر بحقول مستند العضو =====
+            renderMemberCard();
+        }
+
+        function renderMemberCard() {
+            if (!window.KayanCard || typeof window.KayanCard.render !== 'function') return;
+            if (!memberData) return;
+            const statusLabels = {
+                active: 'نشط',
+                inactive: 'غير نشط',
+                pending: 'قيد المراجعة',
+                approved: 'موافق عليه',
+                suspended: 'موقوف',
+                rejected: 'مرفوض'
+            };
+            const rawStatus = String(memberData.status || '').trim();
+            const statusLabel = statusLabels[rawStatus] || rawStatus || '';
+            const photo = memberData.profileImage || memberData.photo || (userData && userData.profileImage) || '';
+            const numberValue = (memberData.membershipNumber !== undefined && memberData.membershipNumber !== null && memberData.membershipNumber !== '')
+                ? memberData.membershipNumber
+                : (memberData.memberNumber !== undefined && memberData.memberNumber !== null && memberData.memberNumber !== '')
+                    ? memberData.memberNumber
+                    : (memberData.memberId || '');
+            const joinedValue = memberData.joinedAt || memberData.joinDate || memberData.createdAt || '';
+
+            window.KayanCard.render({
+                name: memberData.fullName || (userData && userData.fullName) || '',
+                serial: String(numberValue),
+                rank: memberData.committee || memberData.job || memberData.grade || memberData.memberType || '',
+                type: statusLabel,
+                joined: joinedValue ? formatDate(joinedValue) : '',
+                photo: photo,
+                active: !/suspended|inactive|rejected/i.test(rawStatus),
+                memberId: memberData.id || (currentUser && (currentUser.userId || currentUser.id)) || ''
+            });
         }
 
         // ============================================
@@ -2195,6 +2279,7 @@
             checkUserSession();
             await loadSiteSettings();
             await loadMemberData();
+            renderMemberCard();
             setupRealtimeUpdates();
             
             // Update session every 5 minutes
@@ -2206,7 +2291,7 @@
             }, 5 * 60 * 1000);
         });
     </script>
-    <script src="qrcode.js"></script>
-    <script src="member-card.js"></script>
+    <script src="qrcode.js?v=4"></script>
+    <script src="member-card.js?v=5"></script>
 </body>
 </html>
