@@ -132,56 +132,73 @@
     return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : "";
   }
 
-  function build() {
+  var roAttached = false;
+
+  function buildFromData(d) {
     var holder = document.getElementById("cardHolder");
-    if (!holder || holder.dataset.done === "1") return true;
+    if (!holder || !d) return false;
+    var name = String(d.name || "").replace(/\s+/g, " ").trim();
+    if (!name || name === "جاري التحميل..." || name === "عضو") return false;
 
-    var name = txt("memberName");
-    if (!name) return false;
-
-    var serialEl = document.getElementById("memberIdContainer");
-    var serial = serialEl ? (serialEl.textContent || "").replace(/[^\d\u0660-\u0669•.]/g, "").trim() : "";
-    var masked = !/\d/.test(serial);
-
-    var photoEl = document.getElementById("profileImage");
-    var photo = photoEl && photoEl.style.display !== "none" && photoEl.getAttribute("src") ? photoEl.getAttribute("src") : "";
-
-    var status = txt("memberStatus");
-    var active = !/موقوف|غير نشط|مرفوض/.test(status);
-
-    var data = {
-      name: name,
-      serial: serial,
-      rank: txt("memberTitle"),
-      type: txt("memberType"),
-      joined: txt("memberJoinDate"),
-      photo: photo,
-      active: active
-    };
-
-    holder.innerHTML = frontHtml(data) + backHtml(data);
+    d.name = name;
+    holder.innerHTML = frontHtml(d) + backHtml(d);
 
     var qr = document.getElementById("qr");
-    if (qr && !masked) drawQr(qr, "https://" + SITE + "/malaf.html?id=" + encodeURIComponent(serial));
-    drawBars(document.getElementById("cardBars"), serial);
+    var qrTarget = d.memberId || d.serial;
+    if (qr && qrTarget) drawQr(qr, "https://" + SITE + "/malaf.html?id=" + encodeURIComponent(qrTarget));
+    drawBars(document.getElementById("cardBars"), d.serial || d.memberId || "0");
 
     holder.dataset.done = "1";
     var block = document.getElementById("cardBlock");
     if (block) block.hidden = false;
     fit();
-    if (window.ResizeObserver) {
+    if (window.ResizeObserver && !roAttached) {
+      roAttached = true;
       var ro = new ResizeObserver(fit);
+      window.addEventListener("resize", fit);
       var cards = holder.querySelectorAll(".yon-card");
       for (var i = 0; i < cards.length; i++) ro.observe(cards[i]);
     }
-    window.addEventListener("resize", fit);
     return true;
   }
+
+  function dataFromPage() {
+    var serialEl = document.getElementById("memberIdDisplay");
+    var serial = serialEl ? (serialEl.textContent || "").replace(/[^\d\u0660-\u0669]/g, "").trim() : "";
+    var photoEl = document.getElementById("profileImage");
+    var photo = photoEl && photoEl.style.display !== "none" && photoEl.getAttribute("src") ? photoEl.getAttribute("src") : "";
+    var status = txt("memberStatus");
+    return {
+      name: txt("memberName"),
+      serial: serial,
+      rank: txt("memberTitle"),
+      type: txt("memberType"),
+      joined: txt("memberJoinDate"),
+      photo: photo,
+      active: !/موقوف|غير نشط|مرفوض/.test(status),
+      memberId: ""
+    };
+  }
+
+  function build() { return buildFromData(dataFromPage()); }
+
+  window.KayanCard = {
+    render: function (data) {
+      var holder = document.getElementById("cardHolder");
+      if (holder) holder.dataset.done = "";
+      var ok = buildFromData(data);
+      if (ok) window.__cardRendered = true;
+      return ok;
+    },
+    dataFromPage: dataFromPage
+  };
 
   function start() {
     var tries = 0;
     var t = setInterval(function () {
       tries++;
+      // لو الصفحة رسمت الكارنيه ببيانات العضو نفسها، مانلمسوش
+      if (window.__cardRendered) { clearInterval(t); return; }
       if (build() || tries > 120) clearInterval(t);
     }, 250);
   }
