@@ -2761,6 +2761,21 @@
         // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
+
+        // ===== انتظار جاهزية Firebase Auth قبل أي قراءة من Firestore =====
+        async function waitForFirebaseAuth() {
+            try {
+                if (typeof firebase === 'undefined' || !firebase.auth) return;
+                if (firebase.auth().currentUser) return;
+                await new Promise(function (resolve) {
+                    var done = false;
+                    var finish = function () { if (!done) { done = true; resolve(); } };
+                    try { firebase.auth().onAuthStateChanged(finish); } catch (e) { finish(); }
+                    setTimeout(finish, 5000);
+                });
+            } catch (e) { }
+        }
+
         const auth = firebase.auth();
 
         // ============================================
@@ -2773,7 +2788,7 @@
         let siteSettings = null;
         let currentEditField = null;
         let isPasswordVisible = false;
-        let currentUserPassword = '';
+        let currentUserPassword = ''; // غير مستخدم — الباسورد مش بيتقرا من Firestore
 
         // ============================================
         // عناصر DOM
@@ -3289,6 +3304,7 @@
         async function loadUserData() {
             try {
                 showLoading();
+                await waitForFirebaseAuth();
                 
                 if (!currentUser) {
                     window.location.href = 'login.html';
@@ -3298,33 +3314,76 @@
                 const userId = currentUser.userId || currentUser.id;
                 
                 // Load user data
-                const userDoc = await db.collection('users').doc(userId).get();
-                
-                if (!userDoc.exists) {
+                // 1) مستند العضو بمعرّفه (النظام الجديد: members/{uid}) — المسار الأساسي
+                let memberDocDirect = null;
+                for (let attempt = 1; attempt <= 3; attempt++) {
+                    try {
+                        const d = await db.collection('members').doc(String(userId)).get();
+                        if (d.exists) memberDocDirect = d;
+                        break;
+                    } catch (e) {
+                        if (attempt < 3) await new Promise(r => setTimeout(r, 700));
+                    }
+                }
+
+                // 2) مستند المستخدم القديم (users/{uid}) — احتياطي فقط
+                let userDoc = null;
+                try {
+                    const u = await db.collection('users').doc(userId).get();
+                    if (u.exists) userDoc = u;
+                } catch (e) { }
+
+                if (!memberDocDirect && !userDoc) {
                     showAlert('لم يتم العثور على بيانات المستخدم', 'danger');
                     setTimeout(() => window.location.href = 'login.html', 2000);
                     return;
                 }
 
-                userData = userDoc.data();
-                userData.id = userDoc.id;
-                currentUserPassword = userData.password || '';
-                
-                // Load member data and membership requests in parallel
-                const [memberSnapshot, requestSnapshot] = await Promise.all([
-                    db.collection('members').where('userId', '==', userId).limit(1).get(),
-                    db.collection('membership_requests').where('userId', '==', userId).limit(1).get()
-                ]);
-                
-                if (!memberSnapshot.empty) {
-                    memberData = memberSnapshot.docs[0].data();
-                    memberData.id = memberSnapshot.docs[0].id;
+                userData = userDoc ? userDoc.data() : {};
+                userData.id = userId;
+                // لا نقرأ users.password — الحسابات الجديدة على Firebase Auth
+
+                if (memberDocDirect) {
+                    memberData = memberDocDirect.data();
+                    memberData.id = memberDocDirect.id;
                     membershipDataSection.style.display = 'block';
                 } else {
-                    memberData = null;
-                    membershipDataSection.style.display = 'none';
+                    let memberSnapshot = { empty: true, docs: [] };
+                    try {
+                        memberSnapshot = await db.collection('members').where('userId', '==', userId).limit(1).get();
+                    } catch (e) { }
+                    if (!memberSnapshot.empty) {
+                        memberData = memberSnapshot.docs[0].data();
+                        memberData.id = memberSnapshot.docs[0].id;
+                        membershipDataSection.style.display = 'block';
+                    } else {
+                        memberData = null;
+                        membershipDataSection.style.display = 'none';
+                    }
                 }
-                
+
+                // توحيد أسماء الحقول بين النظام القديم والجديد
+                if (memberData) {
+                    if (memberData.memberNumber === undefined && memberData.membershipNumber !== undefined) memberData.memberNumber = memberData.membershipNumber;
+                    if (!memberData.joinDate && memberData.joinedAt) memberData.joinDate = memberData.joinedAt;
+                    if (!memberData.memberType) memberData.memberType = memberData.committee || memberData.grade || memberData.job || 'عضو';
+                    if (!memberData.title) memberData.title = memberData.job || memberData.grade || '';
+                }
+
+                // دمج حقول العضو مع بيانات المستخدم القديمة (النظام الجديد مالوش users)
+                if (memberData) {
+                    if (!userData.fullName && memberData.fullName) userData.fullName = memberData.fullName;
+                    if (!userData.email && memberData.email) userData.email = memberData.email;
+                    if (!userData.phone && memberData.phone) userData.phone = memberData.phone;
+                    if (!userData.username && memberData.username) userData.username = memberData.username;
+                    if (!userData.profileImage && (memberData.profileImage || memberData.photo)) userData.profileImage = memberData.profileImage || memberData.photo;
+                }
+
+                let requestSnapshot = { empty: true, docs: [] };
+                try {
+                    requestSnapshot = await db.collection('membership_requests').where('userId', '==', userId).limit(1).get();
+                } catch (e) { }
+
                 if (!requestSnapshot.empty) {
                     membershipRequest = requestSnapshot.docs[0].data();
                     membershipRequest.id = requestSnapshot.docs[0].id;
@@ -3399,7 +3458,7 @@
         }
 
         function updateUserData() {
-            userUsername.textContent = userData.username || 'غير محدد';
+            userUsername.textContent = userData.username || userData.email || 'غير محدد';
             userFullNameData.textContent = userData.fullName || 'غير محدد';
             userEmail.textContent = userData.email || 'غير محدد';
             userPhone.textContent = userData.phone || 'غير محدد';
@@ -3957,7 +4016,7 @@
                 const eyeIcon = showPasswordBtn.querySelector('i');
                 
                 if (isPasswordVisible) {
-                    userPassword.textContent = currentUserPassword;
+                    userPassword.textContent = currentUserPassword || 'محفوظة بأمان — استخدم «نسيت كلمة المرور» لتغييرها';
                     eyeIcon.classList.remove('fa-eye');
                     eyeIcon.classList.add('fa-eye-slash');
                 } else {
