@@ -1,0 +1,203 @@
+/* ===== الكارنيه: كحلي غامق + إطار ذهبي ===== */
+/* الإطار الذهبي بقى حدود العنصر نفسه (border-box gradient) — مفيش طبقة ماسك ولا pseudo-element،
+   فمستحيل يطلع فوق النص في الطباعة. كل المحتوى فوقه بـz-index. */
+.yon-card{container-type:inline-size;position:relative;width:100%;max-width:620px;margin:0 auto;aspect-ratio:1.585;
+  border-radius:18px;overflow:hidden;color:#fff;font-size:max(8.5px,var(--card-fs,16.2px));box-sizing:border-box;isolation:isolate;
+  border:.14em solid transparent;
+  background:
+    radial-gradient(120% 90% at 88% 8%,rgba(35,74,140,.55),transparent 60%) padding-box,
+    radial-gradient(110% 80% at 10% 100%,rgba(24,52,104,.65),transparent 62%) padding-box,
+    linear-gradient(140deg,#08142b 0%,#0b1f42 46%,#0d2a55 100%) padding-box,
+    var(--gold) border-box;
+  box-shadow:0 18px 44px rgba(8,20,43,.45);--gold:linear-gradient(135deg,#fbf1c7 0%,#e8cb84 14%,#b8862f 34%,#f6e3a9 52%,#c99b3f 70%,#f3dda0 86%,#a97b2b 100%)}
+.yon-card::after{content:"";position:absolute;inset:.55em;border-radius:12px;pointer-events:none;z-index:0;
+  border:.075em solid rgba(246,227,169,.55)}
+.c-grid,.c-bottom,.b-head,.b-body,.b-foot,.b-validity{position:relative;z-index:1}
+
+/* ===== الوش ===== */
+.c-front{padding:1.95em 1.15em .42em;display:flex;flex-direction:column;height:100%;box-sizing:border-box}
+.c-grid{display:grid;grid-template-columns:7.2em minmax(0,1fr) 6.6em;gap:.85em;align-items:center;align-content:center;flex:1;min-height:0;min-width:0}
+.c-front.no-photo:not(.is-app) .c-grid{grid-template-columns:6.6em minmax(0,1fr);padding-inline-end:1.6em}
+.c-front.no-photo.is-app .c-grid{grid-template-columns:7.2em minmax(0,1fr) 6.6em}
+.c-front.no-photo:not(.is-app) .c-rows{max-width:27em;margin-inline:auto}
+.c-front.no-photo:not(.is-app) .c-photo{display:none}
+.c-photo-empty{display:grid;place-items:center;gap:.25em;position:relative}
+.c-photo-empty .silh{opacity:.85}
+.c-add{font-size:.55em;font-weight:900;color:#0a1b39;background:linear-gradient(135deg,#fbf1c7,#e8cb84 30%,#c9a24a 70%);border-radius:2em;padding:.3em .7em;text-decoration:none;box-shadow:0 .1em .25em rgba(0,0,0,.35)}
+.c-photo{width:7.2em;max-width:100%;align-self:center;aspect-ratio:3/4;border-radius:.7em;overflow:hidden;border:.16em solid #d9b25a;
+  background:linear-gradient(160deg,#12294f,#0a1830);display:grid;place-items:center;box-shadow:0 0 .1em rgba(217,178,90,.5)}
+.c-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.c-photo .silh{width:100%;height:100%;display:grid;place-items:end center;background:linear-gradient(160deg,#16325c,#0b1a33)}
+.c-photo .silh svg{width:86%;height:86%;opacity:.55}
+.c-mid{min-width:0;text-align:center;overflow:hidden}
+.c-kayan{font-size:.78em;letter-spacing:.35em;color:#e7c877;font-weight:800}
+.c-title{font-size:2.2em;font-weight:900;line-height:1.15;letter-spacing:.01em;margin-top:.05em}
+.c-tag{font-size:.9em;color:#e7c877;font-weight:800;margin-top:.2em;line-height:1.55;padding-top:.06em;letter-spacing:.015em;word-spacing:.12em}
+.c-rows{display:grid;gap:.34em;margin-top:.5em}
+.c-row{display:flex;align-items:center;gap:.42em;border:1px solid rgba(217,178,90,.6);border-radius:2em;
+  padding:.21em .62em;background:rgba(9,24,48,.55);min-width:0}
+.c-row b{font-size:.9em;font-weight:800;white-space:normal;overflow-wrap:anywhere;line-height:1.22;flex:1 1 auto;min-width:0;text-align:start;direction:ltr;unicode-bidi:isolate}
+.c-row b.c-v2{font-size:.8em}
+.c-row b.c-v3{font-size:.7em}
+.c-row b.c-v4{font-size:.62em}
+.c-row .c-k{margin-inline-start:auto}
+.c-row .c-k{font-size:.76em;color:#cfe0ff;opacity:.9;white-space:nowrap}
+.c-row .c-ic{width:1.15em;height:1.15em;flex:0 0 auto;color:#e7c877;display:grid;place-items:center}
+.c-row .c-ic svg{width:100%;height:100%}
+/* العمود اليمين بقى كتلة واحدة: الشعار، فاصل ذهبي رفيع، والـQR — من غير شريحة */
+.c-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45em;min-width:0}
+.c-logo{width:3.7em;height:3.7em;border-radius:50%;object-fit:cover;background:#fff;border:.12em solid rgba(217,178,90,.8)}
+.c-side-rule{width:2.9em;height:.07em;border-radius:2em;background:linear-gradient(90deg,transparent,rgba(246,227,169,.85),transparent)}
+.c-qr{background:#fff;border-radius:.45em;padding:.26em .26em .2em;display:grid;justify-items:center;gap:.24em;box-shadow:0 0 0 .1em rgba(217,178,90,.7)}
+.c-qr #qr svg,.c-qr #qr img{display:block;width:5.3em;height:5.3em}
+.c-scan{font-size:.58em;color:#0a1b39;font-weight:900}
+.c-bottom{position:relative;margin-top:.55em;display:flex;align-items:center;justify-content:center;gap:.6em;min-height:2em}
+.c-bottom::before{content:"";position:absolute;inset-inline:0;bottom:.55em;height:.06em;background:linear-gradient(90deg,transparent,rgba(246,227,169,.55),transparent)}
+.c-top{position:absolute;top:1.05em;inset-inline:0;display:flex;justify-content:center;z-index:2}
+.c-front.has-top{padding-top:1.95em}
+.c-stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);z-index:4;
+  font-size:2.05em;font-weight:900;letter-spacing:.08em;color:#ffe3e3;background:rgba(140,12,18,.42);
+  border:.14em solid #ff5a5f;border-radius:.18em;padding:.06em .55em;box-shadow:0 .08em .5em rgba(0,0,0,.45);pointer-events:none}
+.b-info{display:flex;justify-content:center;align-items:center;gap:0;margin:0 auto .1em;padding:.3em .55em;border:.05em solid rgba(246,227,169,.4);border-radius:2em;background:rgba(255,255,255,.05);flex-wrap:nowrap;width:max-content;max-width:100%}
+.b-info .b-i{display:flex;align-items:baseline;gap:.3em;font-size:.68em;white-space:nowrap;padding-inline:.7em}
+.b-info .b-i i{font-style:normal;color:#9fb6dd}
+.b-info .b-i b{color:#fff;font-weight:800}
+.b-info .b-i + .b-i{border-inline-start:.06em solid rgba(246,227,169,.45)}
+.c-ribbon{font-size:.68em;font-weight:900;color:#241703;letter-spacing:.01em;white-space:nowrap;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 46%),
+    linear-gradient(135deg,#fdf6d8 0%,#f0d79a 12%,#c99b3f 30%,#f8ecc0 46%,#b8862f 60%,#e8cb84 74%,#9c7024 88%,#f3e2ae 100%);
+  border:.05em solid rgba(255,244,214,.9);
+  border-radius:2em;padding:.3em .86em;
+  box-shadow:0 .12em .32em rgba(0,0,0,.45),inset 0 .07em .12em rgba(255,255,255,.85),inset 0 -.09em .16em rgba(120,80,10,.5);
+  text-shadow:0 .02em 0 rgba(255,255,255,.6)}
+.c-validwrap{position:absolute;inset-inline-start:0;bottom:.3em;display:flex;align-items:center;gap:.38em}
+.c-valid{font-size:.62em;color:#0a1b39;background:linear-gradient(135deg,#d9f5e2,#8fe0ad);border:.08em solid #0a1b39;border-radius:2em;padding:.24em .7em;font-weight:900;box-shadow:0 .08em .2em rgba(0,0,0,.35);white-space:nowrap}
+.c-valid-off{background:linear-gradient(135deg,#ffdede,#f2b0b0);border-color:#5c1010;color:#5c1010}
+.c-exp{font-size:.56em;color:#e7c877;font-weight:800;white-space:nowrap;letter-spacing:.01em}
+
+/* ===== الضهر ===== */
+.b-back{padding:.95em 1.15em 1.75em;display:flex;flex-direction:column;justify-content:space-between;height:100%;box-sizing:border-box;gap:.55em}
+.b-head{display:flex;justify-content:center}
+.b-terms-title{font-size:.95em;font-weight:900;color:#0a1b39;background:linear-gradient(135deg,#fbf1c7,#e8cb84 26%,#c9a24a 58%,#f3dda0 88%);box-shadow:inset 0 .07em 0 rgba(255,255,255,.7),inset 0 -.09em .1em rgba(110,74,18,.45);
+  border-radius:2em;padding:.32em 1.4em;box-shadow:0 .1em .3em rgba(0,0,0,.25)}
+.b-body{display:grid;grid-template-columns:1fr 5.6em;gap:.7em;flex:0 0 auto;min-height:0;align-items:start}
+.b-terms{list-style:none;margin:0;padding:.36em .62em;height:auto;border:1px solid rgba(217,178,90,.6);border-radius:.6em;
+  background:rgba(9,24,48,.5);display:grid;gap:.22em;align-content:start}
+.b-terms li{display:flex;gap:.4em;font-size:.78em;line-height:1.38;color:#e9f0ff}
+.b-terms li .st{color:#e7c877;flex:0 0 auto}
+.b-side{display:flex;flex-direction:column;align-items:center;gap:.5em}
+.b-logo{width:3em;height:3em;border-radius:50%;object-fit:cover;background:#fff;border:.12em solid rgba(217,178,90,.8)}
+.b-tag{font-size:.62em;color:#e7c877;font-weight:800;text-align:center;line-height:1.4}
+.b-foot{display:flex;justify-content:space-between;align-items:end;gap:.7em;margin-top:0}
+.b-issue{display:grid;gap:.15em;justify-items:center;font-size:.62em;color:#cfe0ff}
+.b-issue b{font-size:1.12em;color:#fff}
+.b-issue-exp{margin-top:.3em}
+.b-validity{font-size:.58em;color:#cfe0ff;text-align:center;opacity:.9;margin-top:.05em}
+.b-sign{display:grid;gap:.34em;justify-items:center;justify-self:center;margin-top:.1em}
+/* توقيع الإدارة: صورته الحقيقية فوق الخط، بنسبة أبعادها، ارتفاعها ١١ مم في الطباعة (٤.٩em) */
+.b-sign-img{display:block;height:5.8em;width:auto;margin-bottom:.26em}
+/* خط التوقيع: شرطة رفيعة يتكتب عليها بالقلم — من غير إطار ولا صندوق */
+/* التوقيع العريض: نفس الصورة متدوّرة ٩٠° عكس عقارب الساعة، ضلعها الطويل ٢٠ مم أفقي، من غير أي تغيير في النسبة */
+.b-sign-rot{position:relative;display:block;width:19.86cqw;height:14.766cqw;margin-bottom:.26em}
+.b-sign-rot .b-sign-img{position:absolute;left:50%;top:calc(50% + 1.4mm);height:19.86cqw;width:auto;margin:0;transform:translate(-50%,-50%) rotate(-90deg)}
+.b-sign-rot.cw .b-sign-img{transform:translate(-50%,-50%) rotate(90deg)}
+.b-sign-line{display:block;width:6.8em;height:.055em;background:rgba(246,227,169,.9);border-radius:2em}
+.b-sign .t{font-size:.64em;color:#cfe0ff;white-space:nowrap}
+.b-bars{background:#fff;border-radius:.25em;padding:.22em .34em;display:flex;align-items:flex-end;gap:.06em;height:2.3em}
+.b-bars i{display:block;width:.1em;background:#0a1b39;height:100%}
+.b-site{font-size:.62em;color:#cfe0ff;font-weight:800;direction:ltr;text-align:center;margin-top:.25em}
+
+/* ===== الشاشة ===== */
+.card-note{font-size:13px;line-height:1.7;margin:16px 2px 0}
+.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.card-actions .btn{flex:1 1 46%}
+.card-sep{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-size:12px;color:var(--muted);font-weight:800}
+.card-sep::before,.card-sep::after{content:"";height:1px;background:var(--line);flex:1}
+@media (max-width:420px){
+  .yon-card{border-radius:14px}
+  .c-front,.b-back{padding:.8em .85em .65em}
+  .c-grid{grid-template-columns:5.6em 1fr 5.4em;gap:.5em}
+  .c-photo{width:5.6em}
+  .c-row{padding:.18em .45em}
+}
+/* ===== الطباعة: الورقة نفسها بمقاس الكارنيه، من غير أي تصغير ===== */
+@media print{
+  @page{size:85.6mm 54mm;margin:0}
+  html,body{background:#fff;margin:0;padding:0}
+  header,.bottom-nav,.side-nav,.toast-wrap,.card-note,.card-actions,.page-title,.brand,.card-sep,#details{display:none!important}
+  .container,.app-main{max-width:none;padding:0;margin:0}
+  .yon-card{width:85.6mm!important;height:54mm!important;max-width:none;aspect-ratio:auto;border-radius:3mm;box-shadow:none;margin:0;
+    font-size:2.243mm!important;
+    break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .yon-card + .yon-card{break-before:page;page-break-before:always}
+}
+
+/* شريط ظلّي أسفل الكارت يملأ الفراغ زي المرجع، من غير أي شعارات أو رموز رسمية */
+.c-scene{position:absolute;inset-inline:0;bottom:0;height:38%;pointer-events:none;opacity:.5;z-index:0;
+  background:
+    radial-gradient(60% 120% at 20% 120%,rgba(6,16,34,.9),transparent 70%),
+    radial-gradient(50% 110% at 70% 130%,rgba(6,16,34,.85),transparent 70%)}
+.c-scene svg{position:absolute;bottom:0;inset-inline-start:0;width:100%;height:70%;transform:scaleX(1.15);transform-origin:left center}
+
+/* ===== النسخة الحمراء/البيضاء: نفس البنية بالحرف، باليت الموقع الافتراضي ===== */
+.yon-card.theme-red{color:#20262f;
+  background:
+    radial-gradient(120% 90% at 88% 8%,rgba(196,22,28,.10),transparent 60%) padding-box,
+    radial-gradient(110% 80% at 10% 100%,rgba(196,22,28,.12),transparent 62%) padding-box,
+    linear-gradient(150deg,#ffffff 0%,#fdfafa 46%,#f7eeee 100%) padding-box,
+    linear-gradient(135deg,#e04a4f 0%,#c4161c 34%,#8e0f13 62%,#d8424a 86%,#a8101a 100%) border-box;
+  box-shadow:0 18px 44px rgba(92,10,12,.22)}
+.yon-card.theme-red::after{border-color:rgba(196,22,28,.35)}
+/* الوش */
+.theme-red .c-scene path{fill:#c4161c !important;opacity:.10}
+.theme-red .c-scene path:last-child{fill:#8e0f13 !important;opacity:.14}
+.theme-red .c-ribbon{color:#fff;border-color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 46%),linear-gradient(135deg,#d8424a,#c4161c 42%,#8e0f13 100%);
+  text-shadow:0 .02em .06em rgba(0,0,0,.35);box-shadow:0 .12em .3em rgba(140,12,18,.35)}
+.theme-red .c-title{color:#8e0f13}
+.theme-red .c-tag,.theme-red .c-kayan{color:#c4161c}
+.theme-red .c-row{border-color:rgba(196,22,28,.35);background:#fff}
+.theme-red .c-row b{color:#20262f}
+.theme-red .c-row .c-k{color:#6a7280}
+.theme-red .c-row .c-ic{color:#c4161c}
+.theme-red .c-logo,.theme-red .b-logo{border-color:rgba(196,22,28,.55)}
+.theme-red .c-side-rule{background:linear-gradient(90deg,transparent,rgba(196,22,28,.7),transparent)}
+.theme-red .c-qr{box-shadow:0 0 0 .1em rgba(196,22,28,.45)}
+.theme-red .c-photo{border-color:#c4161c;background:linear-gradient(160deg,#f3f4f6,#e5e7eb)}
+.theme-red .c-photo .silh{background:linear-gradient(160deg,#f1f2f4,#dfe2e6)}
+.theme-red .c-bottom::before{background:linear-gradient(90deg,transparent,rgba(196,22,28,.35),transparent)}
+.theme-red .c-exp{color:#8e0f13}
+.theme-red .c-valid{border-color:#8e0f13}
+/* الضهر */
+.theme-red .b-terms-title{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%),linear-gradient(135deg,#d8424a,#c4161c 44%,#8e0f13 100%);box-shadow:0 .1em .3em rgba(140,12,18,.3)}
+.theme-red .b-terms{border-color:rgba(196,22,28,.35);background:#fff}
+.theme-red .b-terms li{color:#20262f}
+.theme-red .b-terms li .st{color:#c4161c}
+.theme-red .b-tag{color:#c4161c}
+.theme-red .b-info{border-color:rgba(196,22,28,.4);background:#fff}
+.theme-red .b-info .b-i i{color:#6a7280}
+.theme-red .b-info .b-i b{color:#20262f}
+.theme-red .b-info .b-i + .b-i{border-inline-start-color:rgba(196,22,28,.35)}
+.theme-red .b-issue{color:#6a7280}
+.theme-red .b-issue b{color:#20262f}
+.theme-red .b-validity{color:#6a7280}
+.theme-red .b-sign-line{background:rgba(196,22,28,.6)}
+.theme-red .b-sign .t{color:#6a7280}
+.theme-red .b-site{color:#8e0f13}
+.theme-red .b-bars{border:.06em solid rgba(196,22,28,.35)}
+.theme-red .b-bars i{background:#20262f}
+/* التوقيع في النسخة الحمراء: الصورة كريمية، فبتنعكس لونها عشان تبان على الورق الأبيض */
+.theme-red .b-sign-img{filter:invert(1) brightness(.75) saturate(.6)}
+
+/* ===== نسخة التصدير (PNG): طبقة خلفية واحدة مسطّحة + الموجة SVG واحد + إطار منفصل =====
+   الكارنيه في التطبيق بيفضل بشكله المتدرّج؛ ده بس للصورة اللي بتتحفظ أو تتبعت،
+   عشان أي حد طبقة أو حد مستطيل ما يبانش في الملف الناتج. */
+.yon-card.flat-export{background:#0b1f42!important;border:0!important;box-shadow:none!important;border-radius:18px;overflow:hidden}
+.yon-card.flat-export::before{content:"";position:absolute;inset:0;border:.14em solid #d8b45e;border-radius:18px;pointer-events:none;z-index:3}
+.yon-card.flat-export::after{content:"";position:absolute;inset:.55em;border-radius:12px;border:.075em solid rgba(246,227,169,.6);pointer-events:none;z-index:3}
+.yon-card.flat-export .c-scene{position:absolute;left:0;right:0;bottom:0;height:38%;background:none;opacity:1;z-index:0}
+.yon-card.flat-export .c-scene svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%}
+.yon-card.flat-export .c-bottom,.yon-card.flat-export .c-grid{position:relative;z-index:1}
+.yon-card.flat-export .c-validwrap{position:static;justify-content:center;margin:0 auto}
+.yon-card.flat-export .c-add{display:none!important}

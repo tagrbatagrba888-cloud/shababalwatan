@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaian-site-v1';
+const CACHE_NAME = 'kaian-site-v2-identity';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -7,7 +7,7 @@ const urlsToCache = [
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js',
   'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js',
-  'https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg'
+  '/logo-badge-180.png'
 ];
 
 // تثبيت Service Worker
@@ -68,7 +68,7 @@ self.addEventListener('fetch', event => {
           // إذا كان الملف صفحة HTML ولم توجد في الكاش
           if (event.request.headers.get('accept').includes('text/html')) {
             return caches.match('/offline.html') || new Response(
-              '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بلا اتصال</title><style>body{font-family:Cairo,sans-serif;background:#c4161c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;padding:20px;text-align:center}img{width:100px;height:100px;border-radius:20px;margin-bottom:20px;border:4px solid #fff}h1{font-size:28px;margin-bottom:20px}p{font-size:18px;margin-bottom:30px}button{background:#fff;color:#c4161c;border:none;padding:15px 30px;border-radius:50px;font-size:18px;font-weight:700;cursor:pointer}</style></head><body><img src="https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg" alt="كيان شباب الوطن"><h1>🔴 أنت غير متصل بالإنترنت</h1><p>يرجى التحقق من اتصالك والمحاولة مرة أخرى</p><button onclick="window.location.reload()">🔄 إعادة المحاولة</button></body></html>',
+              '<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بلا اتصال</title><style>body{font-family:Cairo,sans-serif;background:#c4161c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;padding:20px;text-align:center}img{width:100px;height:100px;border-radius:20px;margin-bottom:20px;border:4px solid #fff}h1{font-size:28px;margin-bottom:20px}p{font-size:18px;margin-bottom:30px}button{background:#fff;color:#c4161c;border:none;padding:15px 30px;border-radius:50px;font-size:18px;font-weight:700;cursor:pointer}</style></head><body><img src="/logo-badge-180.png" alt="كيان شباب الوطن"><h1>🔴 أنت غير متصل بالإنترنت</h1><p>يرجى التحقق من اتصالك والمحاولة مرة أخرى</p><button onclick="window.location.reload()">🔄 إعادة المحاولة</button></body></html>',
               { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
             );
           }
@@ -82,8 +82,8 @@ self.addEventListener('fetch', event => {
 self.addEventListener('push', event => {
   const options = {
     body: event.data ? event.data.text() : 'تحديث جديد من كيان شباب الوطن',
-    icon: 'https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg',
-    badge: 'https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg',
+    icon: '/logo-badge-180.png',
+    badge: '/logo-badge-180.png',
     vibrate: [200, 100, 200],
     data: { dateOfArrival: Date.now(), primaryKey: 1 },
     actions: [

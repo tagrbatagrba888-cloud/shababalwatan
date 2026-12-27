@@ -13,66 +13,66 @@
   "scope": "/",
   "icons": [
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "72x72",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "96x96",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "128x128",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "144x144",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "152x152",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "384x384",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
   "screenshots": [
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "1280x720",
-      "type": "image/jpeg",
+      "type": "image/png",
       "form_factor": "wide",
       "label": "الصفحة الرئيسية لكيان شباب الوطن"
     },
     {
-      "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+      "src": "assets/logo-badge-180.png",
       "sizes": "720x1280",
-      "type": "image/jpeg",
+      "type": "image/png",
       "form_factor": "narrow",
       "label": "الصفحة الرئيسية للجوال"
     }
@@ -85,9 +85,9 @@
       "url": "/akhbar.html",
       "icons": [
         {
-          "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+          "src": "assets/logo-badge-180.png",
           "sizes": "192x192",
-          "type": "image/jpeg"
+          "type": "image/png"
         }
       ]
     },
@@ -98,9 +98,9 @@
       "url": "/anshita.html",
       "icons": [
         {
-          "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+          "src": "assets/logo-badge-180.png",
           "sizes": "192x192",
-          "type": "image/jpeg"
+          "type": "image/png"
         }
       ]
     },
@@ -111,9 +111,9 @@
       "url": "/tawasl.html",
       "icons": [
         {
-          "src": "https://i.ibb.co/5htPZnRQ/Picsart-26-02-08-18-54-30-292.jpg",
+          "src": "assets/logo-badge-180.png",
           "sizes": "192x192",
-          "type": "image/jpeg"
+          "type": "image/png"
         }
       ]
     }

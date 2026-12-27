@@ -1,0 +1,190 @@
+/* ============================================================
+   كيان شباب الوطن — هوية 2027 (لوجو + ألوان + كارنيه)
+   الملف ده بيتحمّل بعد ستايل كل صفحة، فبيفوز على القيم القديمة
+   من غير ما نلمس أي قاعدة أو كود وظيفة في الصفحات نفسها.
+   ============================================================ */
+
+/* ---------- الوضع النهاري ---------- */
+:root {
+  /* الأحمر الأساسي — نفس الأحمر المعتمد */
+  --primary-color: #c4161c;
+  --primary-dark: #9a1015;
+  --primary-light: #e63946;
+
+  /* الكحلي بقى اللون التاني بدل التركواز */
+  --secondary-color: #0b1f42;
+  --secondary-dark: #08142b;
+  --secondary-light: #16325c;
+
+  /* الذهبي بتاع الهوية */
+  --accent-color: #b58a2b;
+  --accent-dark: #8e6a1e;
+  --accent-light: #d9b25a;
+
+  /* الأسطح والنصوص */
+  --bg-primary: #f6f7f9;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eef0f4;
+
+  --text-primary: #12161f;
+  --text-secondary: #3a4150;
+  --text-muted: #5b6472;
+  --text-light: #ffffff;
+
+  --border-color: #e3e6ec;
+  --card-bg: #ffffff;
+  --header-bg: #ffffff;
+  --footer-bg: #0b1f42;
+  --footer-text: #eef2f7;
+
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  --shadow-hover: 0 8px 24px rgba(16, 24, 40, .10);
+
+  --gradient-primary: linear-gradient(135deg, #c4161c 0%, #8e0f13 100%);
+  --gradient-secondary: linear-gradient(135deg, #0b1f42 0%, #08142b 100%);
+  --gradient-accent: linear-gradient(135deg, #d9b25a 0%, #b58a2b 100%);
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+}
+
+/* ---------- الوضع الليلي ---------- */
+body.dark-mode {
+  --primary-color: #d13b3b;
+  --primary-dark: #a32a2a;
+  --primary-light: #ff8a82;
+
+  --secondary-color: #16325c;
+  --secondary-dark: #0b1f42;
+  --secondary-light: #234a80;
+
+  --accent-color: #e0b248;
+  --accent-dark: #b8892a;
+  --accent-light: #f0dca8;
+
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b24;
+  --bg-tertiary: #1f2631;
+
+  --text-primary: #eef2f7;
+  --text-secondary: #d5dde7;
+  --text-muted: #c2ccd9;
+  --text-light: #ffffff;
+
+  --border-color: #2b3542;
+  --card-bg: #161b24;
+  --header-bg: #0d1117;
+  --footer-bg: #080c12;
+  --footer-text: #c2ccd9;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, .55);
+
+  --gradient-primary: linear-gradient(135deg, #d13b3b 0%, #a32a2a 100%);
+  --gradient-secondary: linear-gradient(135deg, #16325c 0%, #0b1f42 100%);
+  --gradient-accent: linear-gradient(135deg, #e0b248 0%, #b8892a 100%);
+}
+
+/* ---------- اللوجو ---------- */
+.logo-img {
+  border-radius: 12px;
+  object-fit: cover;
+  background: #08142b;
+  box-shadow: 0 1px 3px rgba(8, 20, 43, .35);
+}
+
+/* ---------- الهيدر ---------- */
+.main-header {
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 0 rgba(16, 24, 40, .03);
+}
+
+body.dark-mode .main-header {
+  border-bottom-color: var(--border-color);
+}
+
+/* ---------- الكارنيه ---------- */
+.card-block {
+  margin: 0 0 18px;
+}
+
+.card-block .card-sep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 2px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.card-block .card-sep::before,
+.card-block .card-sep::after {
+  content: "";
+  height: 1px;
+  background: var(--border-color);
+  flex: 1;
+}
+
+.card-block .yon-card {
+  max-width: 100%;
+}
+
+.card-block .card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.card-block .card-actions button {
+  flex: 1 1 46%;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.card-block .card-actions button.primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-color: transparent;
+}
+
+@media print {
+  .main-header, .footer, footer, .fab, .card-actions, .card-sep,
+  .profile-card, .info-grid, .articles-section, .mobile-nav, .theme-toggle {
+    display: none !important;
+  }
+  body { background: #fff; }
+  .card-block { margin: 0; }
+  .yon-card {
+    width: 85.6mm !important;
+    height: 54mm !important;
+    max-width: none;
+    aspect-ratio: auto;
+    box-shadow: none;
+    margin: 0 auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .yon-card + .yon-card {
+    break-before: page;
+    page-break-before: always;
+  }
+}
+
+/* ---------- أهداف لمس مريحة على الموبايل ---------- */
+@media (max-width: 480px) {
+  .theme-toggle { min-width: 40px; min-height: 40px; }
+  .share-btn { min-width: 40px; min-height: 40px; }
+  .clear-field, .toggle-password { padding: 6px; }
+}
