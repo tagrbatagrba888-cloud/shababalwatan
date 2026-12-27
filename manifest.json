@@ -13,49 +13,49 @@
   "scope": "/",
   "icons": [
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "72x72",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "128x128",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "152x152",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "384x384",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -63,14 +63,14 @@
   ],
   "screenshots": [
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
       "label": "الصفحة الرئيسية لكيان شباب الوطن"
     },
     {
-      "src": "assets/logo-badge-180.png",
+      "src": "logo-badge-180.png",
       "sizes": "720x1280",
       "type": "image/png",
       "form_factor": "narrow",
@@ -85,7 +85,7 @@
       "url": "/akhbar.html",
       "icons": [
         {
-          "src": "assets/logo-badge-180.png",
+          "src": "logo-badge-180.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -98,7 +98,7 @@
       "url": "/anshita.html",
       "icons": [
         {
-          "src": "assets/logo-badge-180.png",
+          "src": "logo-badge-180.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -111,7 +111,7 @@
       "url": "/tawasl.html",
       "icons": [
         {
-          "src": "assets/logo-badge-180.png",
+          "src": "logo-badge-180.png",
           "sizes": "192x192",
           "type": "image/png"
         }
