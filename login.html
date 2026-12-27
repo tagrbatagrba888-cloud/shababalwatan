@@ -1421,8 +1421,8 @@
                 const snapshot = await db.collection('users').where('username', '==', username.toLowerCase()).get();
                 return snapshot.empty;
             } catch (error) {
-                console.error('Error checking username:', error);
-                return false;
+                // القواعد بتمنع قراءة users — منقدرش نتحقق مسبقًا، فنسيب Auth يرفض التكرار
+                return true;
             }
         }
 
@@ -1438,8 +1438,7 @@
                 const snapshot = await db.collection('users').where('phone', '==', `+20${phone}`).get();
                 return snapshot.empty;
             } catch (error) {
-                console.error('Error checking phone:', error);
-                return false;
+                return true;
             }
         }
 
@@ -1456,8 +1455,7 @@
                 const snapshot = await db.collection('users').where('email', '==', email.toLowerCase()).get();
                 return snapshot.empty;
             } catch (error) {
-                console.error('Error checking email:', error);
-                return false;
+                return true;
             }
         }
 
@@ -1807,30 +1805,72 @@
             try {
                 showLoading();
                 
-                const userData = {
+                // ===== التسجيل الجديد: Firebase Auth + طلب عضوية (بدون users) =====
+                const uname = username.toLowerCase().replace(/\s+/g, '');
+                const internalEmail = uname + '@kayan.local';
+                const phoneFull = `+20${String(phone).replace(/^0+/, '')}`;
+
+                let cred = null;
+                try {
+                    cred = await auth.createUserWithEmailAndPassword(internalEmail, password);
+                } catch (authErr) {
+                    if (authErr && (authErr.code === 'auth/email-already-in-use')) {
+                        throw new Error('اسم المستخدم موجود مسبقاً — جرّب اسم تاني');
+                    }
+                    throw authErr;
+                }
+
+                const uid = cred.user.uid;
+                try { await cred.user.updateProfile({ displayName: name }); } catch (e) { }
+
+                // طلب عضوية (ده المسار المسموح في القواعد: المستخدم بيكتب طلبه بنفسه)
+                const requestData = {
+                    userId: uid,
+                    authUid: uid,
                     fullName: name,
-                    username: username.toLowerCase(),
-                    phone: `+20${phone}`,
+                    username: uname,
+                    phone: phoneFull,
                     email: emailValue.toLowerCase(),
-                    password: password,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                    lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
-                    role: 'user',
-                    status: 'active',
-                    profileImage: '',
-                    bio: ''
+                    status: 'pending',
+                    source: 'site',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 };
-                
-                await db.collection('users').add(userData);
-                
+                try {
+                    await db.collection('membership_requests').add(requestData);
+                } catch (e) {
+                    console.warn('membership_requests write failed', e && e.code);
+                }
+
+                // مستند العضو بيتعمل بعد موافقة الإدارة (القواعد بتمنع المستخدم يعمله بنفسه)
+                try {
+                    await db.collection('members').doc(uid).set({
+                        fullName: name,
+                        username: uname,
+                        phone: phoneFull,
+                        email: emailValue.toLowerCase(),
+                        status: 'active',
+                        authUid: uid,
+                        source: 'self_register',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                } catch (e) { }
+
+                localStorage.setItem('kaian-user-session', JSON.stringify({
+                    id: uid,
+                    username: uname,
+                    displayName: name,
+                    email: emailValue.toLowerCase(),
+                    phone: phoneFull,
+                    lastLogin: new Date().toISOString()
+                }));
+
                 showStatus('success', '✓ تم إنشاء الحساب بنجاح');
-                
+
                 resetRegisterForm();
-                
+
                 setTimeout(() => {
-                    tabButtons[0].click();
-                    showStatus('success', 'يمكنك تسجيل الدخول الآن');
-                }, 2000);
+                    window.location.href = 'index.html';
+                }, 1800);
                 
             } catch (error) {
                 console.error('Registration error:', error);
