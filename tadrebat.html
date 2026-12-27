@@ -2838,6 +2838,37 @@
         // UTILITY FUNCTIONS
         // ============================================
         function showAlert(message, type = 'info') {
+
+        // ===== ترجمة رسائل Firebase للإنجليزي لعربي مصري =====
+        function arFirebaseError(err) {
+            var code = (err && err.code) || '';
+            var msg = String((err && err.message) || '');
+            var map = {
+                'auth/invalid-email': 'الإيميل مش مكتوب صح',
+                'auth/missing-password': 'اكتب الباسورد',
+                'auth/user-disabled': 'الحساب ده موقوف — كلّم إدارة الكيان',
+                'auth/user-not-found': 'مفيش حساب بالبيانات دي',
+                'auth/wrong-password': 'الباسورد غلط',
+                'auth/invalid-credential': 'الاسم أو الباسورد غلط',
+                'auth/invalid-login-credentials': 'الاسم أو الباسورد غلط',
+                'auth/email-already-in-use': 'الإيميل ده متسجل قبل كده',
+                'auth/weak-password': 'الباسورد ضعيف — خليه ٦ حروف أو أكتر',
+                'auth/too-many-requests': 'محاولات كتير — استنى شوية وجرب تاني',
+                'auth/network-request-failed': 'مشكلة في الاتصال بالإنترنت — جرب تاني',
+                'auth/operation-not-allowed': 'تسجيل الدخول بالإيميل مش متفعّل — كلّم إدارة الكيان',
+                'permission-denied': 'مفيش صلاحية للوصول للبيانات',
+                'unavailable': 'الخدمة مش متاحة دلوقتي — جرب تاني',
+                'failed-precondition': 'الطلب مش مكتمل — جرب تاني',
+                'resource-exhausted': 'ضغط على الموقع — استنى شوية وجرب تاني'
+            };
+            if (map[code]) return map[code];
+            if (/[\u0600-\u06FF]/.test(msg)) return msg;
+            if (/Missing or insufficient permissions/i.test(msg)) return 'مفيش صلاحية للوصول للبيانات';
+            if (/network|offline/i.test(msg)) return 'مشكلة في الاتصال بالإنترنت — جرب تاني';
+            if (/INTERNAL|internal/i.test(msg)) return 'حصل خطأ من السيرفر — جرب تاني';
+            return 'حصل خطأ غير متوقع — جرب تاني';
+        }
+
             Swal.fire({
                 icon: type,
                 title: message,
@@ -3874,7 +3905,7 @@
                 registerMessage.innerHTML = `
                     <div class="alert alert-danger">
                         <i class="fas fa-exclamation-circle"></i>
-                        حدث خطأ في التسجيل: ${error.message}
+                        حدث خطأ في التسجيل: ${arFirebaseError(error)}
                     </div>
                 `;
             } finally {
