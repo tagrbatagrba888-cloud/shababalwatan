@@ -1477,7 +1477,70 @@
         padding-top: 0;
       }
     }
-  </style>
+  
+    /* ===== إصلاحات مراجعة ٢٨ ديسمبر ===== */
+    .hero-image-placeholder {
+      border: 0 !important;
+      background: linear-gradient(135deg, #0b1f42 0%, #14386f 55%, #0b1f42 100%) !important;
+    }
+    .hero-image-overlay { background: linear-gradient(180deg, rgba(7,18,39,.45), rgba(7,18,39,.85)) !important; }
+    .hero-image-overlay p { display: none !important; }
+    .hero-image-logo {
+      width: 120px !important; height: 120px !important; border: 0 !important;
+      border-radius: 26px !important; box-shadow: 0 14px 34px rgba(0,0,0,.45) !important;
+    }
+    .ticker-container img { display: none !important; }
+    .news-image { background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark, #7d0f13) 100%) !important; }
+    @media (max-width: 768px) {
+      .stats-container { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+      .stat-card { padding: 16px 10px !important; }
+      .stat-icon { width: 44px !important; height: 44px !important; margin-bottom: 10px !important; font-size: 18px !important; }
+      .stat-number { font-size: 26px !important; }
+      .stat-text { font-size: 12px !important; }
+      .hero-image-placeholder { height: 220px !important; }
+      .hero-image-logo { width: 88px !important; height: 88px !important; }
+    }
+
+    .hero-image-overlay { background: transparent !important; }
+    .hero-image-placeholder { display: flex !important; align-items: center !important; justify-content: center !important; }
+    .hero-image-placeholder > img, .hero-image-overlay > img {
+      position: static !important; width: 128px !important; height: 128px !important;
+      border-radius: 28px !important; object-fit: cover !important;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.10), 0 18px 40px rgba(0,0,0,.45) !important;
+    }
+
+    /* ===== هيرو جديد ٢٨ ديسمبر ===== */
+    .hero-section {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(196,22,28,.30), transparent 45%),
+        radial-gradient(circle at 85% 0%, rgba(181,138,43,.22), transparent 40%),
+        linear-gradient(160deg, #0b1f42 0%, #0a1830 60%, #071227 100%) !important;
+      padding: clamp(28px, 6vw, 64px) 0 !important;
+    }
+    .hero-container {
+      display: flex !important; flex-direction: column !important;
+      align-items: center !important; text-align: center !important;
+      gap: 0 !important; max-width: 760px !important; margin: 0 auto !important;
+      padding: 0 18px !important;
+    }
+    .hero-content { max-width: 620px !important; margin: 0 auto !important; }
+    .hero-brand {
+      width: 92px; height: 92px; border-radius: 24px; object-fit: cover;
+      margin: 0 auto 16px; display: block; background: #fff;
+      box-shadow: 0 0 0 5px rgba(255,255,255,.08), 0 16px 36px rgba(0,0,0,.45);
+    }
+    .hero-title { font-size: clamp(30px, 8vw, 46px) !important; line-height: 1.25 !important; margin-bottom: 12px !important; }
+    .hero-description { font-size: clamp(14px, 3.8vw, 17px) !important; line-height: 1.9 !important; margin-bottom: 22px !important; color: rgba(238,242,247,.86) !important; }
+    .hero-buttons { display: flex !important; flex-direction: column !important; gap: 12px !important; width: 100% !important; }
+    .hero-buttons .btn-primary, .hero-buttons .btn-secondary {
+      width: 100% !important; justify-content: center !important;
+      min-height: 52px !important; border-radius: 14px !important; font-size: 16px !important;
+    }
+    @media (min-width: 769px) {
+      .hero-buttons { flex-direction: row !important; justify-content: center !important; }
+      .hero-buttons .btn-primary, .hero-buttons .btn-secondary { width: auto !important; min-width: 190px !important; }
+    }
+</style>
   <link rel="icon" type="image/png" href="favicon-32.png">
   <link rel="stylesheet" href="identity.css">
 </head>
@@ -1618,6 +1681,7 @@
     <section class="hero-section" id="home">
       <div class="hero-container">
         <div class="hero-content fade-in-up">
+          <img class="hero-brand" src="logo-badge.webp" alt="كيان شباب الوطن">
           <span class="hero-badge" id="heroBadge">مبادرة وطنية</span>
           <h1 class="hero-title" id="heroTitle"> <span id="heroTitleHighlight">شباب الوطن</span><br>نحو مستقبل أفضل</h1>
           <p class="hero-description" id="heroDescription">منصة وطنية تهدف إلى تمكين الشباب، وتعزيز الانتماء الوطني، وبناء قدرات الأجيال القادمة من خلال برامج ومبادرات نوعية تخدم المجتمع وتطور المهارات.</p>
@@ -1626,14 +1690,7 @@
             <a href="tawasl.html" class="btn-secondary"><i class="fas fa-envelope"></i> تواصل معنا</a>
           </div>
         </div>
-        <div class="hero-image fade-in-up delay-1">
-          <div class="hero-image-placeholder" id="heroImageContainer">
-            <div class="hero-image-overlay">
-              <img id="heroImageLogo" src="logo-badge.webp" alt="كيان شباب الوطن" class="hero-image-logo">
-              <p>صورة تعبيرية لأنشطة الكيان</p>
-            </div>
-          </div>
-        </div>
+
       </div>
     </section>
 
@@ -1758,6 +1815,8 @@
       <p id="copyrightText">© كيان شباب الوطن. جميع الحقوق محفوظة.</p>
     </div>
   </footer>
+
+  <script src="imgfix.js"></script>
 
   <script>
     // ============================================
@@ -2252,7 +2311,7 @@
         const card = document.createElement('div');
         card.className = `activity-card fade-in-up ${i > 0 ? `delay-${i}` : ''}`;
         const imageContent = a.imageUrl 
-          ? `<img src="${a.imageUrl}" alt="${a.title}"><div class="activity-image-overlay"><i class="${iconMap[a.icon] || 'fas fa-star'}"></i></div>`
+          ? `<img src="${(window.cleanImg ? cleanImg(a.imageUrl) : a.imageUrl)}" alt="${a.title}"><div class="activity-image-overlay"><i class="${iconMap[a.icon] || 'fas fa-star'}"></i></div>`
           : `<div class="activity-image-overlay"><i class="${iconMap[a.icon] || 'fas fa-star'}"></i></div>`;
         
         card.innerHTML = `
