@@ -1540,9 +1540,13 @@
       .hero-buttons { flex-direction: row !important; justify-content: center !important; }
       .hero-buttons .btn-primary, .hero-buttons .btn-secondary { width: auto !important; min-width: 190px !important; }
     }
+
+    /* بلوكات الصور الفاضية: تتشال بدل ما تبان كأنها عطل */
+    .activity-image:empty, .activity-image-overlay:empty { display: none !important; }
+    .activity-card:not(:has(.activity-image img)) .activity-image { display: none !important; }
 </style>
   <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="identity.css?v=15">
 </head>
 <body>
   <!-- ========== شاشة التحميل ========== -->
