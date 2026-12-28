@@ -1817,7 +1817,7 @@
             if (!id) { try { const ses = JSON.parse(localStorage.getItem('kaian-user-session') || '{}'); id = ses.memberId || ses.id || null; } catch (e) { id = null; } }
             
             if (!id) {
-                showError('رقم العضوية غير موجود');
+                showError('سجّل دخولك الأول عشان تشوف كارنيهك');
                 return null;
             }
             
@@ -2286,10 +2286,11 @@
             
             // Update session every 5 minutes
             setInterval(() => {
-                if (currentUser) {
-                    currentUser.loginTime = new Date().getTime();
-                    localStorage.setItem('kaian-user-session', JSON.stringify(currentUser));
-                }
+                try {
+                    const __ses = JSON.parse(localStorage.getItem('kaian-user-session') || '{}');
+                    const __same = currentUser && __ses && __ses.id && String(__ses.id) === String(currentUser.id);
+                    if (__same) { currentUser.loginTime = new Date().getTime(); localStorage.setItem('kaian-user-session', JSON.stringify(currentUser)); }
+                } catch (e) { /* __sesGuard */ }
             }, 5 * 60 * 1000);
         });
     </script>
