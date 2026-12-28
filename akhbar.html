@@ -1796,9 +1796,14 @@
     }
     .news-image-overlay { background: transparent !important; }
     .news-image-overlay i { opacity: .30 !important; font-size: 40px !important; }
+
+    /* بلوك صورة الخبر: مقاس ثابت ١٦:٩ وعلامة أوضح */
+    .news-image { aspect-ratio: 16 / 9 !important; height: auto !important; min-height: 0 !important; }
+    .news-image::after { background-size: 120px 120px !important; opacity: .28 !important; }
+    .news-image-overlay i { font-size: 34px !important; opacity: .35 !important; }
 </style>
   <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="identity.css?v=15">
 </head>
 <body>
   <!-- ========== شاشة التحميل ========== -->
