@@ -1472,8 +1472,7 @@
           const t = (n.textContent || '').trim();
           if (!t || t.length > 90) return false;
           if (/^H[1-4]$/.test(n.tagName)) return true;
-          if (/^(المادة|الباب|الفصل|القسم|التمهيد|مقدمة|تعريفات|أحكام عامة|أحكام ختامية|الالتزامات|الحقوق|الواجبات|الجزاءات|العقوبات|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|ثامناً|تاسعاً|عاشراً)/.test(t)) return true;
-          if (/^[0-9٠-٩]+[\s\-\.\)]/.test(t)) return true;
+          if (/^(المادة|الباب|الفصل|القسم|التمهيد|مقدمة|تعريفات|أحكام عامة|أحكام ختامية)/.test(t)) return true;
           return false;
         }
         const heads = kids.filter(isHeading);
@@ -1484,6 +1483,19 @@
           if (isHeading(n)) { cur = { title: (n.textContent || '').trim(), nodes: [] }; groups.push(cur); }
           else if (cur) { cur.nodes.push(n); }
           else { cur = { title: 'مقدمة', nodes: [n] }; groups.push(cur); }
+        });
+        function numOf(node) {
+          const m = (node.textContent || '').trim().match(/^([0-9٠-٩]+)/);
+          if (!m) return null;
+          const ar = '٠١٢٣٤٥٦٧٨٩';
+          return parseInt(m[1].replace(/[٠-٩]/g, function (d) { return ar.indexOf(d); }), 10);
+        }
+        groups.forEach(function (g) {
+          const withNum = g.nodes.filter(function (n) { return numOf(n) !== null; });
+          if (withNum.length < 2) return;
+          const others = g.nodes.filter(function (n) { return numOf(n) === null; });
+          withNum.sort(function (a, b) { return numOf(a) - numOf(b); });
+          g.nodes = others.concat(withNum);
         });
         const frag = document.createDocumentFragment();
         groups.forEach(function (g, i) {
