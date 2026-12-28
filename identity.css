@@ -221,3 +221,6 @@ body:has(#installPWA) { padding-bottom: 96px !important; }
 
 /* v16b-statsize: label readable on mobile (page rule forces 12px) */
 .stats-container .stat-text { font-size: 16px !important; font-weight: 700 !important; line-height: 1.45 !important; }
+
+/* v16c-targets: 44px on icon buttons */
+.theme-toggle, .auth-tab, .share-btn, .clear-field { min-height: 44px !important; min-width: 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }

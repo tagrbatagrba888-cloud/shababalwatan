@@ -96,3 +96,27 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* v3-hideempty: hides the phone row when the number is empty or all zeros */
+(function () {
+  function isBlank(t) {
+    t = (t || "").replace(/[\s\u00a0]/g, "");
+    if (t === "") return true;
+    return /^[+()\-0\u0660]*$/.test(t);
+  }
+  function apply() {
+    var els = document.querySelectorAll("#contactPhone, #footerPhone, #footerTel, a[href^='tel:']");
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      var hide = isBlank(e.textContent);
+      var box = e.closest(".contact-card") || e.closest("li") || e.parentElement || e;
+      box.style.display = hide ? "none" : "";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+  else apply();
+  setTimeout(apply, 400);
+  setTimeout(apply, 1500);
+  setTimeout(apply, 4000);
+  setTimeout(apply, 8000);
+})();
