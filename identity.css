@@ -213,3 +213,8 @@ body:has(#installPWA) { padding-bottom: calc(64px + env(safe-area-inset-bottom))
   display: flex !important;
   align-items: center !important;
 }
+
+/* v16-polish: 44px touch targets + footer clearance under the install bar */
+button, .btn, .tab-btn, .filter-btn, nav a, .navbar a { min-height: 44px; }
+body:has(#installPWA) { padding-bottom: 96px !important; }
+@media (max-width: 820px) { .main-footer { padding-bottom: 96px !important; } }
