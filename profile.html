@@ -1806,9 +1806,38 @@
         ::-webkit-scrollbar-thumb:hover {
             background: var(--primary-dark);
         }
-    </style>
+    
+    /* ===== الملف الشخصي: تصميم أنضف ===== */
+    .profile-header {
+      background: linear-gradient(160deg, #0b1f42 0%, #12294d 70%, #0a1830 100%) !important;
+      border-radius: 20px !important;
+      padding: 22px 18px !important;
+    }
+    .profile-image-placeholder, .profile-image {
+      width: 88px !important; height: 88px !important;
+    }
+    .profile-header .user-name { font-size: 20px !important; margin: 10px 0 6px !important; }
+    .profile-header .user-status { font-size: 13px !important; }
+    .stats-container {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .stats-container .stat-card {
+      display: flex !important; align-items: center !important; gap: 10px !important;
+      padding: 12px 14px !important; text-align: right !important; border-radius: 14px !important;
+      border-top: 0 !important; box-shadow: none !important;
+    }
+    .stats-container .stat-card:hover { transform: none !important; }
+    .stats-container .stat-icon {
+      width: 34px !important; height: 34px !important; margin: 0 !important;
+      font-size: 15px !important; flex: 0 0 34px !important;
+    }
+    .stats-container .stat-number { font-size: 16px !important; margin: 0 !important; }
+    .stats-container .stat-label { font-size: 12px !important; margin: 0 !important; opacity: .8; }
+</style>
   <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="identity.css?v=15">
 </head>
 
 <body>
@@ -3646,10 +3675,10 @@
                     <div class="qr-section">
                         <div class="alert alert-warning">
                             <i class="fas fa-exclamation-triangle"></i>
-                            QR Code متاح للأعضاء فقط
+                            كود QR متاح للأعضاء فقط
                         </div>
                         <p style="text-align: center; color: var(--text-muted); margin-top: 20px;">
-                            QR Code الشخصي سيظهر تلقائياً بعد الموافقة على طلب العضوية
+                            كود QR الشخصي سيظهر تلقائياً بعد الموافقة على طلب العضوية
                         </p>
                     </div>
                 `;
