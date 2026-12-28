@@ -1463,14 +1463,25 @@
     function enhanceTermsAccordion() {
       const containers = [document.getElementById('mainTermsContent'), document.getElementById('privacyContent')];
       containers.forEach(function (c) {
-        if (!c || c.dataset.acc === '1') return;
-        const kids = Array.prototype.slice.call(c.children);
-        const heads = kids.filter(function (n) { return /^H[1-4]$/.test(n.tagName); });
+        if (!c || c.querySelector('.acc-item')) return;
+        const kids = Array.prototype.slice.call(c.children).filter(function (n) {
+          const t = (n.textContent || '').trim();
+          return !(t === '---' || t === '***' || t === '—' || t === '');
+        });
+        function isHeading(n) {
+          const t = (n.textContent || '').trim();
+          if (!t || t.length > 90) return false;
+          if (/^H[1-4]$/.test(n.tagName)) return true;
+          if (/^(المادة|الباب|الفصل|القسم|التمهيد|مقدمة|تعريفات|أحكام عامة|أحكام ختامية|الالتزامات|الحقوق|الواجبات|الجزاءات|العقوبات|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|ثامناً|تاسعاً|عاشراً)/.test(t)) return true;
+          if (/^[0-9٠-٩]+[\s\-\.\)]/.test(t)) return true;
+          return false;
+        }
+        const heads = kids.filter(isHeading);
         if (heads.length < 2) return;
         const groups = [];
         let cur = null;
         kids.forEach(function (n) {
-          if (/^H[1-4]$/.test(n.tagName)) { cur = { title: (n.textContent || '').trim(), nodes: [] }; groups.push(cur); }
+          if (isHeading(n)) { cur = { title: (n.textContent || '').trim(), nodes: [] }; groups.push(cur); }
           else if (cur) { cur.nodes.push(n); }
           else { cur = { title: 'مقدمة', nodes: [n] }; groups.push(cur); }
         });
@@ -1493,7 +1504,6 @@
         });
         c.innerHTML = '';
         c.appendChild(frag);
-        c.dataset.acc = '1';
 
         if (c.id === 'mainTermsContent') {
           const toc = document.getElementById('termsToc');
@@ -1518,7 +1528,13 @@
 
     document.addEventListener('DOMContentLoaded', function () {
       const t = document.getElementById('mainTermsContent');
-      if (t) { new MutationObserver(function () { enhanceTermsAccordion(); }).observe(t, { childList: true }); }
+      if (t) {
+        let timer = null;
+        new MutationObserver(function () {
+          clearTimeout(timer);
+          timer = setTimeout(enhanceTermsAccordion, 400);
+        }).observe(t, { childList: true });
+      }
       setTimeout(enhanceTermsAccordion, 1200);
     });
 
