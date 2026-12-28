@@ -1812,7 +1812,9 @@
         // ============================================
         function getMemberIdFromUrl() {
             const urlParams = new URLSearchParams(window.location.search);
-            const id = urlParams.get('id');
+            let id = urlParams.get('id');
+            // لو مفيش id في اللينك، نستخدم معرّف العضو من الجلسة بعد تسجيل الدخول
+            if (!id) { try { const ses = JSON.parse(localStorage.getItem('kaian-user-session') || '{}'); id = ses.memberId || ses.id || null; } catch (e) { id = null; } }
             
             if (!id) {
                 showError('رقم العضوية غير موجود');
