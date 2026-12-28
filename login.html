@@ -1678,6 +1678,7 @@
 
                 const sessionData = {
                     id: docId,
+                    memberId: docId,
                     username: uname,
                     displayName: dname || uname,
                     email: cred.user.email || emailInput,
@@ -1858,6 +1859,7 @@
 
                 localStorage.setItem('kaian-user-session', JSON.stringify({
                     id: uid,
+                    memberId: uid,
                     username: uname,
                     displayName: name,
                     email: emailValue.toLowerCase(),
