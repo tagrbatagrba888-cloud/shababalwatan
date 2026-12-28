@@ -1077,9 +1077,38 @@
     .empty-state p {
       font-size: 16px;
     }
-  </style>
+  
+    /* ===== فهرس + أكورديون لصفحة الوثائق ===== */
+    .terms-toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 14px 4px; }
+    .terms-toc .toc-link {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--bg-tertiary, rgba(255,255,255,.06));
+      color: var(--text-primary); text-decoration: none;
+      font-size: 13px; line-height: 1.5;
+      border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    }
+    .acc-item {
+      border: 1px solid var(--border-color, rgba(255,255,255,.12));
+      border-radius: 14px; margin: 10px 0; overflow: hidden;
+      background: var(--card-bg, rgba(255,255,255,.03));
+    }
+    .acc-sum {
+      list-style: none; cursor: pointer; padding: 16px; min-height: 52px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-weight: 700; font-size: 15px; color: var(--text-primary);
+    }
+    .acc-sum::-webkit-details-marker { display: none; }
+    .acc-sum::after {
+      content: "\f078"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+      font-size: 12px; opacity: .6; transition: transform .2s ease;
+    }
+    .acc-item[open] .acc-sum::after { transform: rotate(180deg); }
+    .acc-body { padding: 0 16px 16px; font-size: 14px; line-height: 2; color: var(--text-secondary); }
+    .acc-body > *:first-child { margin-top: 0; }
+</style>
   <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="identity.css?v=15">
 </head>
 <body>
   <!-- ========== شاشة التحميل - مطابقة للصفحة الرئيسية ========== -->
@@ -1235,6 +1264,7 @@
           <i class="fas fa-file-contract"></i>
           <span id="mainTermsTitle">الشروط والأحكام العامة</span>
         </h2>
+        <div class="terms-toc" id="termsToc" aria-label="فهرس الشروط"></div>
         <div class="terms-content" id="mainTermsContent">
           <!-- سيتم تحميل المحتوى من Firebase -->
           <div class="empty-state">
@@ -1427,6 +1457,70 @@
     const penaltiesUpdateInfo = document.getElementById('penaltiesUpdateInfo');
     const lawsContainer = document.getElementById('lawsContainer');
     const lawsUpdateInfo = document.getElementById('lawsUpdateInfo');
+
+
+    // ===== فهرس + أكورديون تلقائي لمحتوى الشروط =====
+    function enhanceTermsAccordion() {
+      const containers = [document.getElementById('mainTermsContent'), document.getElementById('privacyContent')];
+      containers.forEach(function (c) {
+        if (!c || c.dataset.acc === '1') return;
+        const kids = Array.prototype.slice.call(c.children);
+        const heads = kids.filter(function (n) { return /^H[1-4]$/.test(n.tagName); });
+        if (heads.length < 2) return;
+        const groups = [];
+        let cur = null;
+        kids.forEach(function (n) {
+          if (/^H[1-4]$/.test(n.tagName)) { cur = { title: (n.textContent || '').trim(), nodes: [] }; groups.push(cur); }
+          else if (cur) { cur.nodes.push(n); }
+          else { cur = { title: 'مقدمة', nodes: [n] }; groups.push(cur); }
+        });
+        const frag = document.createDocumentFragment();
+        groups.forEach(function (g, i) {
+          const id = (c.id === 'privacyContent' ? 'priv-' : 'acc-') + (i + 1);
+          const d = document.createElement('details');
+          d.className = 'acc-item';
+          d.id = id;
+          if (i === 0) d.open = true;
+          const sum = document.createElement('summary');
+          sum.className = 'acc-sum';
+          sum.textContent = g.title || ('بند ' + (i + 1));
+          d.appendChild(sum);
+          const body = document.createElement('div');
+          body.className = 'acc-body';
+          g.nodes.forEach(function (n) { body.appendChild(n); });
+          d.appendChild(body);
+          frag.appendChild(d);
+        });
+        c.innerHTML = '';
+        c.appendChild(frag);
+        c.dataset.acc = '1';
+
+        if (c.id === 'mainTermsContent') {
+          const toc = document.getElementById('termsToc');
+          if (toc) {
+            toc.innerHTML = '';
+            groups.forEach(function (g, i) {
+              const a = document.createElement('a');
+              a.className = 'toc-link';
+              a.href = '#acc-' + (i + 1);
+              a.textContent = g.title || ('بند ' + (i + 1));
+              a.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                const t = document.getElementById(a.getAttribute('href').slice(1));
+                if (t) { t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+              });
+              toc.appendChild(a);
+            });
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const t = document.getElementById('mainTermsContent');
+      if (t) { new MutationObserver(function () { enhanceTermsAccordion(); }).observe(t, { childList: true }); }
+      setTimeout(enhanceTermsAccordion, 1200);
+    });
 
     // ============================================
     // THEME MANAGEMENT - مطابق للصفحة الرئيسية
