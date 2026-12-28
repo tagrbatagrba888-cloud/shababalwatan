@@ -1,0 +1,70 @@
+/* arabicnums.js â ÙØ­ÙÙÙ Ø§ÙØ£Ø±ÙØ§Ù Ø§ÙÙØ§ØªÙÙÙØ© Ø¥ÙÙ Ø¹Ø±Ø¨ÙØ©-ÙÙØ¯ÙØ© (Ù -Ù©) ÙÙ ÙØµ Ø§ÙØµÙØ­Ø©Ø
+   ÙØ¹ Ø§Ø³ØªØ«ÙØ§Ø¡: Ø§ÙØ¥ÙÙÙÙØ Ø§ÙØ±ÙØ§Ø¨Ø·Ø Ø£Ø±ÙØ§Ù Ø§ÙØªÙÙÙÙÙØ Ø§ÙØ³ÙØ±ÙØ§ÙØ ÙØ£Ù Ø­ÙÙ Ø¥Ø¯Ø®Ø§Ù.
+   Ø¥ÙÙØ§Ù ÙØ£Ù Ø¹ÙØµØ±: Ø£Ø¶Ù data-ar-keep Ø£Ù class="no-ar". */
+(function () {
+  if (window.__arNums) return;
+  window.__arNums = 1;
+  var A = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, CODE: 1, PRE: 1, KBD: 1, SAMP: 1, SVG: 1, MATH: 1, TEMPLATE: 1, CANVAS: 1 };
+  var IDPAT = /(e-?mail|phone|tel\b|mobile|whatsapp|serial|member-?id|member-?no|member-?number|membership-?id|url|href|link-?url|qrcode|iban|account|card-?num|password|otp|token|ip-?addr)/i;
+  var PROT = [
+    "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+    "(?:https?:\\/\\/|www\\.)\\S+",
+    "\\b[\\w.-]+\\.(?:com|net|org|eg|io|app|dev|me|info)(?:\\/\\S*)?\\b",
+    "\\+\\d[\\d\\s\\-()]{7,}\\d",
+    "\\b0\\d{2,}[\\s-]?\\d{3,}[\\s-]?\\d{3,}\\b",
+    "\\b\\d{6,}\\b",
+    "\\b(?=[A-Za-z0-9._-]{6,}\\b)(?=[A-Za-z0-9._-]*[A-Za-z])(?=[A-Za-z0-9._-]*\\d)[A-Za-z0-9._-]+\\b"
+  ];
+  var BIG = new RegExp("(" + PROT.join("|") + ")", "gi");
+  function ar(s) { return s.replace(/[0-9]/g, function (d) { return A[+d]; }); }
+  function conv(t) {
+    if (!t || t.indexOf("0") < 0 && !/[1-9]/.test(t)) return t;
+    var out = "", last = 0, m;
+    BIG.lastIndex = 0;
+    while ((m = BIG.exec(t))) {
+      if (!m[0]) { BIG.lastIndex++; continue; }
+      out += ar(t.slice(last, m.index)) + m[0];
+      last = m.index + m[0].length;
+    }
+    return out + ar(t.slice(last));
+  }
+  function keepEl(el) {
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      if (SKIP[n.tagName]) return true;
+      if (n.hasAttribute && (n.hasAttribute("data-ar-keep") || /(^|\s)no-ar(\s|$)/.test(n.className || ""))) return true;
+      var k = (n.id || "") + " " + (typeof n.className === "string" ? n.className : "");
+      if (k.trim() && IDPAT.test(k)) return true;
+    }
+    return false;
+  }
+  function fixText(node) {
+    if (!node || node.nodeType !== 3) return;
+    var p = node.parentElement;
+    if (!p || keepEl(p)) return;
+    var v = conv(node.nodeValue);
+    if (v !== node.nodeValue) node.nodeValue = v;
+  }
+  function fixTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) return fixText(root);
+    if (root.nodeType !== 1 || SKIP[root.tagName]) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], t;
+    while ((t = w.nextNode())) list.push(t);
+    for (var i = 0; i < list.length; i++) fixText(list[i]);
+  }
+  function start() {
+    fixTree(document.body);
+    try { if (/[0-9]/.test(document.title)) document.title = ar(document.title); } catch (e) {}
+    var mo = new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (m.type === "characterData") fixText(m.target);
+        else for (var j = 0; j < m.addedNodes.length; j++) fixTree(m.addedNodes[j]);
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
