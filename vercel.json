@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/login.html",
+      "destination": "https://yon-eg.pages.dev/login",
+      "permanent": false
+    },
+    {
+      "source": "/login%20(2).html",
+      "destination": "https://yon-eg.pages.dev/login",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/news/:id",
